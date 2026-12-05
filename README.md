@@ -75,6 +75,14 @@ not live demos. The redundant quiz was removed. Barion now also has a genuine
 14.4-second silent local-web recording using its built-in sample deck, with native
 controls, a written alternative and a download. Essential content works without JS.
 
+FocusLoop now has a separate sample-data browser simulation and an 86-second
+captioned walkthrough of representative native synthetic test captures. The
+case study labels both accurately and links to the same-origin preview; no APK
+installation is needed. See [FocusLoop showcase](docs/FOCUSLOOP_SHOWCASE.md) for
+provenance, managed imports, maintenance and focused browser checks. This does
+not convert the Android application into a web app. Actual publication and live
+verification are recorded in `docs/RELEASE_STATUS.md`.
+
 ### Update content
 
 Edit `src/content/site.ts` for profile information, navigation, route metadata and skills. Edit `src/content/projects.ts` for case studies. Validate new claims against the project repository and add their evidence to `docs/PROJECT_AUDIT.md`.

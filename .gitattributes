@@ -1,0 +1,4 @@
+# Reviewed asset hashes must remain stable on Windows checkouts.
+public/brands/*.svg text eol=lf
+# This imported bundle is tracked byte-for-byte against its source manifest.
+public/demos/focusloop/** -text

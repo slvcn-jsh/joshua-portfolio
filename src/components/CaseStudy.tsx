@@ -13,6 +13,7 @@ import { ProjectGallery } from './ProjectGallery'
 import { TechnologyList } from './TechnologyList'
 import { ImageViewer } from './ImageViewer'
 import { ResponsiveCapture } from './ResponsiveCapture'
+import { FocusLoopShowcase } from './FocusLoopShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -152,6 +153,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
           </section>
           <section id="product" className="case-section">
             <h2>Inside the application</h2>
+            {p.slug === 'focusloop' && <FocusLoopShowcase />}
             {interactive ? (
               <ProductExplorer project={p} />
             ) : (

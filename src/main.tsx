@@ -14,6 +14,7 @@ import './experience.css'
 import './showcase.css'
 import './project-preview.css'
 import './feedback.css'
+import './focusloop-preview.css'
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const root = document.getElementById('root')!

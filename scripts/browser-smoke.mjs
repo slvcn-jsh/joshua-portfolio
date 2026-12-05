@@ -39,9 +39,16 @@ const suites = requestedSuite
         'experience',
         'layout-preview',
         'optimization',
+        'focusloop',
       ]
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
+const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
+assert(/^\d+$/.test(previewPort), 'Invalid preview port')
+assert(
+  previewPort === '4173' || requestedSuite === 'focusloop',
+  'Only the FocusLoop suite currently supports an alternate preview port',
+)
 const server = ownServer
   ? spawn(
       process.execPath,
@@ -51,7 +58,7 @@ const server = ownServer
         '--host',
         '127.0.0.1',
         '--port',
-        '4173',
+        previewPort,
         '--strictPort',
       ],
       { stdio: 'pipe', windowsHide: true },
@@ -72,7 +79,9 @@ try {
       assert(server.exitCode === null, `Preview failed: ${serverLog}`)
       // CI adds ANSI styling inside the URL (not only around the whole line).
       if (
-        stripVTControlCharacters(serverLog).includes('http://127.0.0.1:4173/')
+        stripVTControlCharacters(serverLog).includes(
+          `http://127.0.0.1:${previewPort}/`,
+        )
       ) {
         ready = true
         break
@@ -100,8 +109,16 @@ try {
       await context.close()
     }
   }
+  const reportName =
+    requestedSuite === 'focusloop'
+      ? `${process.argv.includes('--live') ? 'live-' : ''}focusloop-${engine}`
+      : process.argv.includes('--live')
+        ? 'live'
+        : engine === 'chromium'
+          ? 'browser'
+          : `browser-${engine}`
   await writeFile(
-    `output/playwright/${process.argv.includes('--live') ? 'live' : engine === 'chromium' ? 'browser' : `browser-${engine}`}-report.json`,
+    `output/playwright/${reportName}-report.json`,
     JSON.stringify(
       { executedAt: new Date().toISOString(), engine, results },
       null,
