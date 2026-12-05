@@ -40,14 +40,15 @@ const suites = requestedSuite
         'layout-preview',
         'optimization',
         'focusloop',
+        'freshkeep',
       ]
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
 const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
 assert(/^\d+$/.test(previewPort), 'Invalid preview port')
 assert(
-  previewPort === '4173' || requestedSuite === 'focusloop',
-  'Only the FocusLoop suite currently supports an alternate preview port',
+  previewPort === '4173' || ['focusloop', 'freshkeep'].includes(requestedSuite),
+  'Only the FocusLoop and FreshKeep suites support an alternate preview port',
 )
 const server = ownServer
   ? spawn(
@@ -103,20 +104,22 @@ try {
         filename: file,
       })
       assert.equal(typeof run, 'function')
-      results[suite] = await run(page)
+      results[suite] = await run(
+        page,
+        JSON.parse(await readFile('vercel.json', 'utf8')),
+      )
       console.log(`PASS ${suite}: ${JSON.stringify(results[suite])}`)
     } finally {
       await context.close()
     }
   }
-  const reportName =
-    requestedSuite === 'focusloop'
-      ? `${process.argv.includes('--live') ? 'live-' : ''}focusloop-${engine}`
-      : process.argv.includes('--live')
-        ? 'live'
-        : engine === 'chromium'
-          ? 'browser'
-          : `browser-${engine}`
+  const reportName = ['focusloop', 'freshkeep'].includes(requestedSuite)
+    ? `${process.argv.includes('--live') ? 'live-' : ''}${requestedSuite}-${engine}`
+    : process.argv.includes('--live')
+      ? 'live'
+      : engine === 'chromium'
+        ? 'browser'
+        : `browser-${engine}`
   await writeFile(
     `output/playwright/${reportName}-report.json`,
     JSON.stringify(

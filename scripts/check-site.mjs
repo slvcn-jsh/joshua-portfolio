@@ -3,6 +3,7 @@ import { resolve, relative, extname } from 'node:path'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { checkFocusLoopShowcase } from './check-focusloop-showcase.mjs'
+import { checkFreshKeepShowcase } from './check-freshkeep-showcase.mjs'
 
 const root = resolve('dist')
 async function walk(dir) {
@@ -15,17 +16,21 @@ async function walk(dir) {
   return result
 }
 const files = await walk(root)
-// The two static demo pages have their own complete metadata/link/hash contract.
-// Keep all existing portfolio page checks and the original route count intact.
+// Imported demo documents each have a complete metadata/link/hash contract.
+// Keep the original checks on all portfolio routes and unexpected HTML.
 const demoRoot = resolve(root, 'demos/focusloop')
 const demoPages = [
   resolve(demoRoot, 'index.html'),
   resolve(demoRoot, 'demo.html'),
+  ...['index.html', 'demo.html', 'transcript.html'].map((name) =>
+    resolve(root, 'demos/freshkeep', name),
+  ),
 ]
 const htmlFiles = files.filter(
   (f) => f.endsWith('.html') && !demoPages.includes(f),
 )
 await checkFocusLoopShowcase(root)
+await checkFreshKeepShowcase()
 const titles = new Set()
 let checked = 0
 for (const file of htmlFiles) {

@@ -14,6 +14,7 @@ import { TechnologyList } from './TechnologyList'
 import { ImageViewer } from './ImageViewer'
 import { ResponsiveCapture } from './ResponsiveCapture'
 import { FocusLoopShowcase } from './FocusLoopShowcase'
+import { FreshKeepShowcase } from './FreshKeepShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -154,7 +155,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
           <section id="product" className="case-section">
             <h2>Inside the application</h2>
             {p.slug === 'focusloop' && <FocusLoopShowcase />}
-            {interactive ? (
+            {p.slug === 'freshkeep' ? (
+              <FreshKeepShowcase />
+            ) : interactive ? (
               <ProductExplorer project={p} />
             ) : (
               <ProjectGallery project={p} />

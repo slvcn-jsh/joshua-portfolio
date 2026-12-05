@@ -27,12 +27,7 @@
       "engine": "chromium",
       "results": {
         "focusloop": {
-          "caseViewports": [
-            320,
-            390,
-            768,
-            1440
-          ],
+          "caseViewports": [320, 390, 768, 1440],
           "video": "plays with English captions",
           "demo": "complete same-origin browser journey",
           "policy": "actual production CSP, no response interception",
@@ -47,12 +42,7 @@
       "engine": "firefox",
       "results": {
         "focusloop": {
-          "caseViewports": [
-            320,
-            390,
-            768,
-            1440
-          ],
+          "caseViewports": [320, 390, 768, 1440],
           "video": "plays with English captions",
           "demo": "complete same-origin browser journey",
           "policy": "actual production CSP, no response interception",
@@ -67,12 +57,7 @@
       "engine": "webkit",
       "results": {
         "focusloop": {
-          "caseViewports": [
-            320,
-            390,
-            768,
-            1440
-          ],
+          "caseViewports": [320, 390, 768, 1440],
           "video": "plays with English captions",
           "demo": "complete same-origin browser journey",
           "policy": "actual production CSP, no response interception",

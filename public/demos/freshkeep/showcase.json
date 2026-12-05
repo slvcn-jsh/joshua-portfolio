@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "freshkeep",
+  "name": "FreshKeep",
+  "tagline": "Know what you have. Use what you need.",
+  "description": "A native Android food inventory project with a browser prototype and native screen-state walkthrough.",
+  "status": "in-development",
+  "showcaseVersion": "preview-0.1.0",
+  "updated": "2026-12-05",
+  "android": {
+    "version": "0.1.0",
+    "sourceCommit": "4677d1d"
+  },
+  "links": {
+    "page": "./",
+    "demo": "demo.html",
+    "video": "media/freshkeep-walkthrough.mp4",
+    "poster": "media/poster.jpg",
+    "captions": "media/walkthrough.vtt",
+    "transcript": "transcript.html"
+  },
+  "demo": {
+    "kind": "browser-prototype",
+    "persistence": "memory-only",
+    "embedHeight": 850
+  },
+  "walkthrough": {
+    "kind": "native-screen-state-sequence",
+    "durationSeconds": 72,
+    "androidVersion": "0.1.0",
+    "sourceCommit": "4677d1d"
+  }
+}

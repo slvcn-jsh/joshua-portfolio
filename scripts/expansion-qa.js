@@ -67,6 +67,16 @@
       if ((await page.locator('.private-source-note').count()) !== 1)
         throw new Error('Private-source disclosure missing')
       const captures = page.locator('.gallery-capture')
+      if (slug === 'freshkeep') {
+        if (
+          (await page.locator('.freshkeep-preview iframe').count()) !== 1 ||
+          (await page.locator('.freshkeep-preview video').count()) !== 1
+        )
+          throw new Error(
+            'FreshKeep must have one embedded preview and one walkthrough',
+          )
+      } else if (!(await captures.count()))
+        throw new Error('Existing gallery missing for ' + slug)
       for (let i = 0; i < (await captures.count()); i++) {
         await captures.nth(i).focus()
         await page.keyboard.press('Enter')
@@ -109,9 +119,13 @@
         })
       }
       if (width === 390 || width === 1440)
-        await page.locator('.project-gallery').screenshot({
-          path: `output/playwright/expanded-gallery-${slug}-${width}.png`,
-        })
+        await page
+          .locator(
+            slug === 'freshkeep' ? '.freshkeep-preview' : '.project-gallery',
+          )
+          .screenshot({
+            path: `output/playwright/expanded-gallery-${slug}-${width}.png`,
+          })
       results.push({
         slug,
         width,
@@ -149,7 +163,10 @@
   return {
     caseStudyViewports: results.length,
     filterKeyboardChecks: 20,
-    galleryDialogChecks: 35,
+    galleryDialogChecks: results.reduce(
+      (total, result) => total + result.images,
+      0,
+    ),
     reducedMotion: 'pass',
     homepageSixUniqueProjects: 'pass',
     results,

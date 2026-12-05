@@ -1,0 +1,91 @@
+{
+  "title": "FreshKeep native screen-state walkthrough",
+  "kind": "screen-state walkthrough",
+  "status": "in development",
+  "description": "Silent, captioned presentation of independent native Android screen captures with synthetic fixture data. Not a continuous interaction recording or persistence proof.",
+  "androidVersion": "0.1.0",
+  "nativeSourceCommit": "4677d1d",
+  "captureEvidence": "docs/screenshots/README.md",
+  "generatedAt": "2026-12-05T15:26:15+00:00",
+  "width": 1280,
+  "height": 720,
+  "durationSeconds": 72,
+  "video": "freshkeep-walkthrough.mp4",
+  "poster": "poster.jpg",
+  "captions": "walkthrough.vtt",
+  "videoSha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+  "chapters": [
+    {
+      "id": "overview",
+      "title": "Know what you have.",
+      "caption": "FreshKeep is a native Android food inventory app in development. This walkthrough shows individual screens using fictional sample data.",
+      "startSeconds": 0,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S03-home-populated.png",
+      "sourceSha256": "2112b3cfd05174907f28178b5ef312b3e4990ec94babd4d886461a2b4016a432"
+    },
+    {
+      "id": "inventory",
+      "title": "Your kitchen, in view.",
+      "caption": "Browse your food, check quantities and search by name. Storage filters help you find items where you keep them.",
+      "startSeconds": 9,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S04-inventory.png",
+      "sourceSha256": "a69a95c1d06507a2da811f5331dcae735f07e79944de6a6bf0a10b7b95545460"
+    },
+    {
+      "id": "entry",
+      "title": "A place for the details.",
+      "caption": "Record a food name, quantity and unit. Add storage and a recorded date when known. An omitted date stays unknown.",
+      "startSeconds": 18,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S08-add-details.png",
+      "sourceSha256": "9dca58407ab3deb60cce12433a5a052d8b9e39f1c6653e4f8d84dd0cfc160e9b"
+    },
+    {
+      "id": "batches",
+      "title": "Same food. Separate batches.",
+      "caption": "Keep batches with different dates or locations distinct. Different units stay separate: pieces and packs are never silently combined.",
+      "startSeconds": 27,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S12-multiple-batches.png",
+      "sourceSha256": "07a7b469077baa2947c5def6ce81f27039a1a71fb2e0a340ab249b43f41a4ac4"
+    },
+    {
+      "id": "quantities",
+      "title": "Keep stock current.",
+      "caption": "Use food, add stock or correct a batch quantity. The native app rejects an amount that would consume more than the available stock.",
+      "startSeconds": 36,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S15-quantity-updated.png",
+      "sourceSha256": "814f572a2ef3bb1de8f010d7db4309fe7330c57326114c29c20a4fe9c52a71c1"
+    },
+    {
+      "id": "dates",
+      "title": "Review recorded dates.",
+      "caption": "See upcoming, reached or passed, and unknown dates. Best-before and use-by labels stay distinct. A date is not a food-safety verdict.",
+      "startSeconds": 45,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S16-dates.png",
+      "sourceSha256": "95d9548d06765bceaabdb04c97fddc9f1b6e991f3af3310ba1e1a14b030b71ab"
+    },
+    {
+      "id": "history",
+      "title": "See what changed.",
+      "caption": "Review a timeline of recorded inventory changes. These example states illustrate the interface; the video is not persistence test evidence.",
+      "startSeconds": 54,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S24-history.png",
+      "sourceSha256": "95078a6f2c3416b24c50bc8134e1ca542b0f6e59fc058698fc57e2a14cc55b79"
+    },
+    {
+      "id": "next",
+      "title": "Follow the build.",
+      "caption": "The Android app stores inventory locally without an account. Explore the separate browser preview, and return for milestone updates.",
+      "startSeconds": 63,
+      "durationSeconds": 9,
+      "source": "docs/screenshots/S22-settings.png",
+      "sourceSha256": "f7befebeda905fdc5a3df39576ae5bf63af9945238c0aa99ea7e264c060a5a3f"
+    }
+  ]
+}

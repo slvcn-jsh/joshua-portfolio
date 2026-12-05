@@ -30,6 +30,18 @@ async (page) => {
     if (await plain.locator('.collection-filters').isVisible()) throw new Error('Inactive filter controls shown without JS')
     for (const slug of ['focusloop', 'resolveops', 'procura', 'freshkeep']) {
       await plain.goto('http://127.0.0.1:4173/projects/' + slug)
+      if (slug === 'freshkeep') {
+        const demo = plain.locator('.freshkeep-preview iframe')
+        await demo.scrollIntoViewIfNeeded()
+        const fallback = plain.frameLocator('.freshkeep-preview iframe').locator('noscript p.notice')
+        await fallback.waitFor()
+        if (!(await fallback.innerText()).includes('needs JavaScript')) throw new Error('FreshKeep no-JS explanation missing')
+        if (!await plain.locator('.freshkeep-preview video[controls]').isVisible()) throw new Error('FreshKeep no-JS video fallback missing')
+        const transcript = await plain.getByRole('link', { name: 'Read the transcript', exact: true }).getAttribute('href')
+        const response = await plain.request.get('http://127.0.0.1:4173' + transcript)
+        if (response.status() !== 200 || !(await response.text()).includes('Native screen-state walkthrough')) throw new Error('FreshKeep no-JS transcript missing')
+        continue
+      }
       const href = await plain.locator('.gallery-capture').first().getAttribute('href')
       if (!href.endsWith('.webp')) throw new Error('Native gallery fallback missing')
     }
