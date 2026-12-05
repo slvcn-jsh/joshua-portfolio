@@ -1,6 +1,57 @@
 # Release status
 
-## Current production release — custom domain, November 21, 2026
+## Current production release — FocusLoop showcase, December 6, 2026
+
+- Primary public portfolio: **https://joshuasalvacion.dev**. The owner authorized
+  publishing the completed FocusLoop showcase to this existing project.
+- Runtime revision: `db9e72a5c55fc14a290aa5a7a3e23214dbd643df`, pushed to `main`.
+- Production deployment: `dpl_5rtPfdnMps9UiKWYMNN9JgbnFNzY`, READY. Unique URL:
+  https://joshua-portfolio-2q2h0otzi-joshua-salvacions-projects.vercel.app.
+- The candidate was built with production settings and `--skip-domain`; the
+  existing public release remained in place until clean CI completed. The same
+  ready deployment was then promoted to the existing domain. No project, domain,
+  DNS, plan, global security policy or production access setting was added/changed.
+- Public entry: https://joshuasalvacion.dev/projects/focusloop#product.
+  Interactive sample-data simulation: https://joshuasalvacion.dev/demos/focusloop/demo.
+  Full showcase: https://joshuasalvacion.dev/demos/focusloop.
+- The native Android build remains separate. The 86-second captioned walkthrough
+  uses independent synthetic native captures and local synthetic narration, with
+  source labels and no live-recording or behavioral-effectiveness claim.
+- Hosted [Portfolio quality run](https://github.com/slvcn-jsh/joshua-portfolio/actions/runs/47540840880)
+  completed successfully: clean install, lint/type/build/static validation, SEO,
+  all fifteen Chromium suites, Firefox/WebKit compatibility, artifact upload and
+  dependency audit. Local targeted checks also passed in all three engines.
+- Anonymous production checks passed for all fourteen existing routes, security
+  headers, canonical/sitemap/robots, real 404s, existing reviewed media and approved
+  document hashes, immutable assets and exact theme bootstrap. All seventeen new
+  showcase assets passed SHA-256, size and MIME checks. Video byte-range serving
+  returned 206; both extensionless preview routes loaded correctly.
+- Actual live FocusLoop browser checks passed in Chromium, Firefox and WebKit at
+  320/390/768/1440px: inline video/captions, complete demo session journey,
+  optional reflection, original-plan preservation and clean routes. No response
+  interception, authentication bypass, runtime error or failed resource was used
+  or observed in these live tests. See `FOCUSLOOP_RELEASE_VERIFICATION.json`.
+- Runtime metadata lives in `src/content/`; audit documents remain excluded from
+  Vercel uploads. Importing the HTML mounts asset URLs under the demo path so the
+  existing clean-URL rules work. Imported text uses stable LF bytes and records
+  source and output hashes. No private Android source or usage data was uploaded.
+- A redacted staged Gitleaks scan found no leaks; npm audit reported zero
+  vulnerabilities after the two previously recorded transitive development fixes.
+- Rollback target remains the prior ready deployment
+  `dpl_9uJkjeKJSfkFUcveTkc3GaGtnCGr`. A complete-history pre-release bundle at
+  `output/backups/portfolio-before-focusloop-2026-12-06.bundle` was verified locally.
+  Rollback, if needed, uses the existing authenticated CLI and scope; no history
+  reset or DNS change is needed. The historical domain-cutover records below are
+  preserved.
+- Git integration remains unconnected; the authorized direct Vercel deployment
+  path was used. Later release-note commits are documentation-only and do not
+  change the tested deployment's runtime assets.
+
+Native physical-device, TalkBack, real fold/resize, recovery and reminder-delivery
+checks remain separate Android responsibilities. Browser checks and a portfolio
+presentation are not native release certification or effectiveness evidence.
+
+## Previous production release — custom domain, November 21, 2026
 
 - Primary public portfolio: **https://joshuasalvacion.dev**.
 - Domain registered by the owner at Name.com and explicitly attached to the
