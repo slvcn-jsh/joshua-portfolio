@@ -47,9 +47,12 @@ const suites = requestedSuite
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
 const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
-const focusedShowcase = ['focusloop', 'freshkeep', 'procura', 'resolveops'].includes(
-  requestedSuite,
-)
+const focusedShowcase = [
+  'focusloop',
+  'freshkeep',
+  'procura',
+  'resolveops',
+].includes(requestedSuite)
 assert(/^\d+$/.test(previewPort), 'Invalid preview port')
 assert(
   previewPort === '4173' || focusedShowcase,
@@ -118,11 +121,7 @@ try {
       await context.close()
     }
   }
-<<<<<<< HEAD
   const reportName = focusedShowcase
-=======
-  const reportName = ['focusloop', 'freshkeep'].includes(requestedSuite)
->>>>>>> origin/main
     ? `${process.argv.includes('--live') ? 'live-' : ''}${requestedSuite}-${engine}`
     : process.argv.includes('--live')
       ? 'live'
