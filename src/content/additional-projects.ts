@@ -104,7 +104,7 @@ export const additionalProjects: Project[] = [
   },
   {
     ...projectIndex.resolveops,
-    sourceRef: 'a9d8f66 + uncommitted implementation',
+    sourceRef: 'a52efee',
     focus: 'Scoped operations · Recoverable work · Isolated demonstrations',
     ownership:
       'My work connects the React role workspaces, NestJS authorization and ticket policies, PostgreSQL transactions, recoverable worker, service catalog and isolated demonstration tooling.',
@@ -184,26 +184,27 @@ export const additionalProjects: Project[] = [
       implementation:
         'The demo creates an expiring fictional organization and server-issued sessions. Role transitions revoke stale sessions, while ordinary ticket policies preserve authorization, expected versions and atomic history. Reset is scoped to the visitor’s own marked workspace.',
       verification:
-        'Application records include 117 unit tests, 129 PostgreSQL checks and four demo Chromium tests. A real database/browser smoke exercised requester-to-agent-to-requester closure, six matching audit events, worker processing and persistence after API restart. Readiness and ingress checks pass 17 supervisor/environment tests, real Nginx spoof/budget checks and healthy/unavailable probe checks.',
+        'Published main revision a52efee passes CI foundation checks, portfolio-demo verification (18 supervisor/environment checks and real Nginx ingress/privacy checks), public HTTPS smoke, 15-minute idle sleep/wake recovery (40.5 s cold wake with preserved session/ticket and post-wake worker processing), read-only Neon trusted-ingress bucket checks (24 verified loopback/Render/Cloudflare CIDRs) and human-paced hosted Chromium checks at 1440x900, 768x1024 and 390x844.',
       limit:
-        'These are reviewed local application records, not a fresh execution by this portfolio. Later resource-capped container runs failed restart and fresh-start readiness, despite an earlier complete pass. Hosted recovery, HTTPS, visitor-address handling and exact-release checks remain open.',
+        'These are reviewed application records, not rerun by this portfolio. Live trusted-ingress probing ran from one operator network alongside CI’s multi-IP Nginx fixture; hosted browser checks cover headless Chromium only (not Safari/VoiceOver or Canva visual parity); and free hosting sleeps between visits.',
     },
     verification: {
-      summary: 'Real workflow and isolation records; hosted acceptance pending',
+      summary:
+        'Hosted entry, isolation, sleep recovery and trusted ingress verified',
       scope:
-        'Application evidence reviewed 6 December 2026 · Uncommitted source snapshot',
+        'Application evidence reviewed 6 December 2026 · Published main revision a52efee',
       record: '/evidence/resolveops-verification.json',
     },
     result:
-      'The current application supports persisted role workflows and isolated no-signup entry in local verification. The portfolio describes that implementation while public interactive access is prepared.',
+      'The live demonstration lets visitors open an isolated fictional workspace without signup, follow requester-to-agent ticket closure, inspect release metadata and reset their workspace.',
     limitations:
-      'No public ResolveOps application is deployed. Container restart readiness needs fresh acceptance, followed by hosted security, recovery and release checks. Free hosting sleeps; it does not provide always-on background processing. The historical screenshot is not a current live capture.',
+      'Free hosting sleeps between visits and may take up to a minute to wake; rapid unthrottled bursts hit the 120 req/min API rate guard as designed. Live trusted-ingress checks probed one operator network alongside CI’s multi-IP fixture, hosted browser checks are Chromium-only, and the case-study screenshot remains a labeled historical preview.',
     lessons:
-      'Convenient demo entry still needs real boundaries. Per-visitor data, expiring sessions, bounded writes and truthful release information make the demonstration part of the engineering work.',
-    next: 'Complete recovery acceptance and separate free hosting, verify the public application, then enable the portfolio’s Try ResolveOps link.',
+      'Convenient demo entry still needs real boundaries. Per-visitor data, expiring sessions, trusted proxy hops, bounded writes and truthful release information make the demonstration part of the engineering work.',
+    next: 'Maintain the historical preview label until refreshed live captures are reviewed, and clean up a minor silent 403 query on requester ticket views.',
     evidence: [],
     snapshot:
-      'Private application worktree based on a9d8f66, reviewed 6 December 2026 with uncommitted implementation. The existing screenshot is a historical fictional preview. No company records, credentials or private source are published.',
+      'Published main revision a52efee, verified 6 December 2026 against the live Render demo and read-only Neon demo database. The existing screenshot is a labeled historical preview. No company records, raw visitor IPs, credentials or private source are published.',
   },
   {
     ...projectIndex.procura,

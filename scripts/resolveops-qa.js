@@ -4,6 +4,7 @@
   const origin = live
     ? 'https://joshuasalvacion.dev'
     : `http://127.0.0.1:${process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'}`
+  const demo = 'https://resolveops-2vpc.onrender.com'
   const checks = []
   const errors = []
   const failures = []
@@ -15,6 +16,23 @@
   page.on('response', (response) => {
     if (response.status() >= 400) failures.push(response.url())
   })
+  async function verifyDemoLink(link, label) {
+    await link.waitFor({ state: 'visible' })
+    const attributes = await link.evaluate((element) => ({
+      href: element.getAttribute('href'),
+      target: element.getAttribute('target'),
+      rel: element.getAttribute('rel')?.split(/\s+/) ?? [],
+      text: element.textContent?.trim() ?? '',
+    }))
+    check(
+      attributes.href === demo &&
+        attributes.target === '_blank' &&
+        attributes.rel.includes('noopener') &&
+        attributes.rel.includes('noreferrer') &&
+        attributes.text.includes('opens in a new tab'),
+      label,
+    )
+  }
   for (const [width, height] of [
     [1440, 900],
     [768, 1024],
@@ -33,15 +51,25 @@
       .waitFor()
     check(
       await page
-        .getByText('Interactive access in preparation', { exact: true })
+        .getByText('Interactive application · Fictional data', { exact: true })
         .isVisible(),
-      `Truthful pending access at ${width}px`,
+      `Live application status at ${width}px`,
+    )
+    await verifyDemoLink(
+      page.locator(`.case-actions a[href="${demo}"]`),
+      `Header live demo link at ${width}px`,
+    )
+    await verifyDemoLink(
+      page.getByRole('link', { name: /^Try ResolveOps/ }),
+      `Dedicated Try ResolveOps link at ${width}px`,
     )
     check(
-      (await page
-        .getByRole('link', { name: /Try ResolveOps|Live demo/ })
-        .count()) === 0,
-      `No unverified demo action at ${width}px`,
+      await page
+        .getByText(
+          'Free hosting can sleep between visits, so the first opening may take longer.',
+        )
+        .isVisible(),
+      `Sleep expectation disclosed at ${width}px`,
     )
     check(
       (await page
@@ -67,13 +95,14 @@
   const evidence = await record.json()
   check(
     evidence.project === 'ResolveOps' &&
-      evidence.publicDemo.url === null &&
-      evidence.publicDemo.status === 'not deployed',
-    'Evidence preserves the public deployment boundary',
+      evidence.publicDemo.url === demo &&
+      evidence.publicDemo.status === 'live',
+    'Evidence records the live public demo URL',
   )
   check(
-    evidence.applicationSnapshot.cleanPublishedRevisionVerified === false,
-    'Evidence does not certify an uncommitted source snapshot',
+    evidence.applicationSnapshot.cleanPublishedRevisionVerified === true &&
+      evidence.applicationSnapshot.shortRevision === 'a52efee',
+    'Evidence records the verified published revision',
   )
   const plain = await page
     .context()
@@ -84,9 +113,13 @@
     await fallback.goto(`${origin}/projects/resolveops`)
     check(
       await fallback
-        .getByText('Interactive access in preparation', { exact: true })
+        .getByText('Interactive application · Fictional data', { exact: true })
         .isVisible(),
-      'Pending entry remains readable without JavaScript',
+      'Live status remains readable without JavaScript',
+    )
+    await verifyDemoLink(
+      fallback.getByRole('link', { name: /^Try ResolveOps/ }),
+      'Try ResolveOps link works without JavaScript',
     )
     check(
       await fallback

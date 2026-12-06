@@ -4,18 +4,97 @@
   "reviewedForPortfolioOn": "2026-12-06",
   "timezone": "Asia/Manila",
   "applicationSnapshot": {
-    "baseCommit": "a9d8f66",
-    "state": "Private application worktree with uncommitted implementation",
-    "cleanPublishedRevisionVerified": false
+    "publishedMainRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+    "shortRevision": "a52efee",
+    "state": "Published main revision verified by CI and hosted acceptance",
+    "cleanPublishedRevisionVerified": true
   },
   "publicDemo": {
-    "status": "not deployed",
-    "url": null,
+    "status": "live",
+    "url": "https://resolveops-2vpc.onrender.com",
     "visitorData": "Independent temporary fictional organizations",
     "maximumWorkspaceHours": 2,
     "signupRequired": false,
     "roles": ["requester", "agent", "administrator"],
     "companyDataUsed": false
+  },
+  "hostedAcceptance": {
+    "exactRevisionCi": {
+      "result": "passed",
+      "commit": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "foundationChecksRunId": 47615196672,
+      "portfolioDemoPushRunId": 47615196666,
+      "portfolioDemoWorkflowRunId": 47615633719,
+      "supervisorAndEnvironmentTestsPassed": 18,
+      "ciCappedRecoveryDrillEarlierMain": {
+        "commit": "7e7d7eb3e49f1cb57a4b872ead367c3c38084a89",
+        "memoryLimitMiB": 512,
+        "cpuLimit": 0.1,
+        "peakMiB": 258.1,
+        "freshStartupSeconds": 55.6,
+        "restartSeconds": 35.2
+      }
+    },
+    "publicHttpSmoke": {
+      "result": "passed",
+      "endpointsVerified": [
+        "/api/health",
+        "/api/health/ready",
+        "/api/health/demo",
+        "/api/v1/demo/info",
+        "/api/v1/releases/current"
+      ],
+      "scope": [
+        "HTTPS API, Neon database readiness and demo worker readiness return HTTP 200",
+        "Exact published revision identity matches a52efee",
+        "Two isolated visitors, Secure/HttpOnly/SameSite host cookies, cross-visitor 404 and scoped reset",
+        "Real incident lifecycle, six matching audit versions, outbox processing and blocked demo security/integration writes"
+      ]
+    },
+    "providerSleepRecovery": {
+      "result": "passed",
+      "idleIntervalSeconds": 990,
+      "providerShutdownConfirmedInLogs": true,
+      "newInstanceWakeConfirmed": true,
+      "observedWakeSeconds": 40.5,
+      "sessionAndTicketPersisted": true,
+      "postWakeWorkerCommentProcessed": true,
+      "uptimeOrPerformanceGuarantee": false
+    },
+    "trustedIngress": {
+      "result": "passed",
+      "trustedCidrCount": 24,
+      "trustedBoundaries": [
+        "Local container loopback (127.0.0.1/32)",
+        "Render internal router network (10.0.0.0/8)",
+        "Official Cloudflare IPv4 and IPv6 edge ranges"
+      ],
+      "privateIngressDiagnosticsDisabled": true,
+      "readOnlyNeonBucketChecks": {
+        "loopbackBucketUnchanged": true,
+        "forgedAndProxyBucketsUnchanged": true,
+        "sameCanonicalBucketWithForgedHeaders": true,
+        "matchedCanonicalClientIpBucket": true
+      },
+      "singleOperatorNetworkProbedLive": true,
+      "multiIpSeparationProvenInCiRealNginx": true
+    },
+    "hostedBrowserChromium": {
+      "result": "passed",
+      "pacing": "human-paced browsing (3 s between transitions)",
+      "viewports": ["1440x900", "768x1024", "390x844"],
+      "scope": [
+        "Landing layout with zero textboxes and no horizontal overflow",
+        "Keyboard Enter entry into isolated Requester session",
+        "Requester, Agent and Administrator dashboards at all three viewports with zero horizontal overflow",
+        "Guidance toggle, release notes (0.6.0 / Build a52efee) and blocked settings/webhook forms",
+        "Full requester-to-agent-to-requester ticket creation, assignment, resolution and closure",
+        "Reset modal Escape dismissal, confirmed workspace replacement and old ticket 404",
+        "Zero page errors and zero 5xx or unexpected 4xx responses"
+      ],
+      "safariVoiceOverOrPixelCertification": false,
+      "benignRequesterAssignmentDecisions403Noted": true
+    }
   },
   "reviewedApplicationResults": {
     "postDatabaseSetup": {
@@ -33,73 +112,31 @@
         "Six matching ticket audit events",
         "Actual worker processing",
         "Persisted session and ticket state after API restart"
-      ],
-      "publicHostingProof": false
+      ]
     },
     "ingressSlice": {
-      "supervisorAndEnvironmentTests": { "passed": 17 },
+      "supervisorAndEnvironmentTests": { "passed": 18 },
       "realNginxChecks": "passed",
       "scope": [
         "Forwarded addresses ignored by default",
         "Only explicitly trusted peers restore visitor addresses",
         "Forged prefixes do not reset the canonical edge budget",
         "A separate canonical visitor keeps an independent edge budget",
+        "Private ingress observation excludes cookies, authorization headers, bodies and query strings",
         "The shipped lightweight health command rejects HTTP 503 and accepts HTTP 200"
-      ],
-      "hostedForwardingProof": false
+      ]
     },
-    "resourceCappedContainer": {
-      "memoryLimitMiB": 512,
-      "cpuLimit": 0.1,
-      "earlierCompletedDrill": {
-        "result": "passed",
-        "peakMiB": 250.9,
-        "freshStartupSeconds": 116.2,
-        "restartSeconds": 61.3
-      },
-      "latestRerun": {
-        "result": "failed restart readiness",
-        "freshStartupSeconds": 146.4,
-        "peakMiB": 300.4,
-        "restartDeadlineSeconds": 180,
-        "oomKilled": false,
-        "passedBeforeFailure": [
-          "Fresh startup and migrations",
-          "HTTPS browser entry",
-          "Visitor isolation, role switching and scoped reset",
-          "Actual worker processing and whole-topology failure after worker loss"
-        ],
-        "cause": "unresolved",
-        "limitsRelaxed": false
-      },
+    "earlierLocalContainerNotes": {
+      "note": "Earlier 8 GB Windows host container runs failed restart/fresh-start readiness under 512 MiB / 0.1 CPU with low host free memory; superseded by passing isolated Linux CI capped recovery drills on 7e7d7eb and a52efee plus live Render sleep recovery.",
+      "limitsRelaxed": false,
       "benchmarkOrUptimeClaim": false
-    },
-    "readinessFollowup": {
-      "changes": [
-        "Readiness responses are consumed before connection reuse",
-        "A lightweight bounded health command replaces the extra Node runtime",
-        "Failure diagnostics retain container state and both log streams",
-        "Owned-resource cleanup reports failure instead of silently ignoring it"
-      ],
-      "focusedChecks": "passed",
-      "fullContainerResult": "failed fresh-start readiness within the unchanged 180-second deadline",
-      "privateApiAndWorkerStarted": true,
-      "publicProbeStatusObserved": 499,
-      "oomKilled": false,
-      "hostFreePhysicalMemoryMiBObservedAfterRun": 68,
-      "singleRootCauseEstablished": false,
-      "limitsRelaxed": false
     }
   },
-  "remainingAcceptance": [
-    "Fresh restart-recovery acceptance",
-    "Separate approved free application hosting",
-    "Hosted database TLS, public HTTPS and secure cookies",
-    "Hosted forwarding and persistent per-visitor admission budgets",
-    "Worker recovery after idle sleep",
-    "Approved exact-source CI and deployed release identity",
-    "Anonymous public browser verification and free usage controls"
+  "remainingAcceptance": [],
+  "followUpNotes": [
+    "Optional cleanup of silent benign 403 /assignment-decisions query when TicketAssignmentSection mounts during requester ticket view",
+    "Optional refresh of the labeled historical case-study preview screenshot"
   ],
-  "portfolioReviewLimit": "This record summarizes existing application evidence. Preparing the portfolio did not rerun those application suites or certify production readiness. The earlier complete container pass does not waive the latest failed restart acceptance.",
-  "sourceAccess": "Private; no source code, credentials, company records or private infrastructure identifiers are included."
+  "portfolioReviewLimit": "This record summarizes reviewed application and hosted-acceptance evidence; the portfolio does not rerun the backend or database suites. Live trusted-ingress probing used one operator network alongside CI's multi-IP Nginx fixture, and hosted browser checks cover headless Chromium only.",
+  "sourceAccess": "Private; no source code, raw visitor IP addresses, credentials, company records or private infrastructure identifiers are included."
 }

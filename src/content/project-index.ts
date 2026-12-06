@@ -136,9 +136,9 @@ export const projectIndex = {
     headline: 'Service requests with an accountable history.',
     previewLabel:
       'Earlier fictional UI preview · Current system described below',
-    status: 'Service desk implemented · Demo in preparation',
+    status: 'Live portfolio demo',
     summary:
-      'A service desk with scoped ticket workflows, recoverable notifications, SLA reporting and catalog approvals. An isolated no-signup demonstration is being prepared for public access.',
+      'A service desk with scoped ticket workflows, recoverable notifications, SLA reporting and catalog approvals—with an isolated no-signup live demo.',
     demoUrl: resolveopsDemoUrl,
     stack: ['TypeScript', 'React', 'NestJS', 'Prisma', 'PostgreSQL'],
     screenshots: [

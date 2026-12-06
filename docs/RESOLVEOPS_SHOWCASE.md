@@ -1,84 +1,74 @@
 # ResolveOps portfolio integration
 
-The case study describes the current private ResolveOps implementation reviewed
-on 6 December 2026, based on `a9d8f66` plus uncommitted application work. It replaces
-the older November narrative that described worker delivery, SLA reports and the
-authenticated interface as unfinished. Those capabilities now exist with local
-application evidence. The public application is not deployed.
+The case study presents the live ResolveOps portfolio demonstration at
+`https://resolveops-2vpc.onrender.com`, built from published `main` revision
+`a52efee` and verified on 6 December 2026.
 
 ## Entry and release boundary
 
 `ResolveOpsDemoShowcase` explains the requester → support → requester closure
-journey and the private two-hour fictional workspaces. It renders a truthful
-preparation state with no disabled or broken demo link while
-`src/content/resolveops-demo.ts` exports `undefined`.
+journey and the private two-hour fictional workspaces. Because
+`src/content/resolveops-demo.ts` exports the verified bare HTTPS URL
+(`https://resolveops-2vpc.onrender.com`), both the case-study header action
+(**Live demo**) and the dedicated showcase action (**Try ResolveOps**) link to
+the same destination with `target="_blank"`, `rel="noopener noreferrer"`, a
+new-tab screen-reader disclosure, and a free-hosting cold-wake disclosure. The
+value is source-controlled so Vite and the Node prerenderer stay aligned.
 
-After hosted acceptance, replace that reviewed source value with the verified
-bare HTTPS application address. Never add credentials, query strings, temporary
-authentication links, localhost addresses or private network endpoints. The
-value feeds the existing `Project.demoUrl` links and the dedicated **Try
-ResolveOps** action. It is deliberately source-controlled rather than loaded
-independently from Vite and the Node prerenderer, so static HTML and hydration
-agree. No Vite environment variable or extra domain is required.
-
-The existing Vercel portfolio remains the visitor entry. The application backend
-and worker require their own approved free hosting; publishing this static case
-study does not deploy them. The demonstration uses the ordinary application
-source with separate data/configuration. It is not a browser simulation or an
-iframe, and no global security-header exception is introduced.
-
-Before enabling the public URL, verify restart recovery, hosted database TLS,
-HTTPS/cookies, actual trusted ingress and persistent visitor admission budgets,
-worker wake-up, exact approved artifact identity and anonymous visitor workflows.
-Preserve the restrictions on security administration, uploads and external
-integrations. Free hosting sleeps; do not describe it as always-on.
+The existing Vercel portfolio remains the visitor entry, while the application
+backend and separate worker run on Render Free (Ohio) backed by a dedicated
+isolated Neon Free database (`resolveops_demo`) using fictional data only. It is
+not a browser simulation or an iframe, and no global security-header exception
+is introduced.
 
 ## Evidence and claims
 
 The downloadable `public/evidence/resolveops-verification.json` is a sanitized
-summary of application records, not a new execution by the portfolio. It records
-the 117 unit, 129 PostgreSQL and four demo Chromium results after database setup,
-the real database/browser lifecycle smoke, and the later 17 supervisor/environment
-tests plus actual Nginx spoof/budget and 200/503 health-command checks.
+summary of reviewed application and hosted-acceptance records, not a fresh
+execution by the portfolio. For published `main` revision `a52efee`:
 
-It also preserves the latest failed resource-capped restart check. Fresh startup,
-visitor flows and worker-loss handling passed under 512 MiB / 0.1 CPU, but restart
-did not reach readiness within 180 seconds. The cause is unresolved. Earlier
-complete results remain historical and do not establish current recovery
-acceptance. Do not replace this distinction with a production-ready or live claim.
+- **Exact-revision CI:** `foundation-checks` (`47615196672`) and
+  `portfolio-demo` (`47615196666` / `47615633719`), including 18
+  supervisor/environment checks and real Nginx ingress/privacy checks.
+- **Public HTTP smoke:** `/api/health`, `/api/health/ready`, `/api/health/demo`,
+  `/api/v1/demo/info`, and `/api/v1/releases/current` (`a52efee`) return 200;
+  two visitors receive separate workspaces, Secure/HttpOnly/SameSite host
+  cookies, cross-visitor 404, real lifecycle/audit/outbox updates, and scoped
+  reset.
+- **Provider sleep/wake recovery:** 15-minute idle shutdown confirmed in
+  provider logs; next wake request started a new instance in 40.5 seconds (single
+  drill, not an uptime or performance promise) with preserved session/ticket and
+  post-wake worker processing.
+- **Trusted ingress & spoof resistance:** 24 verified CIDRs (`127.0.0.1/32`,
+  `10.0.0.0/8`, official Cloudflare IPv4/IPv6 ranges) configured with temporary
+  `DEMO_INGRESS_DIAGNOSTICS` returned to `0`. Read-only Neon verification
+  confirms `demo-ip:127.0.0.1` and forged/proxy buckets stay unchanged while
+  ordinary and forged-header entries bill the canonical visitor-IP bucket
+  (probed from one operator network alongside CI's multi-IP Nginx fixture).
+- **Hosted browser acceptance:** human-paced Playwright Chromium smoke passes at
+  `1440x900`, `768x1024`, and `390x844` (landing, keyboard entry, all three role
+  dashboards with zero overflow, `What's new` `0.6.0` / `Build a52efee`, blocked
+  settings/webhooks, full ticket lifecycle, reset modal with `Escape` and
+  confirmed replacement, zero `pageerror`, zero `5xx`). Headless Chromium does
+  not establish Safari/VoiceOver or Canva visual parity.
 
-A subsequent readiness follow-up drains response bodies, replaces repeated Node
-health-command startup with bounded BusyBox probing, retains stderr/container state
-on failure and verifies cleanup. Focused checks pass, but the whole-container run
-failed fresh-start readiness within the unchanged deadline. The private API/worker
-started and public Nginx logged a cancelled 499 request. Host memory headroom after
-the run was about 68 MiB and no container OOM was reported. A single cause remains
-unproven; neither failure is waived by the earlier pass.
-
-The current screenshot is the existing historical fictional preview, labeled as
-such. It is not proof of the new interactive workspace or current visual parity.
-Replace it only with reviewed, fully settled fictional captures and update the
-asset provenance/hash records. Do not publish loading-state test captures,
-private tickets, account details, database URLs, logs or application source.
+The current screenshot remains the labeled historical fictional preview and
+retains its SHA-256 integrity entry in `docs/preview-asset-manifest.json`. Do
+not publish private tickets, raw visitor IPs, credentials, database URLs, or
+private source links.
 
 ## Maintenance and verification
 
-Update only the ResolveOps entries in `project-index.ts`,
-`additional-projects.ts` and route metadata in `site.ts`; retain the other project
-work. `CaseStudy.tsx` mounts the dedicated showcase without changing its generic
-project content API. The showcase reuses the existing layout, labels, buttons and
-typography. The ordinary source remains private.
+Update only the ResolveOps entries in `resolveops-demo.ts`, `project-index.ts`,
+`additional-projects.ts`, `public/evidence/resolveops-verification.json`, and
+`scripts/resolveops-qa.js`; retain the other project work.
 
-After edits, use the existing lint, type/build/static-site and SEO checks, then
-verify the case study at desktop, tablet and phone widths. Check the no-URL state
-has no demo CTA and no dead link; after a real URL is enabled, check the generic
-and dedicated actions open the same HTTPS destination with a new-tab disclosure
-and `noopener noreferrer`. Coordinate publication with concurrent Procura and
-FreshKeep work before promoting the existing Vercel project. No source commit,
-public promotion or application deployment is established by this document.
-
-The focused `--suite=resolveops` Chromium check passes 19 assertions at 1440x900,
-768x1024 and 390x844: pending access, no unverified launch action/private source
-link, no horizontal overflow, evidence download, content without JavaScript and
-no browser errors or failed resources. The historical capture remains explicitly
-labeled. Public verification must run against the eventual promoted revision.
+After edits, run `npm run format:check`, `npm run check`, `npm run check:seo`,
+`node scripts/browser-smoke.mjs --suite=resolveops`, and
+`node scripts/browser-smoke.mjs --suite=expansion`. The `--suite=resolveops`
+Chromium check verifies at `1440x900`, `768x1024`, and `390x844` that both
+**Live demo** and **Try ResolveOps** target `https://resolveops-2vpc.onrender.com`
+with `noopener noreferrer` and new-tab disclosure, sleep expectation is shown,
+no private source link exists, no horizontal overflow occurs, the evidence JSON
+reports `publicDemo.status === 'live'` and `cleanPublishedRevisionVerified === true`,
+no-JS fallback works, and zero runtime errors or failed resources occur.
