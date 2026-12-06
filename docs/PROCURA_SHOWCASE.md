@@ -39,3 +39,7 @@ The suite covers the case study at 320/390/768/1440 pixels, homepage and collect
 The ordinary site gate has passed with all 15 primary pages, 761 internal references, both reviewed Procura captures and the existing FocusLoop asset hashes. A full audit reports zero known vulnerabilities. The initial whole-repository formatting command exposed pre-existing Windows checkout/style warnings; only changed files are formatted for this task. Publication, hosted CI and actual live verification are recorded separately in `RELEASE_STATUS.md` after completion.
 
 Concurrent ResolveOps integration is coordinated through Orca and remains truthful about its pending public application access. The combined release must also preserve the latest FreshKeep work from `origin/main` before promotion.
+
+## Published result
+
+Published to the existing portfolio on December 6. Runtime revision `e3c2cf6` includes the latest FreshKeep work and passed hosted CI on both feature and main branches. All18 Chromium suites and Firefox/WebKit compatibility passed. Actual public Procura checks passed51 assertions at320/390/768/1440px; ResolveOps pending access, FocusLoop interaction and FreshKeep interaction were also verified online. See `PROCURA_PORTFOLIO_RELEASE_VERIFICATION.json` and `RELEASE_STATUS.md` for exact deployment IDs, reports and retained limitations.

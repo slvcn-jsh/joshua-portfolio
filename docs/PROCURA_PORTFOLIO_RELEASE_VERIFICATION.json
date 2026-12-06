@@ -1,0 +1,187 @@
+{
+  "verifiedAt": "2026-12-06T03:52:57.171Z",
+  "origin": "https://joshuasalvacion.dev",
+  "entry": "https://joshuasalvacion.dev/projects/procura#product",
+  "runtimeRevision": "e3c2cf6cd26fb82ea3099cc20d530533877d3403",
+  "deploymentId": "dpl_G9p8SvhMiuZd4yJ9pcHwZyEUZ5mN",
+  "deploymentUrl": "https://joshua-portfolio-j2fqow4c8-joshua-salvacions-projects.vercel.app",
+  "rollbackDeploymentId": "dpl_GgWBtb3KuLcaJgZ5xyLFoWU8SYnT",
+  "sourcePublishedToMain": true,
+  "ci": [
+    {
+      "run": 47585981557,
+      "conclusion": "success",
+      "scope": "Feature branch, exact runtime revision; all18Chromium suites, Firefox/WebKit compatibility, types/lint/build/static/SEO/audit"
+    },
+    {
+      "run": 47586723466,
+      "conclusion": "success",
+      "scope": "Main branch, same runtime revision"
+    }
+  ],
+  "publicChecks": {
+    "origin": "https://joshuasalvacion.dev",
+    "routes": 14,
+    "headers": "pass",
+    "canonicalAndSitemap": "pass",
+    "missingRouteAndAsset": 404,
+    "approvedResumeSha256": "1854a1d13980b57337470da29ddea30eadd2ddb8a242bb2ebbbb47481cb4211c",
+    "projectImages": 4,
+    "currentCaptureAssets": 4,
+    "reviewedExpansionAssets": 9,
+    "verificationRecords": 2,
+    "certificatePdfs": 2,
+    "eventPhotos": 3,
+    "immutableAssets": "pass",
+    "themeBootstrap": "pass"
+  },
+  "liveBrowser": {
+    "procura": {
+      "assertions": 51,
+      "checks": [
+        "Case-study demo link preserves the verified external destination and new-tab safety at 320px",
+        "Visitor walkthrough exposes an accessible launch action at 320px",
+        "Case study explains credential-free access and the shared fictional-data boundary at 320px",
+        "Current persisted workflow replaces obsolete request-only implementation claims at 320px",
+        "Private source boundaries remain visible and no private repository link is exposed at 320px",
+        "Two reviewed Procura captures are available at 320px",
+        "Reviewed /images/projects/procura-workspace.webp loads with descriptive text and correct intrinsic dimensions at 320px",
+        "Reviewed /images/projects/procura-demo-mobile.webp loads with descriptive text and correct intrinsic dimensions at 320px",
+        "Procura case study has no page-level horizontal overflow at 320px",
+        "Case-study demo link preserves the verified external destination and new-tab safety at 390px",
+        "Visitor walkthrough exposes an accessible launch action at 390px",
+        "Case study explains credential-free access and the shared fictional-data boundary at 390px",
+        "Current persisted workflow replaces obsolete request-only implementation claims at 390px",
+        "Private source boundaries remain visible and no private repository link is exposed at 390px",
+        "Two reviewed Procura captures are available at 390px",
+        "Reviewed /images/projects/procura-workspace.webp loads with descriptive text and correct intrinsic dimensions at 390px",
+        "Reviewed /images/projects/procura-demo-mobile.webp loads with descriptive text and correct intrinsic dimensions at 390px",
+        "Procura case study has no page-level horizontal overflow at 390px",
+        "Case-study demo link preserves the verified external destination and new-tab safety at 768px",
+        "Visitor walkthrough exposes an accessible launch action at 768px",
+        "Case study explains credential-free access and the shared fictional-data boundary at 768px",
+        "Current persisted workflow replaces obsolete request-only implementation claims at 768px",
+        "Private source boundaries remain visible and no private repository link is exposed at 768px",
+        "Two reviewed Procura captures are available at 768px",
+        "Reviewed /images/projects/procura-workspace.webp loads with descriptive text and correct intrinsic dimensions at 768px",
+        "Reviewed /images/projects/procura-demo-mobile.webp loads with descriptive text and correct intrinsic dimensions at 768px",
+        "Procura case study has no page-level horizontal overflow at 768px",
+        "Case-study demo link preserves the verified external destination and new-tab safety at 1440px",
+        "Visitor walkthrough exposes an accessible launch action at 1440px",
+        "Case study explains credential-free access and the shared fictional-data boundary at 1440px",
+        "Current persisted workflow replaces obsolete request-only implementation claims at 1440px",
+        "Private source boundaries remain visible and no private repository link is exposed at 1440px",
+        "Two reviewed Procura captures are available at 1440px",
+        "Reviewed /images/projects/procura-workspace.webp loads with descriptive text and correct intrinsic dimensions at 1440px",
+        "Reviewed /images/projects/procura-demo-mobile.webp loads with descriptive text and correct intrinsic dimensions at 1440px",
+        "Procura case study has no page-level horizontal overflow at 1440px",
+        "Enlarged capture closes with Escape and restores its trigger focus",
+        "The demo launch action participates in native keyboard navigation",
+        "A sanitized public verification record is downloadable",
+        "Verification counts are attributed to the December5 application checks, not invented new executions",
+        "Public verification evidence contains no credentials, session material or local filesystem paths",
+        "Procura project card offers the live demo at 390px",
+        "Project collection remains within the 390px viewport",
+        "The selected Procura home slide offers the live demo at 390px",
+        "The Procura home slide remains within the 390px viewport",
+        "Procura project card offers the live demo at 1440px",
+        "Project collection remains within the 1440px viewport",
+        "The selected Procura home slide offers the live demo at 1440px",
+        "The Procura home slide remains within the 1440px viewport",
+        "Procura integration requires no CSP exceptions or embedded frame",
+        "Portfolio integration has no uncaught page errors or failed resources"
+      ],
+      "caseViewports": [320, 390, 768, 1440],
+      "collectionAndHomeViewports": [390, 1440],
+      "externalDemo": "https://procura-mauve.vercel.app",
+      "policy": "Actual public responses; no interception or remote authentication",
+      "errors": 0,
+      "failedResources": 0
+    },
+    "resolveops": {
+      "checks": [
+        "Truthful pending access at 1440px",
+        "No unverified demo action at 1440px",
+        "No private source link at 1440px",
+        "No horizontal overflow at 1440px",
+        "Truthful pending access at 768px",
+        "No unverified demo action at 768px",
+        "No private source link at 768px",
+        "No horizontal overflow at 768px",
+        "Truthful pending access at 390px",
+        "No unverified demo action at 390px",
+        "No private source link at 390px",
+        "No horizontal overflow at 390px",
+        "Sanitized evidence download is available",
+        "Evidence preserves the public deployment boundary",
+        "Evidence does not certify an uncommitted source snapshot",
+        "Pending entry remains readable without JavaScript",
+        "Verification remains available without JavaScript",
+        "No browser runtime errors",
+        "No failed resources"
+      ],
+      "errors": [],
+      "failures": []
+    },
+    "focusloop": {
+      "caseViewports": [320, 390, 768, 1440],
+      "video": "plays with English captions",
+      "demo": "complete same-origin browser journey",
+      "policy": "actual production CSP, no response interception",
+      "cleanUrls": "full preview and standalone demo loaded without file extensions",
+      "errors": 0,
+      "failedResources": 0
+    },
+    "freshkeep": {
+      "layouts": [
+        {
+          "width": 390,
+          "iframe": "loaded under same-origin policy",
+          "entryUseHistorySearchReset": "passed",
+          "overflow": false
+        },
+        {
+          "width": 1070,
+          "iframe": "loaded under same-origin policy",
+          "entryUseHistorySearchReset": "passed",
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "iframe": "loaded under same-origin policy",
+          "entryUseHistorySearchReset": "passed",
+          "overflow": false
+        }
+      ],
+      "media": {
+        "duration": 72,
+        "readyState": 4
+      },
+      "captions": 8,
+      "resourceFailures": [],
+      "consoleErrors": []
+    }
+  },
+  "media": {
+    "manifest": "procura-media-manifest.json",
+    "actualSyntheticCaptures": 2,
+    "responsiveDerivatives": 3,
+    "existingApprovedMediaPreserved": true
+  },
+  "security": {
+    "gitleaks": "No leaks in staged changes and release range",
+    "dependencyAudit": "Zero known vulnerabilities",
+    "privateApplicationSourcePublished": false,
+    "newServicesOrDomains": false,
+    "productionProtectionChanged": false
+  },
+  "limitations": [
+    "Public application verification counts are attributed to December5 reports; this portfolio release did not rerun the private application suites.",
+    "The separate Procura application uses shared fictional records and normal server authentication.",
+    "ResolveOps interactive access remains in preparation; no public application URL was enabled.",
+    "Initial live FocusLoop disclosure click timed out; the unchanged suite passed on rerun without changing assertions, timeouts or site source.",
+    "The initial Windows full-repository formatting command reported pre-existing checkout/style warnings; changed files passed scoped formatting.",
+    "Hosted CI warns that older checkout/setup-node/upload-artifact action majors target deprecated Node20, forced to Node24; all checks passed.",
+    "Browser compatibility runs do not establish physical-device accessibility certification or company production acceptance."
+  ]
+}
