@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 
 const origin = new URL(process.argv[2] || '')
 assert(
@@ -79,6 +80,10 @@ assert(
   'Existing FocusLoop showcase must remain',
 )
 const report = {
+  deploymentId: process.argv[3] || null,
+  sourceRevision: execFileSync('git', ['rev-parse', 'HEAD'], {
+    encoding: 'utf8',
+  }).trim(),
   verifiedAt: new Date().toISOString(),
   origin: origin.origin,
   anonymous: true,

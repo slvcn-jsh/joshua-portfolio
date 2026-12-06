@@ -1,6 +1,19 @@
 # Release status
 
-## Current production release — FocusLoop showcase, December 6, 2026
+## Current production release — FreshKeep showcase, December 6, 2026
+
+- Existing public portfolio: **https://joshuasalvacion.dev**. FreshKeep is embedded in its existing case study at **https://joshuasalvacion.dev/projects/freshkeep#product**; no separate website or domain was created.
+- Application source: `1dca5d7`, pushed to `main`, preserving the preceding `ee899aa` / FocusLoop release. The ready candidate was built from these reviewed working-tree changes before the feature commit; deployment metadata records its `ee899aa` baseline and working-tree status rather than falsely claiming a different Git source revision.
+- Promoted deployment: `dpl_GgWBtb3KuLcaJgZ5xyLFoWU8SYnT`, READY, unique URL https://joshua-portfolio-my0pgtz4f-joshua-salvacions-projects.vercel.app. Production target and owner/project were verified before publication. The public alias was switched only after local verification; unique deployment protection was not changed.
+- The existing project still has no Git connection. Publication used its authenticated CLI, followed by promotion; pushing Git alone does not publish this project. No DNS, registrar, plan, access protection or global security allowance was changed.
+- FreshKeep uses one same-origin demo iframe, with exact `/demos/freshkeep/demo[.html]` frame-policy exceptions; other pages retain `DENY` / `frame-ancestors 'none'`. Its 72-second AVP is clearly labeled as independent synthetic native screen captures, not a live interaction recording.
+- Pre-release verification: clean install reported zero vulnerabilities; lint, type/build, both showcase hash validators, site checks, SEO fixtures and formatting passed. All sixteen Chromium suites passed across the full sweep and resumed suites. The light and dark sweeps each covered 75 route/viewport states. The broader checks found and resolved a missing transcript-link underline and the visible no-JS fallback; no failed assertion was suppressed.
+- Anonymous production verification passed all fourteen portfolio routes, canonical/sitemap/robots, security headers, genuine 404s, approved media/PDF integrity, immutable application assets and theme bootstrap. All fourteen FreshKeep public files matched the reviewed hashes and sizes; clean URLs worked, demo framing was same-origin-only, and the video returned 206 for a range request. See `FRESHKEEP_RELEASE_VERIFICATION.json`.
+- Actual live FreshKeep browser interaction passed at 390/1070/1440px, including independent batches, entry, over-consumption rejection, stock use/history/search/reset/Escape, actual MP4 playback and eight caption cues. Live FocusLoop checks also passed at 320/390/768/1440px, preserving its previous functionality. These live tests used no response interception or authentication bypass.
+- Hosted [Portfolio quality CI for `1dca5d7`](https://github.com/slvcn-jsh/joshua-portfolio/actions/runs/47584875524) completed successfully: clean install, lint/type/build/static checks, SEO fixtures, all sixteen Chromium suites, Firefox/WebKit compatibility, artifact upload and dependency audit. This is confirmed hosted evidence in addition to the separate local and live-production checks.
+- Rollback: the previous FocusLoop production deployment remains `dpl_5rtPfdnMps9UiKWYMNN9JgbnFNzY`. No old deployment was deleted. The integration stash was retained as a local recovery copy; unrelated Procura/ResolveOps work in the `char` worktree was not deployed.
+
+## Previous production release — FocusLoop showcase, December 6, 2026
 
 - Primary public portfolio: **https://joshuasalvacion.dev**. The owner authorized
   publishing the completed FocusLoop showcase to this existing project.
