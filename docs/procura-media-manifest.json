@@ -1,0 +1,27 @@
+{
+  "reviewedOn": "2026-12-06",
+  "treatment": "Actual application screenshots, WebP compression and metadata stripping only; no generated or reconstructed UI.",
+  "scope": "Controlled local synthetic demo; authentication only, no business mutations.",
+  "assets": [
+    {
+      "path": "/images/projects/procura-workspace.webp",
+      "source": "isolated-synthetic-demo/procura-workspace.png",
+      "context": "Actual local server-authenticated inventory workspace; controlled synthetic test database, shared-demo notice retained.",
+      "width": 1440,
+      "height": 1100,
+      "bytes": 94626,
+      "sha256": "b19219ed1dde9bb20ae23ab5a692fb5597dabd3e31ffc339ff02e48ccbf70e34",
+      "sourceSha256": "b92502ecb9db0e3c94d057813f0e1699bc1506128faa9c89c50461d44fd90d49"
+    },
+    {
+      "path": "/images/projects/procura-demo-mobile.webp",
+      "source": "isolated-synthetic-demo/procura-demo-mobile.png",
+      "context": "Actual mobile demo entry, first viewport; no signup or credential entry. Remaining role cards continue below the capture.",
+      "width": 390,
+      "height": 844,
+      "bytes": 25400,
+      "sha256": "4c2036b6823c0bafe92dc9e34d0ab204f2c8f282829aded39cf8308f617d9dff",
+      "sourceSha256": "5405a81a43d956273d3df217e873ea39c444751d369f467df854e095ee784715"
+    }
+  ]
+}

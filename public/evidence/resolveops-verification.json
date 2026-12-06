@@ -1,0 +1,105 @@
+{
+  "project": "ResolveOps",
+  "recordType": "Sanitized summary of reviewed application verification records",
+  "reviewedForPortfolioOn": "2026-12-06",
+  "timezone": "Asia/Manila",
+  "applicationSnapshot": {
+    "baseCommit": "a9d8f66",
+    "state": "Private application worktree with uncommitted implementation",
+    "cleanPublishedRevisionVerified": false
+  },
+  "publicDemo": {
+    "status": "not deployed",
+    "url": null,
+    "visitorData": "Independent temporary fictional organizations",
+    "maximumWorkspaceHours": 2,
+    "signupRequired": false,
+    "roles": ["requester", "agent", "administrator"],
+    "companyDataUsed": false
+  },
+  "reviewedApplicationResults": {
+    "postDatabaseSetup": {
+      "unitTests": { "passed": 117, "api": 99, "web": 18 },
+      "postgresqlIntegration": { "passed": 129, "suites": 15 },
+      "demoChromium": { "passed": 4 },
+      "lintTypeCheckBuild": "passed"
+    },
+    "realDatabaseBrowserSmoke": {
+      "result": "passed",
+      "scope": [
+        "Certificate-verified database connection and all 21 migrations",
+        "No-signup entry and role switching",
+        "Requester creation, agent handling and requester-confirmed closure",
+        "Six matching ticket audit events",
+        "Actual worker processing",
+        "Persisted session and ticket state after API restart"
+      ],
+      "publicHostingProof": false
+    },
+    "ingressSlice": {
+      "supervisorAndEnvironmentTests": { "passed": 17 },
+      "realNginxChecks": "passed",
+      "scope": [
+        "Forwarded addresses ignored by default",
+        "Only explicitly trusted peers restore visitor addresses",
+        "Forged prefixes do not reset the canonical edge budget",
+        "A separate canonical visitor keeps an independent edge budget",
+        "The shipped lightweight health command rejects HTTP 503 and accepts HTTP 200"
+      ],
+      "hostedForwardingProof": false
+    },
+    "resourceCappedContainer": {
+      "memoryLimitMiB": 512,
+      "cpuLimit": 0.1,
+      "earlierCompletedDrill": {
+        "result": "passed",
+        "peakMiB": 250.9,
+        "freshStartupSeconds": 116.2,
+        "restartSeconds": 61.3
+      },
+      "latestRerun": {
+        "result": "failed restart readiness",
+        "freshStartupSeconds": 146.4,
+        "peakMiB": 300.4,
+        "restartDeadlineSeconds": 180,
+        "oomKilled": false,
+        "passedBeforeFailure": [
+          "Fresh startup and migrations",
+          "HTTPS browser entry",
+          "Visitor isolation, role switching and scoped reset",
+          "Actual worker processing and whole-topology failure after worker loss"
+        ],
+        "cause": "unresolved",
+        "limitsRelaxed": false
+      },
+      "benchmarkOrUptimeClaim": false
+    },
+    "readinessFollowup": {
+      "changes": [
+        "Readiness responses are consumed before connection reuse",
+        "A lightweight bounded health command replaces the extra Node runtime",
+        "Failure diagnostics retain container state and both log streams",
+        "Owned-resource cleanup reports failure instead of silently ignoring it"
+      ],
+      "focusedChecks": "passed",
+      "fullContainerResult": "failed fresh-start readiness within the unchanged 180-second deadline",
+      "privateApiAndWorkerStarted": true,
+      "publicProbeStatusObserved": 499,
+      "oomKilled": false,
+      "hostFreePhysicalMemoryMiBObservedAfterRun": 68,
+      "singleRootCauseEstablished": false,
+      "limitsRelaxed": false
+    }
+  },
+  "remainingAcceptance": [
+    "Fresh restart-recovery acceptance",
+    "Separate approved free application hosting",
+    "Hosted database TLS, public HTTPS and secure cookies",
+    "Hosted forwarding and persistent per-visitor admission budgets",
+    "Worker recovery after idle sleep",
+    "Approved exact-source CI and deployed release identity",
+    "Anonymous public browser verification and free usage controls"
+  ],
+  "portfolioReviewLimit": "This record summarizes existing application evidence. Preparing the portfolio did not rerun those application suites or certify production readiness. The earlier complete container pass does not waive the latest failed restart acceptance.",
+  "sourceAccess": "Private; no source code, credentials, company records or private infrastructure identifiers are included."
+}

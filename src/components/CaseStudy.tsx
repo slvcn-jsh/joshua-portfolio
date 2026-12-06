@@ -14,6 +14,8 @@ import { TechnologyList } from './TechnologyList'
 import { ImageViewer } from './ImageViewer'
 import { ResponsiveCapture } from './ResponsiveCapture'
 import { FocusLoopShowcase } from './FocusLoopShowcase'
+import { ProcuraDemoShowcase } from './ProcuraDemoShowcase'
+import { ResolveOpsDemoShowcase } from './ResolveOpsDemoShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -154,6 +156,12 @@ export function CaseStudy({ project: p }: { project: Project }) {
           <section id="product" className="case-section">
             <h2>Inside the application</h2>
             {p.slug === 'focusloop' && <FocusLoopShowcase />}
+            {p.slug === 'procura' && p.demoUrl && (
+              <ProcuraDemoShowcase href={p.demoUrl} />
+            )}
+            {p.slug === 'resolveops' && (
+              <ResolveOpsDemoShowcase href={p.demoUrl} />
+            )}
             {interactive ? (
               <ProductExplorer project={p} />
             ) : (

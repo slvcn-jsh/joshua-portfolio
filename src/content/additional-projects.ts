@@ -104,61 +104,61 @@ export const additionalProjects: Project[] = [
   },
   {
     ...projectIndex.resolveops,
-    sourceRef: '5195969',
-    focus: 'Authorization · Concurrency · Transactional audit',
+    sourceRef: 'a9d8f66 + uncommitted implementation',
+    focus: 'Scoped operations · Recoverable work · Isolated demonstrations',
     ownership:
-      'My work covers the React workspaces, NestJS API, persisted identity, ticket lifecycle, database integration and regression checks.',
+      'My work connects the React role workspaces, NestJS authorization and ticket policies, PostgreSQL transactions, recoverable worker, service catalog and isolated demonstration tooling.',
     problem:
       'Requesters and support agents need a shared view of an incident, but they should not have the same permissions. Simultaneous changes must not silently overwrite assignments, status or resolution history.',
     solution:
-      'I built a guarded incident workflow with server-issued sessions, organization/team/resource scope, manual assignment and version-aware mutations. The requester confirms resolution; the API enforces transitions independently of the interface.',
+      'I connected authenticated role workspaces to server-enforced ticket operations, notifications, SLA policies and reports, knowledge articles, assignment controls and catalog approvals. A separate demo configuration creates a private fictional workspace without signup while using the same application code.',
     features: [
       {
-        title: 'Request',
-        text: 'Create an incident or service request and inspect authorized tickets.',
+        title: 'Request & approve',
+        text: 'Report incidents or use published service templates, with eligible approval decisions and scoped knowledge articles.',
       },
       {
-        title: 'Coordinate',
-        text: 'Assign an agent manually and separate public comments from internal notes.',
+        title: 'Handle & resolve',
+        text: 'Assign support, separate public comments from internal notes and follow versioned states through requester-confirmed closure.',
       },
       {
-        title: 'Trace',
-        text: 'Review persisted lifecycle and assignment history with version-conflict handling.',
+        title: 'Recover & inspect',
+        text: 'Process recoverable in-app notifications and inspect SLA results, assignment decisions and transactional audit history.',
       },
     ],
     workflow: [
       {
         title: 'Submit',
-        text: 'A signed-in requester creates a scoped ticket.',
+        text: 'The requester reports an issue or chooses a service template.',
       },
       {
         title: 'Handle',
-        text: 'Support assigns, comments and moves through allowed states.',
+        text: 'Eligible staff approve when required; support assigns, comments and resolves.',
       },
       {
         title: 'Confirm',
-        text: 'The requester confirms resolution; events retain the history.',
+        text: 'The requester confirms resolution while history retains each committed transition.',
       },
     ],
     system: [
       {
         boundary: 'Browser',
         title: 'React + TypeScript',
-        text: 'Authenticated queue, ticket controls and account/team management.',
+        text: 'Requester, agent and administrator workspaces share scoped API contracts and recovery states.',
       },
       {
         boundary: 'Server authority',
         title: 'NestJS modules',
-        text: 'Sessions, resource scope, lifecycle guards and expected-version checks.',
+        text: 'Sessions, current actor checks, organization/team scope, approvals and optimistic ticket versions.',
       },
       {
         boundary: 'Persistence',
         title: 'Prisma → PostgreSQL',
-        text: 'Ticket, history and outbox writes share a transaction. No delivery worker yet.',
+        text: 'Ticket changes, audit events and outbox work commit together. A separate worker processes recoverable effects.',
       },
     ],
     architectureNote:
-      'Implemented request path: browser → guarded API → database. The fictional preview is separate and grants no permissions. Durable outbox storage does not imply event delivery.',
+      'The browser uses the guarded API; PostgreSQL owns the committed state and outbox. A separate worker handles delivery and recovery. The portfolio demo uses the same application with isolated fictional data; its worker sleeps when free hosting sleeps.',
     decisions: [
       {
         title: 'The API owns permissions',
@@ -170,7 +170,7 @@ export const additionalProjects: Project[] = [
       },
       {
         title: 'Commit history with the change',
-        text: 'Ticket updates, their audit trail and outbox records commit together. The outbox prepares for future recoverable processing; without a worker it is not an automation system.',
+        text: 'Ticket updates, audit events and outbox work commit together. Worker effects use receipt and lease checks so interrupted processing can recover without treating a stored event as already delivered.',
         evidence: {
           label: 'Transactional ticket mutations',
           path: 'tickets/tickets.service.ts',
@@ -178,129 +178,151 @@ export const additionalProjects: Project[] = [
       },
     ],
     account: {
-      title: 'Two agents changing the same ticket',
+      title: 'One ticket across three roles',
       problem:
-        'A stale interface can submit an action after another agent has changed the record.',
+        'A demonstration should be easy to enter, but changing roles must not cross another visitor’s workspace or allow stale actions to overwrite current records.',
       implementation:
-        'Mutations check an expected version and reject conflicting writes. Lifecycle rules and assignment constraints protect the database even when the browser is stale.',
+        'The demo creates an expiring fictional organization and server-issued sessions. Role transitions revoke stale sessions, while ordinary ticket policies preserve authorization, expected versions and atomic history. Reset is scoped to the visitor’s own marked workspace.',
       verification:
-        'The repository records 10 unit/HTTP, 19 PostgreSQL integration and 24 Chromium tests. Checks include permissions, lifecycle conflicts, assignment consistency and browser workflows.',
+        'Application records include 117 unit tests, 129 PostgreSQL checks and four demo Chromium tests. A real database/browser smoke exercised requester-to-agent-to-requester closure, six matching audit events, worker processing and persistence after API restart. Readiness and ingress checks pass 17 supervisor/environment tests, real Nginx spoof/budget checks and healthy/unavailable probe checks.',
       limit:
-        'Reviewed historical results, not a new execution. The recorded hosted pipeline passed those checks but failed its dependency-audit gate; the overall pipeline was not green.',
+        'These are reviewed local application records, not a fresh execution by this portfolio. Later resource-capped container runs failed restart and fresh-start readiness, despite an earlier complete pass. Hosted recovery, HTTPS, visitor-address handling and exact-release checks remain open.',
     },
     verification: {
-      summary: 'API, database & browser test records',
-      scope: 'Repository status · 18 November 2026 · Audit gate unresolved',
+      summary: 'Real workflow and isolation records; hosted acceptance pending',
+      scope:
+        'Application evidence reviewed 6 December 2026 · Uncommitted source snapshot',
+      record: '/evidence/resolveops-verification.json',
     },
     result:
-      'The first authenticated incident slice works locally. The broader fictional interface preview remains separate from the persisted workflow.',
+      'The current application supports persisted role workflows and isolated no-signup entry in local verification. The portfolio describes that implementation while public interactive access is prepared.',
     limitations:
-      'No production deployment. Automated assignment, worker recovery, measured SLA reports, account recovery and the unified interface remain unfinished.',
+      'No public ResolveOps application is deployed. Container restart readiness needs fresh acceptance, followed by hosted security, recovery and release checks. Free hosting sleeps; it does not provide always-on background processing. The historical screenshot is not a current live capture.',
     lessons:
-      'A durable record and a delivered action are different guarantees. I keep that boundary explicit rather than presenting stored outbox events as completed automation.',
-    next: 'Resolve dependency advisories, integrate the authenticated UI and implement recoverable workers with failure-path tests.',
+      'Convenient demo entry still needs real boundaries. Per-visitor data, expiring sessions, bounded writes and truthful release information make the demonstration part of the engineering work.',
+    next: 'Complete recovery acceptance and separate free hosting, verify the public application, then enable the portfolio’s Try ResolveOps link.',
     evidence: [],
     snapshot:
-      'Private source snapshot 5195969, inspected 18 November 2026. Preview captures are explicitly labeled; no real tickets or private accounts are published.',
+      'Private application worktree based on a9d8f66, reviewed 6 December 2026 with uncommitted implementation. The existing screenshot is a historical fictional preview. No company records, credentials or private source are published.',
   },
   {
     ...projectIndex.procura,
-    sourceRef: 'cf40460',
-    focus: 'Business rules · Versioned transitions · Audit consistency',
+    sourceRef: '9e83d7c + uncommitted application changes',
+    focus: 'Procurement lifecycle · Concurrency controls · Audit consistency',
     ownership:
-      'My work connects the React request interface to Express policies, validated inputs, PostgreSQL transactions and authorization/concurrency tests.',
+      'My work connects the React procurement interface to Express policies, validated commands, PostgreSQL transactions, audit writes and authorization/concurrency tests.',
     problem:
-      'Employees need to submit purchasing needs, managers need to decide them, and reviewers need an attributed history. Administrative access should not automatically mean approval authority.',
+      'A purchasing decision is only one step. Teams also need orders, partial deliveries, stock movements and a history that agrees with the resulting records—even when people edit concurrently or retry an interrupted operation.',
     solution:
-      'I implemented the request-to-decision slice: multi-line drafts, submission, manager approval or rejection, scoped search and persisted history. The wider procurement workspace is a roadmap, not a completed receiving or inventory system.',
+      'I connected the persisted request-to-audit workflow: owned drafts, manager decisions, supplier orders, receiving, inventory movements and reports. The live showcase offers six ready-made server-authenticated roles and a guided route through fictional data, with no signup or manual password entry.',
     features: [
       {
-        title: 'Prepare',
-        text: 'Create and edit owned drafts with validated line items.',
+        title: 'Request & decide',
+        text: 'Create multi-line drafts, submit them and make eligible manager decisions. Self-approval and administrative approval bypasses are rejected.',
       },
       {
-        title: 'Decide',
-        text: 'Managers review submitted requests; self-approval and non-manager decisions are rejected.',
+        title: 'Order & receive',
+        text: 'Maintain suppliers, issue purchase orders and record partial or complete deliveries with command identity and quantity ceilings.',
       },
       {
-        title: 'Inspect',
-        text: 'Search authorized records and inspect attributed status and approval history.',
+        title: 'Track & inspect',
+        text: 'Issue, adjust, transfer and return stock; review reorder thresholds, reconciliation, audit history and scoped reports with exports.',
       },
     ],
     workflow: [
-      { title: 'Draft', text: 'The owner creates and edits request lines.' },
       {
-        title: 'Submit',
-        text: 'Validation and a version check protect the transition.',
+        title: 'Request',
+        text: 'An employee creates and submits owned request lines.',
       },
       {
-        title: 'Review',
-        text: 'A manager decides; the decision and event commit together.',
+        title: 'Decide',
+        text: 'An eligible manager approves or rejects the request.',
+      },
+      {
+        title: 'Purchase',
+        text: 'Purchasing selects a supplier and issues an order.',
+      },
+      {
+        title: 'Receive',
+        text: 'Warehouse records accepted quantities and resulting stock.',
+      },
+      {
+        title: 'Inspect',
+        text: 'Auditors follow the source records, ledger and reports.',
       },
     ],
     system: [
       {
         boundary: 'Browser',
         title: 'React + Vite',
-        text: 'Draft forms, review queue, server search and request history.',
+        text: 'Role-specific queues, searchable directories, recoverable stock commands, print views and exports.',
       },
       {
         boundary: 'Server authority',
         title: 'Express + Zod',
-        text: 'Cookie sessions, object policies, validated commands and versions.',
+        text: 'Cookie sessions, object policies, validated commands, version checks and exact-money transport.',
       },
       {
         boundary: 'Persistence',
         title: 'Prisma → PostgreSQL',
-        text: 'Business write and audit event share one transaction.',
+        text: 'Business writes, stock ledger, balances and audit events commit through bounded transactions.',
       },
     ],
     architectureNote:
-      'Implemented single-organization modular monolith. Development-only fictional roles cannot authenticate API calls. Receiving and inventory are outside this persisted path.',
+      'Single-organization modular monolith with separate validation, identity, policy, service and persistence boundaries. Demo role choices still use normal server login. Development-only fixture roles cannot grant API access, and no multi-tenant or private visitor isolation is claimed.',
     decisions: [
       {
-        title: 'Separate administration from approval',
-        text: 'I keep approval as an explicit manager policy, with a self-approval check. An administrator can maintain an owned request without gaining decision authority.',
+        title: 'Keep authority on the server',
+        text: "Manager eligibility, object access and expected versions are checked independently of the interface. Public demo administration is read-only, and shared passwords and other visitors' sessions are protected.",
         evidence: {
-          label: 'Request policy and decision service',
-          path: 'requests/policy.ts',
+          label: 'Role, object and demo-administration checks',
+          path: 'authorization checks',
         },
       },
       {
-        title: 'Reject stale decisions',
-        text: 'Updates match the expected version and eligible state before changing anything. A stale edit or simultaneous decision returns a conflict instead of replacing newer work.',
+        title: 'Treat retries as the same logical command',
+        text: 'Receipt and stock commands retain identity and payload hashes. Compatible retries replay the committed result; changed payloads, over-receiving and stale versions return explicit conflicts instead of duplicating a movement.',
         evidence: {
-          label: 'Version-aware request transactions',
-          path: 'requests/service.ts',
+          label: 'Concurrent receiving, replay and rollback regressions',
+          path: 'receiving and inventory checks',
+        },
+      },
+      {
+        title: 'Commit the evidence with the change',
+        text: 'Business state, ledger entries, balances and audit writes share the responsible transaction. Sorted locks and bounded full-transaction retries handle supported contention; directory eligibility and first catalog creation have separate guards.',
+        evidence: {
+          label: 'PostgreSQL lifecycle, catalog and audit-failure cases',
+          path: 'transaction and lifecycle checks',
         },
       },
     ],
     account: {
-      title: 'An approval without its audit event',
+      title: 'A delivery is retried after its response is lost',
       problem:
-        'If the request changes but history fails to save, a reviewer loses the explanation of who changed it.',
+        'A client can lose a successful receipt response and resend the operation. Counting that as a second delivery would inflate stock and break the link between order progress, balances and history.',
       implementation:
-        'The decision, request version and audit insertion share a Prisma transaction. An audit-write failure rolls the business change back. Append-only controls protect ordinary event updates, not a privileged database owner.',
+        'The client retains the original command and payload while the outcome is unknown. The server replays compatible committed commands, rejects mismatches and writes receipt, ledger, balance and audit changes atomically. A failed audit write rolls the business change back.',
       verification:
-        'The local report records 26 tests: 17 real PostgreSQL lifecycle tests and 9 unit/HTTP checks. Coverage includes simultaneous decisions, stale edits, self-approval denial and forced audit-failure rollback.',
+        'The December 5 records report 168 API/unit/PostgreSQL tests, 24 client tests, 6 verification-helper tests, 245 ordinary browser assertions and 24 local visitor assertions. The deployed demo separately passed 24 signed-in browser assertions and three account-administration denial probes.',
       limit:
-        'Reviewed 17 November results, not rerun here. This implementation is in an uncommitted local working tree ahead of the private GitHub baseline; no release or published-commit verification is claimed.',
+        'These are attributed December 5 application and live-demo records, not a fresh execution of the application suites by this portfolio page. The app was deployed from an uncommitted worktree, not a verified public source commit. The live walkthrough did not mutate procurement records.',
     },
     verification: {
-      summary: 'Authorization, race & rollback test records',
+      summary: '168 API tests and 27 live demo checks recorded',
       scope:
-        'Local development report · 17 November 2026 · Uncommitted snapshot',
+        '5 December 2026 · Local application tests and separate public-demo verification',
+      record: '/evidence/procura-verification.json',
     },
     result:
-      'The request-to-approval workflow is persisted and connected to the interface. Captures show isolated database-backed browser tests.',
+      'The request, approval, purchasing, receiving, inventory and reporting modules are persisted and connected. Visitors can start a guided Employee session, browse as a read-only Auditor or explore the other ready-made roles without registration.',
     limitations:
-      'Suppliers, orders, receiving, the inventory ledger and full reporting need persisted implementation. Dependency advisories and deployment/identity operations remain open.',
+      'The public demo uses shared fictional data: visitors can affect queues and quantities. Administration is read-only; no private visitor workspace or company production certification is claimed. Backup schedules, operational monitoring, distributed abuse controls and client acceptance remain separate work.',
     lessons:
-      'A workflow is only as trustworthy as its denied actions and failed writes. I treat conflict handling and audit rollback as product behavior, not just database details.',
-    next: 'Review dependency advisories and stabilize the local milestone, then implement suppliers/orders before transaction-safe receiving.',
+      'Conflict, replay and rollback behavior are part of the product experience. A clear recovery path matters as much as a successful form submission, especially when an operation may already have committed.',
+    next: 'Keep public examples useful through operator-controlled additive replenishment, and verify operational ownership and recovery requirements before a real company rollout.',
     evidence: [],
     snapshot:
-      'Private local working tree based on cf40460, inspected 18 November 2026. Source remains private and unchanged by the portfolio work.',
+      'Application evidence dated 5 December 2026: private worktree based on 9e83d7c with uncommitted changes, deployed to the existing public demo. This portfolio publishes a sanitized summary and synthetic captures, not private source or company records.',
   },
   {
     ...projectIndex.freshkeep,

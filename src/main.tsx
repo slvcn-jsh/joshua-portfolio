@@ -15,6 +15,7 @@ import './showcase.css'
 import './project-preview.css'
 import './feedback.css'
 import './focusloop-preview.css'
+import './procura-demo.css'
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const root = document.getElementById('root')!

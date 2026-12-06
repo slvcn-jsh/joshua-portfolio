@@ -3,6 +3,7 @@ import { resolve, relative, extname } from 'node:path'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { checkFocusLoopShowcase } from './check-focusloop-showcase.mjs'
+import { checkProcuraShowcase } from './check-procura-showcase.mjs'
 
 const root = resolve('dist')
 async function walk(dir) {
@@ -26,6 +27,7 @@ const htmlFiles = files.filter(
   (f) => f.endsWith('.html') && !demoPages.includes(f),
 )
 await checkFocusLoopShowcase(root)
+await checkProcuraShowcase(root)
 const titles = new Set()
 let checked = 0
 for (const file of htmlFiles) {

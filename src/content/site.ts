@@ -46,12 +46,12 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     '/projects/resolveops': {
       title: 'ResolveOps — Service Desk Case Study | Joshua Salvacion',
       description:
-        'A React and NestJS incident workflow with server-enforced permissions, versioned tickets and transactional PostgreSQL history.',
+        'A React and NestJS service desk with scoped tickets, recoverable notifications, SLA reporting and catalog approvals. See the isolated demo workflow and current verification.',
     },
     '/projects/procura': {
       title: 'Procura — Procurement Controls Case Study | Joshua Salvacion',
       description:
-        'A React and Express request-to-approval workflow with Prisma, PostgreSQL, manager policies, stale-edit protection and atomic audit events.',
+        'Try a no-signup procurement demo: requests, approvals, orders, receiving, inventory and audit reports, with server permissions and transactional controls.',
     },
     '/projects/freshkeep': {
       title: 'FreshKeep — Offline Inventory Case Study | Joshua Salvacion',

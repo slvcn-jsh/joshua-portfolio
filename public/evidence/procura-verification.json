@@ -1,0 +1,57 @@
+{
+  "project": "Procura",
+  "recordType": "Sanitized summary of existing application and live-demo verification records",
+  "executedOn": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "reviewedForPortfolioOn": "2026-12-06",
+  "demoUrl": "https://procura-mauve.vercel.app",
+  "applicationRevision": {
+    "baseCommit": "9e83d7c",
+    "state": "Private worktree with uncommitted changes, deployed to the existing public demo",
+    "publishedSourceCommitVerified": false
+  },
+  "localVerification": {
+    "apiUnitAndPostgresqlTests": { "passed": 168, "skipped": 0 },
+    "clientTests": { "passed": 24 },
+    "verificationHelperTests": { "passed": 6 },
+    "ordinaryBrowserAssertions": { "passed": 245 },
+    "portfolioBrowserAssertions": { "passed": 24 },
+    "workspaceAndTestTypes": "passed",
+    "lintAndProductionBuild": "passed"
+  },
+  "liveVerification": {
+    "totalChecks": 27,
+    "signedInBrowserAssertions": 24,
+    "accountAdministrationDenialProbes": 3,
+    "uncaughtPageErrors": 0,
+    "cleanupErrors": 0,
+    "servedJavascriptAndCssMatchReleaseBuild": true,
+    "scope": "Real six-role authentication, credential-free entry, role switching, unsaved-form protection, login retry, reload, guide controls, mobile layout and public administration denials",
+    "businessRecordsMutatedByWalkthrough": false
+  },
+  "implementedWorkflow": [
+    "Owned drafts and manager decisions",
+    "Suppliers and purchase orders",
+    "Partial and complete receiving",
+    "Inventory issues, adjustments, transfers, returns and reorder thresholds",
+    "Audit inspection, reconciliation, scoped reports, snapshot exports and printing"
+  ],
+  "publicDemoBoundaries": {
+    "signupRequired": false,
+    "manualPasswordEntryRequired": false,
+    "identityAuthority": "Normal server authentication; selecting a role in the browser does not grant API permissions",
+    "data": "Shared fictional records, separate from company records",
+    "privateVisitorIsolation": false,
+    "accountAdministration": "Read-only",
+    "sharedCredentialsAndOtherVisitorsSessions": "Protected",
+    "scenarioMaintenance": "Operator-controlled additive replenishment; no public reset endpoint"
+  },
+  "limitations": [
+    "These counts summarize December 5 application reports; publishing this portfolio record does not rerun those application suites.",
+    "The live walkthrough verifies authentication and navigation without procurement or inventory mutations; PostgreSQL transaction regressions are separate local evidence.",
+    "The source remains private. An uncommitted worktree deployment is not a verified public Git commit or a new remote CI result.",
+    "Shared visitors can change the examples. No per-visitor tenant isolation, universal defect-free behavior, uptime guarantee or company production acceptance is claimed.",
+    "Operational monitoring, scheduled backups and retention, distributed abuse controls and client acceptance require separate decisions and verification.",
+    "No private source, credentials, connection strings, operational records or raw logs are included in this summary."
+  ]
+}

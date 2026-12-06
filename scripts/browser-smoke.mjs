@@ -40,14 +40,19 @@ const suites = requestedSuite
         'layout-preview',
         'optimization',
         'focusloop',
+        'procura',
+        'resolveops',
       ]
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
 const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
+const focusedShowcase = ['focusloop', 'procura', 'resolveops'].includes(
+  requestedSuite,
+)
 assert(/^\d+$/.test(previewPort), 'Invalid preview port')
 assert(
-  previewPort === '4173' || requestedSuite === 'focusloop',
-  'Only the FocusLoop suite currently supports an alternate preview port',
+  previewPort === '4173' || focusedShowcase,
+  'Only focused showcase suites support an alternate preview port',
 )
 const server = ownServer
   ? spawn(
@@ -109,14 +114,13 @@ try {
       await context.close()
     }
   }
-  const reportName =
-    requestedSuite === 'focusloop'
-      ? `${process.argv.includes('--live') ? 'live-' : ''}focusloop-${engine}`
-      : process.argv.includes('--live')
-        ? 'live'
-        : engine === 'chromium'
-          ? 'browser'
-          : `browser-${engine}`
+  const reportName = focusedShowcase
+    ? `${process.argv.includes('--live') ? 'live-' : ''}${requestedSuite}-${engine}`
+    : process.argv.includes('--live')
+      ? 'live'
+      : engine === 'chromium'
+        ? 'browser'
+        : `browser-${engine}`
   await writeFile(
     `output/playwright/${reportName}-report.json`,
     JSON.stringify(

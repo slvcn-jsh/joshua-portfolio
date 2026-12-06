@@ -1,3 +1,5 @@
+import { resolveopsDemoUrl } from './resolveops-demo'
+
 // Shared card metadata. Full engineering narratives load only on case-study pages.
 export type ProjectSummary = {
   slug: string
@@ -132,10 +134,12 @@ export const projectIndex = {
     platform: 'Web',
     category: 'Web · IT service desk',
     headline: 'Service requests with an accountable history.',
-    previewLabel: 'Fictional UI preview · Not the live workspace',
-    status: 'Incident workflow implemented',
+    previewLabel:
+      'Earlier fictional UI preview · Current system described below',
+    status: 'Service desk implemented · Demo in preparation',
     summary:
-      'An internal service desk with server-enforced access, versioned ticket workflows and transactional history. Automation is a later milestone.',
+      'A service desk with scoped ticket workflows, recoverable notifications, SLA reporting and catalog approvals. An isolated no-signup demonstration is being prepared for public access.',
+    demoUrl: resolveopsDemoUrl,
     stack: ['TypeScript', 'React', 'NestJS', 'Prisma', 'PostgreSQL'],
     screenshots: [
       {
@@ -144,7 +148,7 @@ export const projectIndex = {
         height: 900,
         alt: 'ResolveOps team queue explicitly labeled fictional demonstration data and UI preview.',
         caption:
-          'React UI preview with fictional tickets and illustrative SLA values. The authenticated incident workflow is separate; measured SLA reporting and automated assignment are not implemented.',
+          'Historical React preview with fictional tickets and illustrative SLA values. This capture is not the current interactive workspace; the implemented workflows and their verification are described below.',
       },
     ],
   },
@@ -153,28 +157,29 @@ export const projectIndex = {
     name: 'Procura',
     platform: 'Web',
     category: 'Web · Procurement controls',
-    headline: 'Approval is a policy, not just a button.',
-    previewLabel: 'Persisted browser-test workflow · Synthetic records',
-    status: 'Request & approval slice',
+    headline: 'From purchase request to a traceable stock movement.',
+    previewLabel: 'Authenticated demo workspace · Synthetic records',
+    status: 'Live portfolio demo',
     summary:
-      'A procurement workspace with owned drafts, manager decisions, stale-edit protection and transactionally recorded request history.',
+      'A procurement workspace connecting requests, approvals, purchase orders, receiving, inventory and audit reports—with a ready-to-use demo that needs no signup.',
     stack: ['TypeScript', 'React', 'Express', 'Prisma', 'PostgreSQL', 'Zod'],
+    demoUrl: 'https://procura-mauve.vercel.app',
     screenshots: [
       {
-        src: '/images/projects/procura-approval.webp',
+        src: '/images/projects/procura-workspace.webp',
         width: 1440,
-        height: 1590,
-        alt: 'Procura approved test request with line items, manager approval and persisted status history.',
+        height: 1100,
+        alt: 'Procura authenticated procurement workspace with synthetic sample records.',
         caption:
-          'Actual persisted approval flow from the 17 November browser test, using synthetic accounts and a dedicated test database. Order, receiving and inventory indicators represent future stages, not implemented modules.',
+          'Current application capture from an isolated demo database containing synthetic records. Requests, orders, receiving, inventory and audit reporting are persisted modules, not prototype controls.',
       },
       {
-        src: '/images/projects/procura-mobile.webp',
+        src: '/images/projects/procura-demo-mobile.webp',
         width: 390,
-        height: 2222,
-        alt: 'Mobile Procura test request with approval history and successive request versions.',
+        height: 844,
+        alt: 'Procura mobile demo entry with guided access and read-only exploration.',
         caption:
-          'The same isolated browser-test workflow at mobile width. Test records are not real procurement activity.',
+          'Mobile demo entry offers ready-made server-authenticated accounts without registration or manual password entry. The public workspace uses shared fictional data, not client records.',
       },
     ],
   },

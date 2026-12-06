@@ -226,6 +226,39 @@
           "sha256": "fef201926b6e666bb319bfd32d45cb18d658f18f770828113124206f29f50b84"
         }
       ]
+    },
+    {
+      "source": "/images/projects/procura-workspace.webp",
+      "sourceSha256": "b19219ed1dde9bb20ae23ab5a692fb5597dabd3e31ffc339ff02e48ccbf70e34",
+      "variants": [
+        {
+          "path": "/images/previews/procura-workspace-480.webp",
+          "width": 480,
+          "height": 367,
+          "bytes": 11450,
+          "sha256": "b537d80fbbf205b57352f2945bd0000a76b633fbdc5b6d83b463c64ad4345c01"
+        },
+        {
+          "path": "/images/previews/procura-workspace-960.webp",
+          "width": 960,
+          "height": 733,
+          "bytes": 34488,
+          "sha256": "344f74b13db31a62846d181d3e0b44f013268f6c59133c2de712e15252867b07"
+        }
+      ]
+    },
+    {
+      "source": "/images/projects/procura-demo-mobile.webp",
+      "sourceSha256": "4c2036b6823c0bafe92dc9e34d0ab204f2c8f282829aded39cf8308f617d9dff",
+      "variants": [
+        {
+          "path": "/images/previews/procura-demo-mobile-390.webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 18072,
+          "sha256": "2af571d3f3394db2714add6edcc3dcc64a3dad1fb35b638970bc27558c439eb5"
+        }
+      ]
     }
   ]
 }
