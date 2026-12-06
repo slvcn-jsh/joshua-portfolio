@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>FreshKeep · Interactive browser preview</title>
+  <link rel="stylesheet" href="/demos/freshkeep/demo.css">
+  <script type="module" src="/demos/freshkeep/demo.mjs"></script>
+</head>
+<body>
+  <div class="demo-shell">
+    <aside class="preview-label"><span>Browser prototype · Sample data</span><button id="reset" type="button">Reset</button></aside>
+    <header class="app-header"><button id="back" type="button" aria-label="Go back" hidden></button><span class="brand" id="brand"></span><strong id="screen-title">Home</strong><button id="add" class="icon-button" aria-label="Add food" type="button"></button></header>
+    <main id="screen" tabindex="-1" aria-label="FreshKeep preview"><noscript><p class="notice">This interactive preview needs JavaScript. Watch the native screen walkthrough on the showcase page instead.</p></noscript></main>
+    <nav id="navigation" aria-label="App destinations"></nav>
+    <p id="feedback" class="feedback" role="status" hidden></p>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

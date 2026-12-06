@@ -1,0 +1,41 @@
+WEBVTT
+
+overview
+00:00:00.000 --> 00:00:09.000
+Know what you have.
+FreshKeep is a native Android food inventory app in development. This walkthrough shows individual screens using fictional sample data.
+
+inventory
+00:00:09.000 --> 00:00:18.000
+Your kitchen, in view.
+Browse your food, check quantities and search by name. Storage filters help you find items where you keep them.
+
+entry
+00:00:18.000 --> 00:00:27.000
+A place for the details.
+Record a food name, quantity and unit. Add storage and a recorded date when known. An omitted date stays unknown.
+
+batches
+00:00:27.000 --> 00:00:36.000
+Same food. Separate batches.
+Keep batches with different dates or locations distinct. Different units stay separate: pieces and packs are never silently combined.
+
+quantities
+00:00:36.000 --> 00:00:45.000
+Keep stock current.
+Use food, add stock or correct a batch quantity. The native app rejects an amount that would consume more than the available stock.
+
+dates
+00:00:45.000 --> 00:00:54.000
+Review recorded dates.
+See upcoming, reached or passed, and unknown dates. Best-before and use-by labels stay distinct. A date is not a food-safety verdict.
+
+history
+00:00:54.000 --> 00:01:03.000
+See what changed.
+Review a timeline of recorded inventory changes. These example states illustrate the interface; the video is not persistence test evidence.
+
+next
+00:01:03.000 --> 00:01:12.000
+Follow the build.
+The Android app stores inventory locally without an account. Explore the separate browser preview, and return for milestone updates.

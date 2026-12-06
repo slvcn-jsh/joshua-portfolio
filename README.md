@@ -279,6 +279,12 @@ Run the additional content/layout regression with the local preview running:
 npx playwright-cli run-code --filename=scripts/editorial-qa.js
 ```
 
+## FreshKeep embedded preview
+
+`/projects/freshkeep` now includes the approved interactive browser prototype and native screen-state AVP inside the existing case-study layout. The imported resources live at `/demos/freshkeep/`; only its demo is framed, while video/captions/transcript are inline or same-site links. The actual Android app remains separate and private.
+
+See [FreshKeep integration and executed checks](docs/FRESHKEEP_SHOWCASE.md) for source refresh, scoped frame-policy rules and publication status. The update is live at [FreshKeep on the portfolio](https://joshuasalvacion.dev/projects/freshkeep#product), with anonymous production/browser verification recorded in [release status](docs/RELEASE_STATUS.md).
+
 ## Dependencies
 
 ### Certificates, brand assets and event photos

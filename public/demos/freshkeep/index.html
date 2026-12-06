@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="FreshKeep is a native Android food inventory project. Explore a browser prototype and a walkthrough of native screens as development continues.">
+  <title>FreshKeep · A project in progress</title>
+  <link rel="stylesheet" href="/demos/freshkeep/showcase.css">
+  <script type="module" src="/demos/freshkeep/showcase.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/demos/freshkeep/./" aria-label="FreshKeep showcase home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3C14 8 5 3 4 13C3 21 22 23 20 3ZM3 21C4 14 11 14 16 9"/></svg></span>FreshKeep</a><span class="status"><span></span>In development</span></header>
+  <main id="main" class="wrap">
+    <section class="intro-grid" aria-labelledby="intro-heading">
+      <div class="intro">
+        <p class="eyebrow">Native Android · Household food inventory</p>
+        <h1 id="intro-heading">Know what you have.<br>Use what you need.</h1>
+        <p class="lede">A calmer way to keep track of food, quantities, storage and recorded dates. Follow FreshKeep as it grows, and explore a little of how it works.</p>
+        <div class="links"><a class="button primary" href="#preview">Try the interactive preview <span aria-hidden="true">↗</span></a><a class="button" href="#walkthrough">Watch the walkthrough <span aria-hidden="true">↓</span></a></div>
+        <div class="project-note"><p class="eyebrow">A working project, shared along the way</p><p>The Android app is built with Kotlin, Jetpack Compose and Room. The preview beside it is a small browser simulation with fictional data, ready to explore without an installation.</p><p class="version" id="release-note">Preview 0.1.0 · Android baseline 0.1.0 / 4677d1d · Updated December 5, 2026</p></div>
+        <ol class="try-list" aria-label="Suggested preview tasks"><li><span>01</span><div><strong>Take a look around</strong><p>Open Eggs to see two batches with different dates.</p></div></li><li><span>02</span><div><strong>Make it your pantry</strong><p>Add food, search for it, then update a batch quantity.</p></div></li><li><span>03</span><div><strong>See what changed</strong><p>Open Settings → Inventory history. Reset whenever you like.</p></div></li></ol>
+      </div>
+      <section id="preview" class="preview-column" aria-labelledby="preview-heading"><div class="preview-heading"><h2 id="preview-heading">Interactive preview</h2><a href="/demos/freshkeep/demo.html" target="_blank" rel="noopener">Open full view ↗</a></div><div class="device"><iframe src="/demos/freshkeep/demo.html" title="FreshKeep interactive browser prototype with temporary sample inventory" loading="lazy"></iframe></div><p class="caption">Browser prototype · Changes reset on reload · No account needed</p></section>
+    </section>
+    <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-heading"><div class="section-intro"><div><p class="eyebrow">Inside the Android app</p><h2 id="walkthrough-heading">See the native screens.</h2></div><p>A short, captioned tour of the Android interface using independent native screen captures with synthetic sample data. This is a screen-state walkthrough, not a continuous interaction recording.</p></div><video controls playsinline preload="metadata" poster="/demos/freshkeep/media/poster.jpg" aria-describedby="video-note"><source src="/demos/freshkeep/media/freshkeep-walkthrough.mp4" type="video/mp4"><track kind="captions" src="/demos/freshkeep/media/walkthrough.vtt" srclang="en" label="English">Your browser cannot play this video. <a href="/demos/freshkeep/media/freshkeep-walkthrough.mp4">Download the walkthrough</a>.</video><p class="caption" id="video-note">72 seconds · Silent with on-screen explanations · Optional English captions · <a href="/demos/freshkeep/transcript.html">Read the transcript</a></p></section>
+    <section class="progress" aria-labelledby="progress-heading"><p class="eyebrow">The project today</p><h2 id="progress-heading">Useful now. Still growing.</h2><div class="progress-grid"><article><span class="tag">In the Android MVP</span><h3>The core inventory journey</h3><p>Manual entry, search, independent batches, stock adjustments, recorded date review, storage management and history.</p><p class="muted">Implemented according to the repository. Broader device and accessibility checks remain open.</p></article><article><span class="tag">In this browser preview</span><h3>A focused hands-on sample</h3><p>Add and find food, add separate batches, use/add/correct quantities, review dates and history, and reset to samples.</p><p class="muted">Temporary memory only. Storage management is read-only; native persistence is demonstrated separately.</p></article><article><span class="tag">Next showcase milestone</span><h3>Record a complete native task</h3><p>Replace the screen-state tour with a verified Android interaction recording. Refresh the preview when a major flow changes.</p><p class="muted">Future features and completed work will stay clearly identified in each update.</p></article></div></section>
+  </main>
+  <footer class="wrap"><p>FreshKeep · Know what you have. Use what you need.</p><p>Recorded dates are information, not a food-safety assessment.</p></footer>
+</body>
+</html>

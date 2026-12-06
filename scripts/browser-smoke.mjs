@@ -42,11 +42,12 @@ const suites = requestedSuite
         'focusloop',
         'procura',
         'resolveops',
+        'freshkeep',
       ]
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
 const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
-const focusedShowcase = ['focusloop', 'procura', 'resolveops'].includes(
+const focusedShowcase = ['focusloop', 'freshkeep', 'procura', 'resolveops'].includes(
   requestedSuite,
 )
 assert(/^\d+$/.test(previewPort), 'Invalid preview port')
@@ -108,13 +109,20 @@ try {
         filename: file,
       })
       assert.equal(typeof run, 'function')
-      results[suite] = await run(page)
+      results[suite] = await run(
+        page,
+        JSON.parse(await readFile('vercel.json', 'utf8')),
+      )
       console.log(`PASS ${suite}: ${JSON.stringify(results[suite])}`)
     } finally {
       await context.close()
     }
   }
+<<<<<<< HEAD
   const reportName = focusedShowcase
+=======
+  const reportName = ['focusloop', 'freshkeep'].includes(requestedSuite)
+>>>>>>> origin/main
     ? `${process.argv.includes('--live') ? 'live-' : ''}${requestedSuite}-${engine}`
     : process.argv.includes('--live')
       ? 'live'

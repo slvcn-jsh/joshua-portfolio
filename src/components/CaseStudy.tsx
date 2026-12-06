@@ -16,6 +16,7 @@ import { ResponsiveCapture } from './ResponsiveCapture'
 import { FocusLoopShowcase } from './FocusLoopShowcase'
 import { ProcuraDemoShowcase } from './ProcuraDemoShowcase'
 import { ResolveOpsDemoShowcase } from './ResolveOpsDemoShowcase'
+import { FreshKeepShowcase } from './FreshKeepShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -162,7 +163,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
             {p.slug === 'resolveops' && (
               <ResolveOpsDemoShowcase href={p.demoUrl} />
             )}
-            {interactive ? (
+            {p.slug === 'freshkeep' ? (
+              <FreshKeepShowcase />
+            ) : interactive ? (
               <ProductExplorer project={p} />
             ) : (
               <ProjectGallery project={p} />

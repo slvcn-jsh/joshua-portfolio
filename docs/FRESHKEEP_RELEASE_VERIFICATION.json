@@ -1,0 +1,99 @@
+{
+  "deploymentId": "dpl_GgWBtb3KuLcaJgZ5xyLFoWU8SYnT",
+  "sourceRevision": "1dca5d7be72d9cba8bb3775d555a411df8f1f03e",
+  "verifiedAt": "2026-12-06T00:01:02.492Z",
+  "origin": "https://joshuasalvacion.dev",
+  "anonymous": true,
+  "interceptedResponses": false,
+  "projectPage": "passed",
+  "sameOriginFramePolicy": "passed",
+  "cleanUrls": "passed",
+  "videoRangeStatus": 206,
+  "existingFocusLoop": "preserved",
+  "assets": [
+    {
+      "path": "/demos/freshkeep/index.html",
+      "bytes": 5548,
+      "sha256": "a52323fbb386917244f5e31d65edb5c98d8a4e69b6395c373fb12407aaf422cf",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/demo.html",
+      "bytes": 1310,
+      "sha256": "b9d4200feb091a81627a72958d5b7ddf755ac3f4ed47f007bb5f42e097c905c8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/transcript.html",
+      "bytes": 3423,
+      "sha256": "63cf5fade3093174c8a370a2047b3d0d5a78b4dddef5a38eed429304567f82e7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/demo.css",
+      "bytes": 7287,
+      "sha256": "5ece622a0580f8a8edd645511bbf68693fbe20b3a627a663e8ca164464c753cd",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/showcase.css",
+      "bytes": 5722,
+      "sha256": "835bc3a59058a3fd2dfd79a7f3be897d194808702609a2c07bb8702b9cadc3cb",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/demo.mjs",
+      "bytes": 18602,
+      "sha256": "7fef4487c3e3130c1c52f91004f7887098ffbf5a7411087f3eeb50766dd4c037",
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/model.mjs",
+      "bytes": 7110,
+      "sha256": "9bcb14aee18857313543cc53ddbe739274a6227c368b870bf98ccf17a99e6ee8",
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/release.mjs",
+      "bytes": 282,
+      "sha256": "60ae24d1b145e40074b718fb9ec54914b6e13f5face3d897902556bab5031edc",
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/showcase.mjs",
+      "bytes": 324,
+      "sha256": "f6f1d3e5d9f16a9f79f8acd3d2a257003480763c5571ed41a9e01d373f5bf4bf",
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/showcase.json",
+      "bytes": 931,
+      "sha256": "9c71572591abd90418ed0096dee49635d6c3adb3888bdc1818b008e4af096b87",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+      "bytes": 617416,
+      "sha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/demos/freshkeep/media/poster.jpg",
+      "bytes": 103011,
+      "sha256": "1c57fe238a7baa8d51801a589381650f0e3d74ef067c2d5d5bd9bd87348f9116",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/demos/freshkeep/media/walkthrough.vtt",
+      "bytes": 1570,
+      "sha256": "23af30909050b1624a04a3ad648b36276bf1c22629bc52897087cb6e4323b592",
+      "contentType": "text/vtt; charset=utf-8"
+    },
+    {
+      "path": "/demos/freshkeep/media/metadata.json",
+      "bytes": 4219,
+      "sha256": "cebd80468de71623234a86043941f3c350d8939d410d4e24c7506393666955f0",
+      "contentType": "application/json; charset=utf-8"
+    }
+  ]
+}
