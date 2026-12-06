@@ -10,7 +10,7 @@ The demo uses fictional temporary browser state, not the Android APK or Room sto
 
 ## Public resources and styling
 
-Fourteen reviewed files live under `public/demos/freshkeep/`. The importer excludes native Kotlin code, private inventory, tests, authoring scripts and standalone Vercel configuration. `docs/freshkeep-showcase-manifest.json` records each file's SHA-256 and byte count. `.gitattributes` preserves imported bytes. `src/freshkeep-preview.css` scopes the approved palette and layout to the FreshKeep panel, using its available container width rather than the full viewport to avoid a cramped column beside portfolio navigation.
+Fourteen reviewed files live under `public/demos/freshkeep/`. The importer excludes native Kotlin code, private inventory, tests, authoring scripts and standalone Vercel configuration. `docs/freshkeep-showcase-manifest.json` records each file's SHA-256 and byte count. `.gitattributes` preserves imported bytes. `src/android-project-showcase.css` scopes the approved FreshKeep palette within the shared Android showcase layout, using its available container width rather than the full viewport to avoid a cramped column beside portfolio navigation.
 
 The original page remains a design/reference fallback at `/demos/freshkeep/index.html`; it is not a second project entry in primary navigation. Only the demo document is embedded. The walkthrough, captions and transcript are served from the same portfolio origin.
 

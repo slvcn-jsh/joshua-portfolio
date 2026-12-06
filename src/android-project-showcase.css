@@ -1,0 +1,163 @@
+.android-project-showcase {
+  --android-showcase-accent: #276749;
+  --android-showcase-ink: #25352c;
+  --android-showcase-muted: #53665b;
+  --android-showcase-line: #d7e3d5;
+  --android-showcase-surface: #f5f7f2;
+  color-scheme: light;
+  color: var(--android-showcase-ink);
+  background: var(--android-showcase-surface);
+  border: 1px solid var(--android-showcase-line);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 30px);
+  margin-block: 24px;
+  min-width: 0;
+  container: android-showcase / inline-size;
+}
+.android-project-showcase[data-showcase-theme='focusloop'] {
+  --android-showcase-accent: #0a6671;
+  --android-showcase-ink: #16343a;
+  --android-showcase-muted: #53696e;
+  --android-showcase-line: #dce7e9;
+  --android-showcase-surface: #f7fafb;
+}
+.android-project-showcase[data-showcase-theme='pcosina'] {
+  --android-showcase-accent: #8c3a45;
+  --android-showcase-ink: #2b1b20;
+  --android-showcase-muted: #5d4a50;
+  --android-showcase-line: #e4d7db;
+  --android-showcase-surface: #fff6f8;
+}
+.android-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+.android-showcase-intro {
+  min-width: 0;
+}
+.android-project-showcase h3 {
+  color: var(--android-showcase-ink);
+  font-family: system-ui, sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin-block: 16px;
+}
+.android-project-showcase p,
+.android-project-showcase li {
+  color: var(--android-showcase-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.android-project-showcase strong {
+  color: var(--android-showcase-ink);
+}
+.android-project-showcase .android-showcase-eyebrow {
+  color: var(--android-showcase-accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.android-project-showcase a {
+  color: var(--android-showcase-accent);
+  text-underline-offset: 4px;
+}
+.android-project-showcase .text-link {
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.android-project-showcase :is(a, summary):focus-visible {
+  outline: 2px solid var(--android-showcase-accent);
+  outline-offset: 4px;
+}
+.android-showcase-tasks {
+  padding-left: 20px;
+  margin-block: 24px;
+}
+.android-showcase-tasks li + li {
+  margin-top: 14px;
+}
+.android-project-showcase .android-showcase-note,
+.android-project-showcase .android-showcase-version {
+  font-size: 12px;
+}
+.android-showcase-version {
+  border-top: 1px solid var(--android-showcase-line);
+  padding-top: 14px;
+}
+.android-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+.android-showcase-device {
+  width: 100%;
+  max-width: 390px;
+  margin-inline: auto;
+  border: 6px solid var(--android-showcase-ink);
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--android-showcase-surface);
+}
+.android-showcase-device iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  max-height: 850px;
+  background: var(--android-showcase-surface);
+}
+.android-showcase-fallback img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.android-showcase-fallback-note {
+  padding-inline: 16px;
+  padding-block: 14px;
+  color: var(--android-showcase-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.android-showcase-video {
+  margin-top: 32px;
+  border-top: 1px solid var(--android-showcase-line);
+  padding-top: 24px;
+}
+.android-showcase-video summary,
+.android-showcase-transcript summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 12px;
+  color: var(--android-showcase-ink);
+  font-weight: 600;
+}
+.android-showcase-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--android-showcase-line);
+  border-radius: 14px;
+  background: var(--android-showcase-ink);
+  margin-top: 18px;
+}
+.android-showcase-transcript ol {
+  padding-left: 20px;
+}
+.android-showcase-transcript li + li {
+  margin-top: 8px;
+}
+@container android-showcase (min-width: 620px) {
+  .android-showcase-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+  }
+}
+@media (max-width: 767px) {
+  .android-showcase-device iframe {
+    max-height: 760px;
+  }
+}

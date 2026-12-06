@@ -4,6 +4,14 @@ import { renderToString } from 'react-dom/server'
 import { App } from '../src/App'
 import { resolvePage } from '../src/routes'
 import { pageMeta } from '../src/content/site'
+import { loadEnv } from 'vite'
+
+// Match Vite's public showcase constants exactly to avoid hydration drift.
+const showcaseEnv = loadEnv('production', process.cwd(), 'PCOSINA_')
+Object.assign(globalThis, {
+  __PCOSINA_PREVIEW_URL__: showcaseEnv.PCOSINA_PREVIEW_URL || '',
+  __PCOSINA_PREVIEW_LOCAL__: false,
+})
 
 const dist = resolve(process.argv[2] ?? 'dist')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')

@@ -14,9 +14,8 @@ import './experience.css'
 import './showcase.css'
 import './project-preview.css'
 import './feedback.css'
-import './focusloop-preview.css'
 import './procura-demo.css'
-import './freshkeep-preview.css'
+import './android-project-showcase.css'
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const root = document.getElementById('root')!

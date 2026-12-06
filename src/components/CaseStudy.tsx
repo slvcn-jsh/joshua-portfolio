@@ -17,6 +17,7 @@ import { FocusLoopShowcase } from './FocusLoopShowcase'
 import { ProcuraDemoShowcase } from './ProcuraDemoShowcase'
 import { ResolveOpsDemoShowcase } from './ResolveOpsDemoShowcase'
 import { FreshKeepShowcase } from './FreshKeepShowcase'
+import { PcosinaShowcase } from './PcosinaShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -163,9 +164,11 @@ export function CaseStudy({ project: p }: { project: Project }) {
             {p.slug === 'resolveops' && (
               <ResolveOpsDemoShowcase href={p.demoUrl} />
             )}
-            {p.slug === 'freshkeep' ? (
+            {p.slug === 'pcosina' ? (
+              <PcosinaShowcase />
+            ) : p.slug === 'freshkeep' ? (
               <FreshKeepShowcase />
-            ) : interactive ? (
+            ) : p.slug === 'focusloop' ? null : interactive ? (
               <ProductExplorer project={p} />
             ) : (
               <ProjectGallery project={p} />

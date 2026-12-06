@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
-;async (page) => {
+;async (page, configuration) => {
   const live = process.argv.includes('--live')
   const origin = live
     ? 'https://joshuasalvacion.dev'
@@ -14,9 +14,10 @@
     if (response.status() >= 400)
       failures.push({ status: response.status(), url: response.url() })
   })
-  // Reproduce the existing host CSP. This integration requires no frame exceptions.
-  const policy =
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co; frame-ancestors 'none'"
+  // Reproduce the current exact-route framing exceptions rather than an old
+  // hard-coded policy that predates FocusLoop's embedded preview.
+  if (!live && !configuration?.headers)
+    throw new Error('Pass the current vercel.json configuration for local QA.')
   await page.context().addInitScript(() => {
     window.focusLoopPolicyViolations = []
     document.addEventListener('securitypolicyviolation', (event) =>
@@ -35,9 +36,20 @@
             ? `${origin}/demos/focusloop/demo.html`
             : undefined
       const response = await route.fetch(file ? { url: file } : {})
+      const headers = { ...response.headers() }
+      for (const rule of configuration.headers) {
+        const matches =
+          rule.source === '/(.*)' ||
+          rule.source === requested.pathname ||
+          (rule.source.endsWith('/(.*)') &&
+            requested.pathname.startsWith(rule.source.slice(0, -4)))
+        if (matches)
+          for (const header of rule.headers)
+            headers[header.key.toLowerCase()] = header.value
+      }
       await route.fulfill({
         response,
-        headers: { ...response.headers(), 'content-security-policy': policy },
+        headers,
       })
     })
   for (const width of [320, 390, 768, 1440]) {
@@ -55,7 +67,22 @@
       )
     )
       throw new Error(`FocusLoop case overflow at ${width}px`)
+    const embedded = page.locator('.focusloop-preview iframe')
+    if ((await embedded.count()) !== 1)
+      throw new Error('Expected one embedded FocusLoop simulation')
+    await embedded.scrollIntoViewIfNeeded()
+    const frame = page.frameLocator('.focusloop-preview iframe')
+    await frame.locator('#demo-app .app-brand img').waitFor()
+    if (
+      (
+        await frame
+          .locator('html')
+          .evaluate(() => window.focusLoopPolicyViolations)
+      ).length
+    )
+      throw new Error('CSP violation inside the embedded simulation')
     await page.locator('.focusloop-video-disclosure > summary').click()
+    await page.locator('.focusloop-video-body video').scrollIntoViewIfNeeded()
     await page
       .locator('.focusloop-video-body video')
       .evaluate(async (video) => {
@@ -170,7 +197,7 @@
     demo: 'complete same-origin browser journey',
     policy: live
       ? 'actual production CSP, no response interception'
-      : 'existing Vercel CSP unchanged',
+      : 'current Vercel headers, including exact same-origin frame exceptions',
     cleanUrls:
       'full preview and standalone demo loaded without file extensions',
     errors: 0,

@@ -93,22 +93,22 @@ export const projects: Project[] = [
       implementation:
         'The planner uses filtering, bounded solver paths and explicit infeasibility results. A failed generation request is separate from an already saved week.',
       verification:
-        'Five selected tests passed: custom allergy exclusion, filtering before pricing, nutrition-anchor preservation, a basic seven-day plan and an infeasible nutrition request.',
+        'Local regression checks passed 91 web-client tests and 141 planner/backend tests, including exclusions, infeasibility, fixed-assignment meal replacements, authentication boundaries, and isolated preview storage.',
       limit:
         'These checks used a locally modified working tree. They do not certify the full food catalog, Android workflow or clinical suitability.',
     },
     verification: {
-      summary: '5 focused planner tests passed',
-      scope: '15 November 2026 · Python tests · Local working tree',
-      record: '/evidence/pcosina-verification.json',
+      summary: '91 web and 141 backend tests passed',
+      scope: '6 December 2026 · Local web and planner checks',
+      record: '/evidence/pcosina-preview-verification.json',
     },
     result:
-      'The Android application, planning backend and tester-distribution configuration are implemented. Current end-to-end device behavior and deployment health still need fresh verification.',
+      'The Android application and planning backend are implemented. The browser companion supports real local generation and validated replacements; its portfolio embed and existing project AVP are prepared. Hosted access and current device behavior require separate verification.',
     limitations:
       'Some catalog mappings remain unresolved, and not every nutritional target is a hard constraint. No public production release or clinical effectiveness is claimed.',
     lessons:
       'I treat catalog consistency and explicit failure handling as part of the product, not just backend maintenance. A plan needs understandable inputs and an honest explanation when it cannot be produced.',
-    next: 'Resolve remaining food-data mappings, verify the generate-and-save workflow on a device, and record that workflow for this case study.',
+    next: 'Activate and verify the independently hosted portfolio preview, resolve remaining food-data mappings, and broaden Android device verification.',
     evidence: [
       {
         label: 'Android persistence',
@@ -121,7 +121,7 @@ export const projects: Project[] = [
       { label: 'Architecture notes', path: 'ARCHITECTURE.md' },
     ],
     snapshot:
-      'Source links are pinned to public commit 1840999. The November local test snapshot differs; its file hashes and scope are recorded in the verification download.',
+      'Source links remain pinned to public commit 1840999. The 6 December browser/planner checks used a modified local snapshot; its exact file hashes and limits are recorded in the verification download.',
   },
   {
     ...projectIndex.barion,

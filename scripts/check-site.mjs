@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { checkFocusLoopShowcase } from './check-focusloop-showcase.mjs'
 import { checkProcuraShowcase } from './check-procura-showcase.mjs'
 import { checkFreshKeepShowcase } from './check-freshkeep-showcase.mjs'
+import { spawnSync } from 'node:child_process'
 
 const root = resolve('dist')
 async function walk(dir) {
@@ -26,6 +27,7 @@ const demoPages = [
   ...['index.html', 'demo.html', 'transcript.html'].map((name) =>
     resolve(root, 'demos/freshkeep', name),
   ),
+  resolve(root, 'demos/pcosina/transcript.html'),
 ]
 const htmlFiles = files.filter(
   (f) => f.endsWith('.html') && !demoPages.includes(f),
@@ -33,6 +35,17 @@ const htmlFiles = files.filter(
 await checkFocusLoopShowcase(root)
 await checkProcuraShowcase(root)
 await checkFreshKeepShowcase()
+const androidShowcases = spawnSync(
+  process.execPath,
+  ['node_modules/tsx/dist/cli.mjs', 'scripts/check-android-showcases.ts', root],
+  { encoding: 'utf8', env: process.env },
+)
+assert.equal(
+  androidShowcases.status,
+  0,
+  androidShowcases.stderr || androidShowcases.stdout,
+)
+process.stdout.write(androidShowcases.stdout)
 const titles = new Set()
 let checked = 0
 for (const file of htmlFiles) {
