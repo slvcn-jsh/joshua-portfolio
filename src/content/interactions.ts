@@ -75,7 +75,7 @@ export const walkthroughs: Record<string, Walkthrough> = {
       'If the optional AI service is unavailable, saved-card review remains local. Generation can use the extractive fallback for valid, supported input; this does not guarantee a useful result for every source. Local review requires cards already on the device.',
     evidence: {
       label: 'Inspect generation & fallback',
-      url: 'https://github.com/slvcn-jsh/barion/blob/7e83b70/src/ai/generate.ts',
+      url: 'https://github.com/slvcn-jsh/barion/blob/0a86e2c/src/ai/generate.ts',
     },
   },
 }

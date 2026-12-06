@@ -1,0 +1,35 @@
+{
+  "generatedOn": "2026-12-06",
+  "demoUrl": "https://barion-lemon.vercel.app",
+  "sourceCommit": "0a86e2c",
+  "width": 1280,
+  "height": 720,
+  "durationSeconds": 81.27,
+  "assets": [
+    {
+      "path": "/demos/barion/media/barion-avp.mp4",
+      "bytes": 2679371,
+      "sha256": "67f89bf5f96f546a06faa6e3583485549eb5e83ce73bd2f023e9876f22270445"
+    },
+    {
+      "path": "/demos/barion/media/poster.jpg",
+      "bytes": 98360,
+      "sha256": "6ea27b1a011d6b42ad3313db3643ce8126bb91c8c63e5f178ef862f2a2004bc4"
+    },
+    {
+      "path": "/demos/barion/media/walkthrough.vtt",
+      "bytes": 1852,
+      "sha256": "6be2eb0d403661783241189fa2881ea7f116e3998334994a644b01ef8205ede3"
+    },
+    {
+      "path": "/demos/barion/media/overview.css",
+      "bytes": 1955,
+      "sha256": "89221c8568f8256c178e4f2be32eabe43cb85f5bb833405956d56ef24c5947dd"
+    },
+    {
+      "path": "/demos/barion/transcript.html",
+      "bytes": 5525,
+      "sha256": "2ff5235ffc4323540283b82925176c20cfe05e06bb827e1ee7ef97be784eb87a"
+    }
+  ]
+}

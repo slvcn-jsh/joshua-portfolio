@@ -61,10 +61,11 @@ export const projectIndex = {
     category: 'Cross-platform · Learning application',
     platform: 'Cross-platform',
     headline: 'From source material to the next review.',
-    previewLabel: 'Local web preview · Sample deck',
-    status: 'In development',
+    previewLabel: 'Live web app · Sample deck',
+    status: 'Live web app · In development',
     summary:
       'A local-first learning application that connects source material, flashcards and spaced repetition, with an optional AI-assisted generation path.',
+    demoUrl: 'https://barion-lemon.vercel.app',
     stack: ['TypeScript', 'React Native', 'Expo', 'SQLite', 'Python'],
     repository: 'https://github.com/slvcn-jsh/barion',
     screenshots: [
@@ -86,15 +87,15 @@ export const projectIndex = {
       },
     ],
     video: {
-      src: '/videos/barion-review.webm',
-      poster: '/images/barion-current-review.webp',
+      src: '/demos/barion/media/barion-avp.mp4',
+      poster: '/demos/barion/media/poster.jpg',
       caption:
-        'Actual local web preview · 16 November 2026 · Silent recording · Built-in sample deck. This is not a native-release or medical-content validation.',
+        'Narrated live web walkthrough · 6 December 2026 · Built-in curated sample deck on barion-lemon.vercel.app. Study aid only, not medical advice.',
       steps: [
-        'Open Study now from the dashboard.',
-        'Attempt recall, then select Reveal.',
-        'Expand Source to inspect the sample excerpt behind the answer.',
-        'Select Good; the application advances to another review card.',
+        'Open Study now on the built-in curated sample deck.',
+        'Attempt active recall, then reveal the card.',
+        'Expand Source to inspect linked text and TS-FSRS intervals.',
+        'Rate recall, undo if needed, or inspect Bari Tutor and local backups.',
       ],
     },
   },

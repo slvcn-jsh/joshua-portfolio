@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { checkFocusLoopShowcase } from './check-focusloop-showcase.mjs'
 import { checkProcuraShowcase } from './check-procura-showcase.mjs'
 import { checkFreshKeepShowcase } from './check-freshkeep-showcase.mjs'
+import { checkBarionShowcase } from './check-barion-showcase.mjs'
 import { spawnSync } from 'node:child_process'
 
 const root = resolve('dist')
@@ -28,6 +29,7 @@ const demoPages = [
     resolve(root, 'demos/freshkeep', name),
   ),
   resolve(root, 'demos/pcosina/transcript.html'),
+  resolve(root, 'demos/barion/transcript.html'),
 ]
 const htmlFiles = files.filter(
   (f) => f.endsWith('.html') && !demoPages.includes(f),
@@ -35,6 +37,7 @@ const htmlFiles = files.filter(
 await checkFocusLoopShowcase(root)
 await checkProcuraShowcase(root)
 await checkFreshKeepShowcase()
+await checkBarionShowcase(root)
 const androidShowcases = spawnSync(
   process.execPath,
   ['node_modules/tsx/dist/cli.mjs', 'scripts/check-android-showcases.ts', root],

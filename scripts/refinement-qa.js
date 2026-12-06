@@ -31,7 +31,8 @@
         'http://127.0.0.1:4173/evidence/' + slug + '-verification.json',
       )
       const evidence = await record.json()
-      if (record.status() !== 200 || evidence.executedOn !== '2026-11-15')
+      const expectedDate = slug === 'barion' ? '2026-12-06' : '2026-11-15'
+      if (record.status() !== 200 || evidence.executedOn !== expectedDate)
         throw new Error('Verification unavailable')
       for (const hash of Object.values(evidence.sha256))
         if (!/^[a-f\d]{64}$/i.test(hash))

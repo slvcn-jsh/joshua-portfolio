@@ -125,14 +125,14 @@ export const projects: Project[] = [
   },
   {
     ...projectIndex.barion,
-    sourceRef: '7e83b70',
+    sourceRef: '0a86e2c',
     focus: 'Cross-platform development · Local data · Learning workflows',
     ownership:
       'I built the Expo application, connected SQLite and the review scheduler, and integrated the optional Python generation service.',
     problem:
       'Learners working with source-heavy material need to check where an answer came from and return to a review schedule. Neither action should depend on a cloud account or an available AI provider.',
     solution:
-      'I combined a local source library, evidence-linked cards and FSRS scheduling. Local extraction provides baseline candidates; an optional Python gateway adds AI-assisted generation and retrieval. Candidates still need human review.',
+      'I combined a local source library, evidence-linked cards and FSRS scheduling. Local extraction provides baseline candidates; an optional Python gateway adds AI-assisted study guides, card generation and retrieval. Candidates still need human review.',
     features: [
       {
         title: 'Trace',
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       { title: 'Study & rate', text: 'Reveal, rate and schedule locally.' },
     ],
     architectureNote:
-      'Simplified implemented data flow. Local review uses SQLite and the scheduler; generation branches through an optional gateway. Configurable Supabase authentication is separate. Production cross-device sync is unverified.',
+      'Simplified implemented data flow. Local review uses SQLite and the scheduler; generation branches through an optional gateway. Configurable Supabase authentication unlocks cloud AI and opt-in snapshot sync.',
     decisions: [
       {
         title: 'Keep the source attached',
@@ -176,22 +176,22 @@ export const projects: Project[] = [
       implementation:
         'The generation path returns fallback provenance with locally extracted candidates. This is an explicit alternative path, not an on-device language model.',
       verification:
-        'Seven tests passed across two suites covering scheduling, deterministic replay, generation contracts and fallback provenance. Provider behavior was stubbed; these were not live AI-service checks.',
+        'Frontend checks passed 84 Jest suites (511 tests) and backend checks passed 432 pytest tests (2 skipped) across scheduling, provenance, study guides, and gateway security.',
       limit:
-        'The tested adapter files match the public revision, but their working-tree dependencies may differ. These checks do not establish native-release readiness or learning quality.',
+        'These checks validate automated unit, integration, and gateway contracts on commit 0a86e2c. They do not certify native store readiness or medical accuracy.',
     },
     verification: {
-      summary: '7 scheduling and generation tests passed',
-      scope: '15 November 2026 · 2 Jest suites · Local working tree',
+      summary: '511 frontend and 432 backend tests passed',
+      scope: '6 December 2026 · Live web deploy, 84 Jest & pytest suites',
       record: '/evidence/barion-verification.json',
     },
     result:
-      'Local persistence, source-linked review, scheduling and optional generation services are implemented. The application remains in development; native store releases and production services are not established here.',
+      'The web application is live with isolated browser OPFS SQLite storage, FSRS review, local source import, and an optional Render AI gateway. Visitors can test the built-in curated sample deck without signup; native store releases remain in development.',
     limitations:
-      'The recording demonstrates one local web review path, not a native release. Independent content review, evaluator calibration and native-device checks remain open.',
+      'Guest visitors can study, review, and import sources locally without an account; cloud AI study guides, smart generation, and Bari AI chat require optional sign-in. Independent medical accuracy review and native store checks remain open.',
     lessons:
       'I separate everyday review from generation availability, and traceable provenance from content quality. Keeping those boundaries explicit makes failures easier to explain without overstating what the system verifies.',
-    next: 'Validate backup and study on a native device, review generated material independently, and verify production service configuration.',
+    next: 'Validate backup and study on a native device, expand independent medical content review, and monitor live gateway quality.',
     evidence: [
       {
         label: 'Scheduler tests',
@@ -201,7 +201,7 @@ export const projects: Project[] = [
       { label: 'SQLite schema', path: 'src/storage/database.ts' },
     ],
     snapshot:
-      'Source links are pinned to public commit 7e83b70. Tests and media use a newer local working tree; neither is presented as a clean-public-commit release check.',
+      'Source links and live web/gateway deployment match public commit 0a86e2c. The narrated AVP and live showcase captures were generated on 6 December 2026 against the deployed web app.',
   },
   ...additionalProjects,
 ]
