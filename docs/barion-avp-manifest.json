@@ -18,18 +18,18 @@
     },
     {
       "path": "/demos/barion/media/walkthrough.vtt",
-      "bytes": 1852,
-      "sha256": "6be2eb0d403661783241189fa2881ea7f116e3998334994a644b01ef8205ede3"
+      "bytes": 1796,
+      "sha256": "41684abf92f6996e71ffbdbc1d4ce5470c77fc0301139fc45d4073cfc0a1845f"
     },
     {
       "path": "/demos/barion/media/overview.css",
-      "bytes": 1955,
-      "sha256": "89221c8568f8256c178e4f2be32eabe43cb85f5bb833405956d56ef24c5947dd"
+      "bytes": 1853,
+      "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5"
     },
     {
       "path": "/demos/barion/transcript.html",
-      "bytes": 5525,
-      "sha256": "2ff5235ffc4323540283b82925176c20cfe05e06bb827e1ee7ef97be784eb87a"
+      "bytes": 5450,
+      "sha256": "4b2554e5fe6406c24eb006af16728764ed793b12591388bb6bee3a6c0323655b"
     }
   ]
 }
