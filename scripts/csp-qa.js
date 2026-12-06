@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 // Reproduce the current vercel.json policy on local preview responses.
-async (page) => {
-  const policy =
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co; frame-ancestors 'none'"
+async (page, configuration) => {
+  if (!configuration?.headers)
+    throw new Error('Pass the current vercel.json policy for local CSP QA.')
   const context = await page
     .context()
     .browser()
@@ -17,19 +17,41 @@ async (page) => {
     })
     await secure.route('http://127.0.0.1:4173/**', async (route) => {
       const response = await route.fetch()
+      const path = new URL(route.request().url()).pathname
+      const headers = { ...response.headers() }
+      for (const rule of configuration.headers) {
+        if (
+          rule.source === '/(.*)' ||
+          rule.source === path ||
+          (rule.source.endsWith('/(.*)') &&
+            path.startsWith(rule.source.slice(0, -4)))
+        )
+          for (const header of rule.headers)
+            headers[header.key.toLowerCase()] = header.value
+      }
       await route.fulfill({
         response,
-        headers: { ...response.headers(), 'content-security-policy': policy },
+        headers,
       })
     })
     for (const slug of ['pcosina', 'barion']) {
       await secure.goto('http://127.0.0.1:4173/projects/' + slug)
-      await secure.locator('.annotation-controls button').nth(1).click()
-      const width = await secure
-        .locator('.capture-highlight')
-        .evaluate((el) => el.getBoundingClientRect().width)
-      if (width < 100) throw new Error('Highlight styles blocked')
-      await secure.locator('.capture-link').click()
+      if (slug === 'barion') {
+        await secure.locator('.annotation-controls button').nth(1).click()
+        const width = await secure
+          .locator('.capture-highlight')
+          .evaluate((el) => el.getBoundingClientRect().width)
+        if (width < 100) throw new Error('Highlight styles blocked')
+      } else {
+        const panel = secure.locator('.pcosina-preview')
+        const background = await panel.evaluate((el) => getComputedStyle(el).backgroundColor)
+        if (background !== 'rgb(255, 246, 248)')
+          throw new Error('Shared PCOSina showcase theme blocked')
+        const overview = await panel.getByRole('link', { name: 'Read the written overview', exact: true }).getAttribute('href')
+        if (overview !== '/demos/pcosina/transcript.html')
+          throw new Error('Shared PCOSina written alternative missing')
+      }
+      await secure.locator(slug === 'pcosina' ? '.case-opening-capture' : '.capture-link').click()
       await secure.getByRole('dialog').waitFor()
       await secure.getByRole('button', { name: 'Close image' }).click()
       await secure.locator('.scenario-disclosure > summary').click()

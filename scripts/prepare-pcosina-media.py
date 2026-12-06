@@ -83,6 +83,11 @@ a { color: #8c3a45; }
 section { margin: 2rem 0; }
 small { font-size: .9rem; }
 :focus-visible { outline: 3px solid #8c3a45; outline-offset: 4px; }
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) { animation: none; }
+}
 """
 
 

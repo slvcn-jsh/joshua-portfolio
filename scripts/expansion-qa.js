@@ -44,10 +44,16 @@
             values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
           },
         })
-      ).violations.map((v) => v.id),
+      ).violations.map((v) => ({
+        id: v.id,
+        nodes: v.nodes.map((node) => ({
+          target: node.target,
+          summary: node.failureSummary,
+        })),
+      })),
     )
     if (collectionViolations.length)
-      throw new Error('Collection a11y: ' + collectionViolations)
+      throw new Error('Collection a11y: ' + JSON.stringify(collectionViolations))
     if (width === 390 || width === 1440)
       await page.screenshot({
         path: `output/playwright/collection-${width}.png`,
@@ -66,16 +72,24 @@
         throw new Error('Private source link leaked')
       if ((await page.locator('.private-source-note').count()) !== 1)
         throw new Error('Private-source disclosure missing')
-      const captures = page.locator('.gallery-capture')
-      if (slug === 'freshkeep') {
+      const sharedShowcase = ['focusloop', 'freshkeep'].includes(slug)
+      const captures = page.locator(
+        sharedShowcase ? '.case-opening-capture' : '.gallery-capture',
+      )
+      if (sharedShowcase) {
         if (
-          (await page.locator('.freshkeep-preview iframe').count()) !== 1 ||
-          (await page.locator('.freshkeep-preview video').count()) !== 1
+          (await page.locator(`.${slug}-preview iframe`).count()) !== 1 ||
+          (await page.locator(`.${slug}-preview video[controls]`).count()) !==
+            1 ||
+          (await page
+            .locator(`.${slug}-preview .android-showcase-tasks li`)
+            .count()) !== 3
         )
           throw new Error(
-            'FreshKeep must have one embedded preview and one walkthrough',
+            `${slug} must have one embedded preview, one manual walkthrough and visitor guidance`,
           )
-      } else if (!(await captures.count()))
+      }
+      if (!(await captures.count()))
         throw new Error('Existing gallery missing for ' + slug)
       for (let i = 0; i < (await captures.count()); i++) {
         await captures.nth(i).focus()
@@ -120,9 +134,7 @@
       }
       if (width === 390 || width === 1440)
         await page
-          .locator(
-            slug === 'freshkeep' ? '.freshkeep-preview' : '.project-gallery',
-          )
+          .locator(sharedShowcase ? `.${slug}-preview` : '.project-gallery')
           .screenshot({
             path: `output/playwright/expanded-gallery-${slug}-${width}.png`,
           })

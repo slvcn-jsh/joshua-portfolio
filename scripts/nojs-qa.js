@@ -13,8 +13,16 @@ async (page) => {
       await plain.locator('.scenario-disclosure > summary').click()
       await plain.locator('.scenario-notes summary').click()
       if (!await plain.locator('.scenario-notes p').first().isVisible()) throw new Error('Scenario fallback missing')
-      if (!await plain.locator('.static-annotations').isVisible()) throw new Error('Static annotation explanations missing')
-      const href = await plain.locator('.capture-link').getAttribute('href')
+      if (slug === 'pcosina') {
+        const panel = plain.locator('.pcosina-preview')
+        if (await panel.locator('.android-showcase-tasks li').count() !== 3) throw new Error('PCOSina static visitor guidance missing')
+        if (!await panel.locator('video[controls]').isVisible()) throw new Error('PCOSina no-JS AVP missing')
+        const overview = await panel.getByRole('link', { name: 'Read the written overview', exact: true }).getAttribute('href')
+        const response = await plain.request.get('http://127.0.0.1:4173' + overview)
+        if (response.status() !== 200 || !(await response.text()).includes('Written overview, not a verbatim transcript.')) throw new Error('PCOSina written alternative unavailable')
+        if (!await panel.locator('iframe').count() && !(await panel.locator('.android-showcase-fallback').innerText()).includes('being prepared on its own domain')) throw new Error('PCOSina prepared-state explanation missing')
+      } else if (!await plain.locator('.static-annotations').isVisible()) throw new Error('Static annotation explanations missing')
+      const href = await plain.locator(slug === 'pcosina' ? '.case-opening-capture' : '.capture-link').getAttribute('href')
       if (!href.endsWith('.webp')) throw new Error('Image fallback missing')
       if (slug === 'barion') {
         await plain.locator('.recording-disclosure > summary').click()
@@ -40,6 +48,20 @@ async (page) => {
         const transcript = await plain.getByRole('link', { name: 'Read the transcript', exact: true }).getAttribute('href')
         const response = await plain.request.get('http://127.0.0.1:4173' + transcript)
         if (response.status() !== 200 || !(await response.text()).includes('Native screen-state walkthrough')) throw new Error('FreshKeep no-JS transcript missing')
+        continue
+      }
+      if (slug === 'focusloop') {
+        const demo = plain.locator('.focusloop-preview iframe')
+        await demo.scrollIntoViewIfNeeded()
+        const fallback = plain.frameLocator('.focusloop-preview iframe').locator('noscript')
+        await fallback.waitFor()
+        if (!(await fallback.innerText()).includes('JavaScript')) throw new Error('FocusLoop no-JS explanation missing')
+        await plain.locator('.focusloop-video-disclosure > summary').click()
+        if (!await plain.locator('.focusloop-preview video[controls]').isVisible()) throw new Error('FocusLoop no-JS walkthrough unavailable')
+        await plain.locator('.android-showcase-transcript > summary').click()
+        if (await plain.locator('.android-showcase-transcript li').count() !== 6) throw new Error('FocusLoop no-JS text alternative missing')
+        const href = await plain.locator('.case-opening-capture').getAttribute('href')
+        if (!href.endsWith('.webp')) throw new Error('FocusLoop capture fallback missing')
         continue
       }
       const href = await plain.locator('.gallery-capture').first().getAttribute('href')

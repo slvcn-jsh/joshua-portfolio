@@ -263,7 +263,7 @@
   for (const [route, selector] of [
     ['/certifications', '.certificate-image-link'],
     ['/achievements', '.event-image-link'],
-    ['/projects/pcosina', '.capture-link'],
+    ['/projects/pcosina', '.case-opening-capture'],
     ['/projects/procura', '.gallery-capture'],
   ]) {
     await page.goto(origin + route)

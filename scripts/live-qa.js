@@ -56,10 +56,11 @@ async (page) => {
         if (await page.locator('.collection-card').count() !== 2) throw new Error('Live filtering failed')
       }
       if (['/projects/focusloop', '/projects/resolveops', '/projects/procura', '/projects/freshkeep'].includes(path)) {
-        await page.locator('.gallery-capture').first().click()
+        const capture = page.locator(['/projects/focusloop', '/projects/freshkeep'].includes(path) ? '.case-opening-capture' : '.gallery-capture').first()
+        await capture.click()
         await page.locator('dialog[open] img').evaluate(image => image.decode())
         await page.keyboard.press('Escape')
-        if (!await page.locator('.gallery-capture').first().evaluate(el => el === document.activeElement)) throw new Error('New gallery focus failed')
+        if (!await capture.evaluate(el => el === document.activeElement)) throw new Error('New gallery focus failed')
         if (await page.locator('.private-source-note').count() !== 1) throw new Error('Private source disclosure missing')
       }
       if (path === '/projects/pcosina' || path === '/projects/barion') {
@@ -67,16 +68,27 @@ async (page) => {
         await page.locator('.scenario-disclosure > summary').click()
         await page.getByRole('button', { name: pcosina ? 'Connection lost' : 'AI service unavailable', exact: true }).click()
         if (!(await page.locator('.scenario-result').textContent()).includes(pcosina ? 'The connection stops.' : 'Keep studying.')) throw new Error('Scenario failed on production')
-        await page.getByRole('button', { name: '02 What the system handles', exact: true }).click()
-        if (await page.locator('.capture-highlight').evaluate(el => el.getBoundingClientRect().width) < 100) throw new Error('Highlight not rendered')
-        await page.locator('.capture-link').click()
+        if (!pcosina) {
+          await page.getByRole('button', { name: '02 What the system handles', exact: true }).click()
+          if (await page.locator('.capture-highlight').evaluate(el => el.getBoundingClientRect().width) < 100) throw new Error('Highlight not rendered')
+        } else {
+          const panel = page.locator('.pcosina-preview')
+          if (await panel.locator('.android-showcase-tasks li').count() !== 3 || await panel.locator('video[controls]').count() !== 1) throw new Error('Live PCOSina shared showcase incomplete')
+          const overview = await panel.getByRole('link', { name: 'Read the written overview', exact: true }).getAttribute('href')
+          const response = await page.request.get(origin + overview)
+          if (response.status() !== 200 || !(await response.text()).includes('Written overview, not a verbatim transcript.')) throw new Error('Live PCOSina written alternative unavailable')
+        }
+        const capture = page.locator(pcosina ? '.case-opening-capture' : '.capture-link')
+        await capture.click()
         await page.getByRole('dialog').waitFor()
         await page.keyboard.press('Escape')
         await page.locator('dialog[open]').waitFor({ state: 'detached' })
-        if (!await page.locator('.capture-link').evaluate(el => el === document.activeElement)) throw new Error('Focus restoration failed')
+        if (!await capture.evaluate(el => el === document.activeElement)) throw new Error('Focus restoration failed')
         if (!await page.getByRole('heading', { name: 'Sole developer', exact: true }).isVisible()) throw new Error('Ownership missing')
-        const record = await page.request.get(origin + '/evidence/' + (pcosina ? 'pcosina' : 'barion') + '-verification.json')
-        if (record.status() !== 200 || !(await record.json()).result) throw new Error('Verification record unavailable')
+        const record = await page.request.get(origin + '/evidence/' + (pcosina ? 'pcosina-preview' : 'barion') + '-verification.json')
+        if (record.status() !== 200) throw new Error('Verification record unavailable')
+        const evidence = await record.json()
+        if (pcosina ? !Array.isArray(evidence.results) || !evidence.results.every(result => result.passed > 0 || result.status === 'passed') : !evidence.result) throw new Error('Verification results missing')
         if (!pcosina) {
           await page.locator('.recording-disclosure > summary').click()
           await page.locator('video').evaluate(async video => { await video.play() })

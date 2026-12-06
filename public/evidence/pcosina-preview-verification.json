@@ -29,17 +29,6 @@
       "passed": 141
     }
   ],
-  "sha256": {
-    "app/build.gradle.kts": "2090e9ec0e0e56737f3698ff4e3ea51a7b77c84f5876ca69b69c4951122343c6",
-    "web/src/App.tsx": "f809071d9e0708a15c502b41ad30921d7b0a24f7621682b0a0bea43ef82882d7",
-    "web/src/domain/demoMode.ts": "34312c5759ec02314cc7adbbaaa479d6c6a66a467ac4b4e38d5a093740831852",
-    "web/src/services/api.ts": "ae407f35a9fa6530718e92d884bf20806980c562988f7808c3d9ba028a89a59d",
-    "web/public/service-worker.js": "9283cbcc081cafc280d5efa32db9ca86fc508771698641c489513fbdca4845b9",
-    "backend/main.py": "2fe2c8d39f30bbea1c07284d95cd432c413a14c70bed4c27084a4fde312f9539",
-    "backend/services/meal_planner.py": "17d710c7cdf0b8de8676b34757f1bd334c4efea671a157a0e38fe275cdbe5dc0",
-    "backend/tests/test_portfolio_swap.py": "cfa3e699d1eaea427b21acf7402f58201151f9f06e7e99f7c48304527aa6ee5e",
-    "web/src/styles.css": "dbdfdd8db3124c07486c4a393520e0b4abff60405c4d08ee0c2a60a5e71c82e4"
-  },
   "limits": [
     "No Android device build or runtime verification was performed for this browser integration.",
     "Public preview domain, DNS, Firebase Anonymous Authentication, App Check, and hosted planner connectivity are not established by local tests.",
@@ -76,5 +65,43 @@
       "horizontalOverflow": false
     },
     "productionConfiguration": "Configured HTTPS preview build and safe unconfigured build both passed the shared showcase checker; no deployment performed."
-  }
+  },
+  "files": [
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "2090e9ec0e0e56737f3698ff4e3ea51a7b77c84f5876ca69b69c4951122343c6"
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sha256": "f809071d9e0708a15c502b41ad30921d7b0a24f7621682b0a0bea43ef82882d7"
+    },
+    {
+      "path": "web/src/domain/demoMode.ts",
+      "sha256": "34312c5759ec02314cc7adbbaaa479d6c6a66a467ac4b4e38d5a093740831852"
+    },
+    {
+      "path": "web/src/services/api.ts",
+      "sha256": "ae407f35a9fa6530718e92d884bf20806980c562988f7808c3d9ba028a89a59d"
+    },
+    {
+      "path": "web/public/service-worker.js",
+      "sha256": "9283cbcc081cafc280d5efa32db9ca86fc508771698641c489513fbdca4845b9"
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "2fe2c8d39f30bbea1c07284d95cd432c413a14c70bed4c27084a4fde312f9539"
+    },
+    {
+      "path": "backend/services/meal_planner.py",
+      "sha256": "17d710c7cdf0b8de8676b34757f1bd334c4efea671a157a0e38fe275cdbe5dc0"
+    },
+    {
+      "path": "backend/tests/test_portfolio_swap.py",
+      "sha256": "cfa3e699d1eaea427b21acf7402f58201151f9f06e7e99f7c48304527aa6ee5e"
+    },
+    {
+      "path": "web/src/styles.css",
+      "sha256": "dbdfdd8db3124c07486c4a393520e0b4abff60405c4d08ee0c2a60a5e71c82e4"
+    }
+  ]
 }
