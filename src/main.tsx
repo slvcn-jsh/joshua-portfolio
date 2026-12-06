@@ -16,6 +16,7 @@ import './project-preview.css'
 import './feedback.css'
 import './procura-demo.css'
 import './android-project-showcase.css'
+import './barion-showcase.css'
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const root = document.getElementById('root')!

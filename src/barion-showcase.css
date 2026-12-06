@@ -1,0 +1,80 @@
+.barion-showcase {
+  margin-block: 1.5rem 2rem;
+}
+
+.barion-demo-panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.barion-demo-panel h3 {
+  margin-block: 0.9rem 0.65rem;
+}
+
+.barion-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-block: 1.15rem;
+}
+
+.barion-demo-actions p {
+  flex: 1 1 15rem;
+  margin: 0;
+}
+
+.barion-showcase-tasks {
+  list-style: decimal;
+  padding-left: 1.35rem;
+  margin-block: 1rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.barion-showcase-tasks li + li {
+  margin-top: 0.6rem;
+}
+
+.barion-showcase-tasks strong {
+  color: var(--color-ink);
+}
+
+.barion-demo-boundary {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.barion-showcase .barion-avp-layout {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.barion-showcase .barion-avp-layout video {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-elevated);
+}
+
+.barion-avp-notes h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.barion-avp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.barion-avp-links .text-link {
+  min-height: 44px;
+}

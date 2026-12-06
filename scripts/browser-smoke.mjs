@@ -43,11 +43,13 @@ const suites = requestedSuite
         'procura',
         'resolveops',
         'freshkeep',
+        'barion',
       ]
 const ownServer =
   !process.argv.includes('--reuse-preview') && !process.argv.includes('--live')
 const previewPort = process.env.PORTFOLIO_PREVIEW_PORT ?? '4173'
 const focusedShowcase = [
+  'barion',
   'focusloop',
   'freshkeep',
   'procura',

@@ -18,6 +18,7 @@ import { ProcuraDemoShowcase } from './ProcuraDemoShowcase'
 import { ResolveOpsDemoShowcase } from './ResolveOpsDemoShowcase'
 import { FreshKeepShowcase } from './FreshKeepShowcase'
 import { PcosinaShowcase } from './PcosinaShowcase'
+import { BarionShowcase } from './BarionShowcase'
 
 export function CaseStudy({ project: p }: { project: Project }) {
   const other =
@@ -164,6 +165,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
             {p.slug === 'resolveops' && (
               <ResolveOpsDemoShowcase href={p.demoUrl} />
             )}
+            {p.slug === 'barion' && p.demoUrl && (
+              <BarionShowcase href={p.demoUrl} />
+            )}
             {p.slug === 'pcosina' ? (
               <PcosinaShowcase />
             ) : p.slug === 'freshkeep' ? (
@@ -173,7 +177,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
             ) : (
               <ProjectGallery project={p} />
             )}
-            {p.video && <ProjectRecording video={p.video} />}
+            {p.video && p.slug !== 'barion' && (
+              <ProjectRecording video={p.video} />
+            )}
             <ul className="feature-summary">
               {p.features.map((f) => (
                 <li key={f.title}>
