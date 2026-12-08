@@ -149,7 +149,8 @@
   if (!prevRes.ok()) throw new Error('PCOSina preview verification unavailable')
   const prevJson = await prevRes.json()
   if (
-    prevJson.testedSource?.baselineRevision?.slice(0, 7) !== '16750e8' ||
+    prevJson.testedSource?.baselineRevision?.slice(0, 7) !== '39ba03e' ||
+    prevJson.historical?.remoteCI?.revision?.slice(0, 7) !== '16750e8' ||
     prevJson.current?.hostedLivePlanningVerified !== false
   ) {
     throw new Error('Unexpected PCOSina preview verification values')
@@ -180,8 +181,8 @@
   const dialog = page.locator('.quick-explore-dialog[open]')
   await dialog.waitFor()
   await dialog.locator('.qe-provenance').waitFor()
-  if (!(await dialog.innerText()).includes('16750e8')) {
-    throw new Error('PCOSina Quick Explore Overview missing 16750e8 baseline')
+  if (!(await dialog.innerText()).includes('39ba03e')) {
+    throw new Error('PCOSina Quick Explore Overview missing 39ba03e baseline')
   }
   await dialog.getByRole('tab', { name: 'Watch', exact: true }).click()
   const qeTranscriptHref = await dialog
@@ -212,7 +213,7 @@
     video: '1920x1080 plays with 44 English VTT cues',
     transcript: '41-utterance narration transcript verified',
     evidence:
-      '16750e8 preview verification + preserved historical evidence verified',
+      '39ba03e preview verification + 16750e8 historical CI + preserved historical evidence verified',
     quadrantAttribution:
       'Development work + Team Quadrant across case study, About, and transcript',
     quickExplore: 'Overview, Watch, and Try verified',
