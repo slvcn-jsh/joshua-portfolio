@@ -804,10 +804,23 @@
 
   await page.goto(`${origin}/projects/barion#product`)
   await page.locator('html[data-enhanced]').waitFor()
+  await page.waitForFunction(() =>
+    document
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.includes('Experience'),
+  )
   assert.equal(await csExperience.getAttribute('aria-selected'), 'true')
 
   await page.goto(`${origin}/projects/barion#walkthrough`)
   await page.locator('html[data-enhanced]').waitFor()
+  await page.waitForFunction(() =>
+    document
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.includes('Engineering'),
+  )
+  await page
+    .locator('.scenario-disclosure[open]')
+    .waitFor({ state: 'attached' })
   assert.equal(await csEngineering.getAttribute('aria-selected'), 'true')
   assert(
     (await page.locator('.scenario-disclosure').getAttribute('open')) !== null,
@@ -815,6 +828,11 @@
 
   await page.goto(`${origin}/projects/barion#unknown-fragment`)
   await page.locator('html[data-enhanced]').waitFor()
+  await page.waitForFunction(() =>
+    document
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.includes('Overview'),
+  )
   assert.equal(await csOverview.getAttribute('aria-selected'), 'true')
 
   // P2-M03: Print mode keeps closed disclosures AND all Engineering walkthrough descendants visible

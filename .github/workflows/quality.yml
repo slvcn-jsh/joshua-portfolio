@@ -194,12 +194,9 @@ jobs:
             node "$script" --dry-run --source "$src"
             tgt="${RUNNER_TEMP}/repeat-${slug}"
             rm -rf "$tgt"
-            mkdir -p "$tgt/public/evidence" "$tgt/src/content/generated" "$tgt/docs"
-            if [ -f "public/evidence/${slug}-verification.json" ]; then
-              cp "public/evidence/${slug}-verification.json" "$tgt/public/evidence/"
-            fi
-            node "$script" --source "$src" --target "$tgt"
-            node "$script" --source "$src" --target "$tgt"
+            mkdir -p "$tgt"
+            node "$script" --source "$src" --portfolio-root "$tgt"
+            node "$script" --source "$src" --portfolio-root "$tgt"
             cmp -s "$receipt" "$tgt/$receipt"
           done
 

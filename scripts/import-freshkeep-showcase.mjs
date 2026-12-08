@@ -9,10 +9,13 @@ assert(
 )
 const sourceDir = args[sourceIndex + 1]
 const dryRun = args.includes('--dry-run')
+const rootIndex = args.indexOf('--portfolio-root')
+const portfolioRoot =
+  rootIndex >= 0 && args[rootIndex + 1] ? args[rootIndex + 1] : process.cwd()
 
 const summary = await importFreshKeepShowcase({
   sourceDir,
-  portfolioRoot: process.cwd(),
+  portfolioRoot,
   dryRun,
 })
 
