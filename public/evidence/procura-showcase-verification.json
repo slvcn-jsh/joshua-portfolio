@@ -1,7 +1,7 @@
 {
   "projectSlug": "procura",
   "recordType": "Sanitized producer verification record for the Procura showcase package",
-  "packagingBaseline": "96305957540c59712335a14b4144dc891c40ac5c",
+  "packagingBaseline": "2244a4fa60b2f997bf5257ab91558123aba4b468",
   "publishedSourceCommitVerified": false,
   "sourceIdentity": "Unpublished dirty working tree on the packaging baseline; identified by packageSource.applicationDirtyInputsSha256.",
   "localVerification": {

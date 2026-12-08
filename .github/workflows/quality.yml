@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: slvcn-jsh/procura
-          ref: 7f34b9a7dcf438a074a087a14162c664863b066a
+          ref: 89fe370f428a4b67c961e4783cf2814f42331e9e
           fetch-depth: 0
           token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
           path: producers/procura
