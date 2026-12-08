@@ -155,7 +155,11 @@ test('dry-run, directory-aware HTML mount, 21-payload intake, and deterministic 
         'utf8',
       ),
     )
-    assert.equal(receipt.sourcePublic, false)
+    assert.equal(receipt.sourcePublic, true)
+    assert.equal(
+      receipt.repositoryUrl,
+      'https://github.com/slvcn-jsh/FocusLoop',
+    )
     assert.equal(receipt.files.length, 21)
     for (const row of receipt.files) {
       if (row.transform === 'focusloop-html-mount-v1') {
@@ -318,14 +322,14 @@ test('P4-M04 separates raw corruption from canonical-rehashed encoding/privacy/d
       },
     },
     {
-      name: 'private FocusLoop repo link inside text payload fails privacy check',
-      expectedError: /private FocusLoop repository URL forbidden/,
+      name: 'private sister repo link inside text payload fails privacy check',
+      expectedError: /private sister repository URL forbidden/,
       mutate: async (pkgRoot) => {
         const p = resolve(pkgRoot, 'media/transcript.md')
         const body = await readFile(p, 'utf8')
         await writeFile(
           p,
-          `${body}\nhttps://github.com/slvcn-jsh/FocusLoop\n`,
+          `${body}\nhttps://github.com/slvcn-jsh/freshkeep\n`,
           'utf8',
         )
         await updateFocusLoopManifestRole(pkgRoot, 'transcript-markdown')
@@ -642,6 +646,7 @@ test('P4-M04 passes unchanged isolated checkFocusLoopShowcase fixture and assert
 
     const htmlPath = resolve(fakeDist, 'projects/focusloop.html')
     const validHtml = [
+      `<a href="https://github.com/slvcn-jsh/FocusLoop">View source</a>`,
       `<iframe src="/demos/focusloop/demo.html" height="${manifest.demo.embedHeight}"></iframe>`,
       `<video src="/demos/focusloop/media/walkthrough.mp4"></video>`,
       `<a href="/demos/focusloop/media/transcript.html">Read the verbatim transcript</a>`,
@@ -683,12 +688,24 @@ test('P4-M04 passes unchanged isolated checkFocusLoopShowcase fixture and assert
 
     await writeFile(
       htmlPath,
-      validHtml + '\n<a href="https://github.com/slvcn-jsh/FocusLoop">leak</a>',
+      validHtml + '\n<a href="https://github.com/slvcn-jsh/freshkeep">leak</a>',
       'utf8',
     )
     await assert.rejects(
       () => checkFocusLoopShowcase(opts),
-      /must never expose a private repository link/,
+      /must never expose a private sister repository link/,
+    )
+    await writeFile(
+      htmlPath,
+      validHtml.replace(
+        '<a href="https://github.com/slvcn-jsh/FocusLoop">View source</a>\n',
+        '',
+      ),
+      'utf8',
+    )
+    await assert.rejects(
+      () => checkFocusLoopShowcase(opts),
+      /must link the public repository URL/,
     )
     await writeFile(
       htmlPath,

@@ -399,6 +399,7 @@ export const showcaseContracts: Record<ProjectSlug, ShowcaseContract> = {
   focusloop: {
     ...catalogProjectMeta.focusloop,
     sourcePublic: focusloopShowcase.sourcePublic,
+    repositoryUrl: focusloopMeta.repositoryUrl,
     evidenceRecordUrl: focusloopMeta.evidence.url,
     engineeringHighlight:
       'Native Kotlin and Compose focus timer separating unverified system usage estimates from explicit user-recorded outcomes in Room.',
@@ -471,7 +472,7 @@ export const showcaseContracts: Record<ProjectSlug, ShowcaseContract> = {
     },
     revisions: deriveFocusLoopRevisions(focusloopShowcase),
     limitations:
-      'Private source repository; browser preview simulates the UI state machine while native Android persistence and system permissions run only in Android builds.',
+      'Public source repository; browser preview simulates the UI state machine while native Android persistence and system permissions run only in Android builds.',
   },
   freshkeep: {
     ...catalogProjectMeta.freshkeep,

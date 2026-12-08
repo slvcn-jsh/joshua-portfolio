@@ -61,6 +61,7 @@ export function deriveFocusLoopMeta(data: FocusLoopShowcaseData) {
 
   return {
     sourcePublic: data.sourcePublic,
+    repositoryUrl: data.repositoryUrl,
     androidVersion: data.android.version,
     mediaShort,
     testedShort,

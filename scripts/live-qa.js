@@ -61,7 +61,11 @@ async (page) => {
         await page.locator('dialog[open] img').evaluate(image => image.decode())
         await page.keyboard.press('Escape')
         if (!await capture.evaluate(el => el === document.activeElement)) throw new Error('New gallery focus failed')
-        if (await page.locator('.private-source-note').count() !== 1) throw new Error('Private source disclosure missing')
+        if (path === '/projects/focusloop') {
+          if (await page.locator('a[href="https://github.com/slvcn-jsh/FocusLoop"]').count() !== 1) throw new Error('FocusLoop public source link missing')
+        } else {
+          if (await page.locator('.private-source-note').count() !== 1) throw new Error('Private source disclosure missing')
+        }
       }
       if (path === '/projects/pcosina' || path === '/projects/barion') {
         const pcosina = path.endsWith('pcosina')

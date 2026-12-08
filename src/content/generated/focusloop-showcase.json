@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "projectSlug": "focusloop",
-  "sourcePublic": false,
+  "sourcePublic": true,
+  "repositoryUrl": "https://github.com/slvcn-jsh/FocusLoop",
   "android": {
     "version": "0.3-native-ui",
     "sourceCommit": "ac54d8db9361e83a176144e19ca886f61a88334e"

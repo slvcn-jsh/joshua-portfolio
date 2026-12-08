@@ -198,9 +198,7 @@ for (const asset of expansionMedia.assets) {
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8')
   assert(
-    !/github\.com\/slvcn-jsh\/(?:FocusLoop|ResolveOps|procura|freshkeep)/i.test(
-      html,
-    ),
+    !/github\.com\/slvcn-jsh\/(?:ResolveOps|procura|freshkeep)/i.test(html),
     'Private source URL must not be published',
   )
 }

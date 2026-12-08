@@ -151,8 +151,13 @@ export async function checkFocusLoopShowcase(arg) {
   )
   assert.equal(
     generated.sourcePublic,
-    false,
-    'Generated focusloop-showcase.json must remain sourcePublic: false',
+    true,
+    'Generated focusloop-showcase.json must remain sourcePublic: true',
+  )
+  assert.equal(
+    generated.repositoryUrl,
+    pkgManifest.repositoryUrl,
+    'Generated focusloop-showcase.json repositoryUrl disagrees with import receipt',
   )
   assert.equal(
     generated.demo?.embedHeight,
@@ -253,8 +258,14 @@ export async function checkFocusLoopShowcase(arg) {
     'utf8',
   )
   assert(
-    !/github\.com\/slvcn-jsh\/focusloop/i.test(caseStudy),
-    'FocusLoop case study must never expose a private repository link',
+    caseStudy.includes('href="https://github.com/slvcn-jsh/FocusLoop"'),
+    'FocusLoop case study must link the public repository URL',
+  )
+  assert(
+    !/github\.com\/slvcn-jsh\/(?:freshkeep|resolveops|procura)/i.test(
+      caseStudy,
+    ),
+    'FocusLoop case study must never expose a private sister repository link',
   )
   assert(
     caseStudy.includes('/demos/focusloop/media/transcript.html'),

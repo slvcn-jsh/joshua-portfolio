@@ -167,8 +167,8 @@
   if (!evResponse.ok())
     throw new Error('FocusLoop verification evidence unavailable')
   const evText = await evResponse.text()
-  if (/github\.com\/slvcn-jsh\/focusloop/i.test(evText))
-    throw new Error('Private FocusLoop repo URL leaked in evidence JSON')
+  if (/github\.com\/slvcn-jsh\/(?:freshkeep|resolveops|procura)/i.test(evText))
+    throw new Error('Private sister repo URL leaked in evidence JSON')
   const evJson = JSON.parse(evText)
   if (
     evJson.historicalNative?.jvm?.passed !== 36 ||

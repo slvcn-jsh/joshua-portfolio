@@ -67,14 +67,25 @@
       await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
       if ((await page.locator('.system-sequence .system-node').count()) !== 3)
         throw new Error('Architecture missing for ' + slug)
-      if (
-        await page
-          .locator('a[href*="github.com/slvcn-jsh/' + slug + '" i]')
-          .count()
-      )
-        throw new Error('Private source link leaked')
-      if ((await page.locator('.private-source-note').count()) !== 1)
-        throw new Error('Private-source disclosure missing')
+      if (slug === 'focusloop') {
+        if (
+          (await page
+            .locator('a[href="https://github.com/slvcn-jsh/FocusLoop"]')
+            .count()) !== 1
+        )
+          throw new Error('FocusLoop public source link missing')
+        if ((await page.locator('.private-source-note').count()) !== 0)
+          throw new Error('FocusLoop must not show private-source disclosure')
+      } else {
+        if (
+          await page
+            .locator('a[href*="github.com/slvcn-jsh/' + slug + '" i]')
+            .count()
+        )
+          throw new Error('Private source link leaked')
+        if ((await page.locator('.private-source-note').count()) !== 1)
+          throw new Error('Private-source disclosure missing')
+      }
       await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       const sharedShowcase = ['focusloop', 'freshkeep'].includes(slug)
       const captures = page.locator(

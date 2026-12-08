@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "projectSlug": "focusloop",
-  "sourcePublic": false,
-  "manifestSha256": "ff39980fa7fd2903d6b79652088df16969dc6d1c01258fdfdbf029f591e0ec93",
+  "sourcePublic": true,
+  "repositoryUrl": "https://github.com/slvcn-jsh/FocusLoop",
+  "manifestSha256": "71ba9e5b5654fcd1a14efe277cb6921f1a6fe94a9def1c69d0381980ea1e0738",
   "packageSource": {
-    "baselineRevision": "05a90d889416da55446511f21d86d458275ed482",
+    "baselineRevision": "c092d83eabe7e689e6b06fa4bdde9ab9d497632d",
     "workingTree": "clean",
     "sourceInputs": [
       ".gitattributes",
@@ -41,14 +42,15 @@
       "showcase/styles.css",
       "showcase/tests/canonical-package.test.mjs"
     ],
-    "changesSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306"
+    "changesSha256": "c99ab293db87dc5b6f9e0b7ab200b5983d866c64ddde57277292b0d1fce54aaf"
   },
   "manifest": {
     "schemaVersion": 1,
     "projectSlug": "focusloop",
-    "sourcePublic": false,
+    "sourcePublic": true,
+    "repositoryUrl": "https://github.com/slvcn-jsh/FocusLoop",
     "packageSource": {
-      "baselineRevision": "05a90d889416da55446511f21d86d458275ed482",
+      "baselineRevision": "c092d83eabe7e689e6b06fa4bdde9ab9d497632d",
       "workingTree": "clean",
       "sourceInputs": [
         ".gitattributes",
@@ -85,7 +87,7 @@
         "showcase/styles.css",
         "showcase/tests/canonical-package.test.mjs"
       ],
-      "changesSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306"
+      "changesSha256": "c99ab293db87dc5b6f9e0b7ab200b5983d866c64ddde57277292b0d1fce54aaf"
     },
     "android": {
       "version": "0.3-native-ui",
@@ -276,7 +278,7 @@
       "kind": "sanitized-historical-native-and-producer-attribution",
       "executedOn": "2026-11-17",
       "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
-      "currentProducerBaseline": "05a90d889416da55446511f21d86d458275ed482",
+      "currentProducerBaseline": "c092d83eabe7e689e6b06fa4bdde9ab9d497632d",
       "record": "evidence/focusloop-verification.json"
     },
     "files": [
@@ -366,7 +368,7 @@
         "sourcePath": "evidence/focusloop-verification.json",
         "portfolioPath": "/evidence/focusloop-verification.json",
         "bytes": 2985,
-        "sha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+        "sha256": "dc6f5053a0c2d5d0ccac810ee22f772b6f57a7543c40378e0694c3c00fcf63fe",
         "encoding": "utf8-lf",
         "transform": "none"
       },
@@ -664,9 +666,9 @@
       "targetPath": "public/evidence/focusloop-verification.json",
       "portfolioUrl": "/evidence/focusloop-verification.json",
       "sourceBytes": 2985,
-      "sourceSha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+      "sourceSha256": "dc6f5053a0c2d5d0ccac810ee22f772b6f57a7543c40378e0694c3c00fcf63fe",
       "bytes": 2985,
-      "sha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+      "sha256": "dc6f5053a0c2d5d0ccac810ee22f772b6f57a7543c40378e0694c3c00fcf63fe",
       "encoding": "utf8-lf",
       "transform": "none"
     },

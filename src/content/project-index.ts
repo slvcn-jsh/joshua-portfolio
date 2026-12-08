@@ -100,6 +100,7 @@ export const projectIndex = {
     summary:
       'An Android digital wellbeing app that separates device usage estimates, personal intentions and self-reported reflections.',
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Kotlin coroutines'],
+    repository: 'https://github.com/slvcn-jsh/FocusLoop',
     screenshots: [
       {
         src: '/images/projects/focusloop-home.webp',

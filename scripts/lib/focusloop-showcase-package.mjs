@@ -252,6 +252,7 @@ export const FOCUSLOOP_GENERATED_FILES = Object.freeze({
 })
 
 const CONTROL_FILES = new Set(['README.md', 'manifest.json'])
+const FOCUSLOOP_REPOSITORY_URL = 'https://github.com/slvcn-jsh/FocusLoop'
 const EXPECTED_FILE_COUNT = Object.keys(FOCUSLOOP_ROLE_MAPPINGS).length
 const EXPECTED_GATES = Object.freeze({
   'P5-L01': 'DEFERRED / DOCUMENTED LIMITATION',
@@ -261,8 +262,8 @@ const EXPECTED_GATES = Object.freeze({
 
 function assertNoPrivateOrSecretLeaks(text, label) {
   assert(
-    !/github\.com\/slvcn-jsh\/focusloop/i.test(text),
-    `${label}: private FocusLoop repository URL forbidden`,
+    !/github\.com\/slvcn-jsh\/(?:freshkeep|resolveops|procura)/i.test(text),
+    `${label}: private sister repository URL forbidden`,
   )
   assert(
     !/(?:postgres(?:ql)?:\/\/|[a-z]:[\\/]users[\\/]|bearer\s+[a-z0-9._-]|adb\s+-s\s+|dev\.focusloop\.spike|\bSM-F946B\b)/i.test(
@@ -272,13 +273,18 @@ function assertNoPrivateOrSecretLeaks(text, label) {
   )
 }
 
-export function validateFocusLoopManifestV1(manifest) {
+export function validateFocusLoopManifestV1(
+  manifest,
+  { allowLegacyPrivate = false } = {},
+) {
+  const isLegacyPrivate = allowLegacyPrivate && manifest?.sourcePublic === false
   assertExactKeys(
     manifest,
     [
       'schemaVersion',
       'projectSlug',
       'sourcePublic',
+      ...(isLegacyPrivate ? [] : ['repositoryUrl']),
       'packageSource',
       'android',
       'preview',
@@ -300,15 +306,28 @@ export function validateFocusLoopManifestV1(manifest) {
     'focusloop',
     'manifest: unexpected projectSlug',
   )
-  assert.equal(
-    manifest.sourcePublic,
-    false,
-    'manifest: focusloop sourcePublic must be false',
-  )
-  assert(
-    !('repositoryUrl' in manifest),
-    'manifest: private repositoryUrl is forbidden for focusloop',
-  )
+  if (isLegacyPrivate) {
+    assert.equal(
+      manifest.sourcePublic,
+      false,
+      'manifest: legacy focusloop sourcePublic must be false',
+    )
+    assert(
+      !('repositoryUrl' in manifest),
+      'manifest: private repositoryUrl is forbidden for legacy focusloop receipt',
+    )
+  } else {
+    assert.equal(
+      manifest.sourcePublic,
+      true,
+      'manifest: focusloop sourcePublic must be true',
+    )
+    assert.equal(
+      manifest.repositoryUrl,
+      FOCUSLOOP_REPOSITORY_URL,
+      `manifest: repositoryUrl must equal ${FOCUSLOOP_REPOSITORY_URL}`,
+    )
+  }
 
   const ps = manifest.packageSource
   assertExactKeys(
@@ -1015,7 +1034,8 @@ export function buildFocusLoopLightweightProjection(
   return {
     schemaVersion: manifest.schemaVersion,
     projectSlug: manifest.projectSlug,
-    sourcePublic: false,
+    sourcePublic: manifest.sourcePublic,
+    ...(manifest.sourcePublic ? { repositoryUrl: manifest.repositoryUrl } : {}),
     android: manifest.android,
     preview: manifest.preview,
     revisions: {
@@ -1074,7 +1094,8 @@ export function buildFocusLoopImportReceipt(
   return {
     schemaVersion: manifest.schemaVersion,
     projectSlug: manifest.projectSlug,
-    sourcePublic: false,
+    sourcePublic: manifest.sourcePublic,
+    ...(manifest.sourcePublic ? { repositoryUrl: manifest.repositoryUrl } : {}),
     manifestSha256,
     packageSource: manifest.packageSource,
     manifest,
@@ -1118,12 +1139,14 @@ async function validateAndReconstructFocusLoopPriorState(
     )
   }
 
+  const isLegacyPrivate = previousReceipt?.sourcePublic === false
   assertExactKeys(
     previousReceipt,
     [
       'schemaVersion',
       'projectSlug',
       'sourcePublic',
+      ...(isLegacyPrivate ? [] : ['repositoryUrl']),
       'manifestSha256',
       'packageSource',
       'manifest',
@@ -1132,7 +1155,9 @@ async function validateAndReconstructFocusLoopPriorState(
     ],
     'prior receipt',
   )
-  validateFocusLoopManifestV1(previousReceipt.manifest)
+  validateFocusLoopManifestV1(previousReceipt.manifest, {
+    allowLegacyPrivate: true,
+  })
   assert.equal(
     previousReceipt.schemaVersion,
     1,
@@ -1145,9 +1170,16 @@ async function validateAndReconstructFocusLoopPriorState(
   )
   assert.equal(
     previousReceipt.sourcePublic,
-    false,
-    'Prior receipt sourcePublic must be false',
+    previousReceipt.manifest.sourcePublic,
+    'Prior receipt sourcePublic disagrees with manifest',
   )
+  if (previousReceipt.sourcePublic) {
+    assert.equal(
+      previousReceipt.repositoryUrl,
+      FOCUSLOOP_REPOSITORY_URL,
+      'Prior receipt repositoryUrl invalid',
+    )
+  }
 
   const expectedManifestSha = sha256Hex(
     Buffer.from(serializeDeterministicJson(previousReceipt.manifest), 'utf8'),

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectSlug": "focusloop",
-  "manifestSha256": "ff39980fa7fd2903d6b79652088df16969dc6d1c01258fdfdbf029f591e0ec93",
+  "manifestSha256": "71ba9e5b5654fcd1a14efe277cb6921f1a6fe94a9def1c69d0381980ea1e0738",
   "milestone": {
     "showcaseVersion": "0.1.0",
     "nativeVersion": "0.3-native-ui",

@@ -605,9 +605,13 @@ assert(freshkeepDistinctRev.mediaRevision.includes('2222222'))
 assert.equal(freshkeepDistinctRev.testedDate, '2026-12-01')
 assert.equal(freshkeepDistinctRev.mediaDate, '2026-12-07')
 
-// FocusLoop generated <-> runtime parity and privacy checks
-assert.equal(showcaseContracts.focusloop.sourcePublic, false)
-assert.equal(showcaseContracts.focusloop.repositoryUrl, undefined)
+// FocusLoop generated <-> runtime parity and visibility checks
+assert.equal(showcaseContracts.focusloop.sourcePublic, true)
+assert.equal(
+  showcaseContracts.focusloop.repositoryUrl,
+  focusloopShowcase.repositoryUrl,
+)
+assert.equal(projectIndex.focusloop.repository, focusloopShowcase.repositoryUrl)
 assert.equal(
   showcaseContracts.focusloop.evidenceRecordUrl,
   focusloopShowcase.evidenceSummary.url,

@@ -41,9 +41,9 @@
   },
   "currentProducer": {
     "inspectedOn": "2026-12-08",
-    "implementationBaseline": "05a90d889416da55446511f21d86d458275ed482",
+    "implementationBaseline": "c092d83eabe7e689e6b06fa4bdde9ab9d497632d",
     "workingTree": "clean",
-    "includedInputsSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306",
+    "includedInputsSha256": "c99ab293db87dc5b6f9e0b7ab200b5983d866c64ddde57277292b0d1fce54aaf",
     "scope": "Canonical assembly, raw-byte validation, transcript parity and package regression tests only; actual commands/results are in the producer acceptance report. No native tests rerun."
   },
   "deployment": {

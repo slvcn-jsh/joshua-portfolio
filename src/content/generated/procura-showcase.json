@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "projectSlug": "procura",
-  "manifestSha256": "028c5343389a5daae166bf48cb60d99a86964ba795d8f8366f2f7d5c118039cd",
+  "manifestSha256": "b516b4351ffc577f7a9011ca2ae985ceaff235ba931255134725ea4cd245a282",
   "sourcePublic": false,
   "demoUrl": "https://procura-mauve.vercel.app",
   "packageSource": {
-    "baselineRevision": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "baselineRevision": "96305957540c59712335a14b4144dc891c40ac5c",
     "workingTree": "modified",
-    "changesSha256": "b094427447bdbe7f95a48946eb6e8ab70b919650a4b3a9a6e4702935a1a17438",
+    "changesSha256": "3847978aec0866d26493541c25b116043a886744142682b83ed824ae1dd0ad66",
     "applicationDirtyInputsSha256": "6231afe7e3ee7957cd4baddd119852399f28de51bab0c97684f59b164ff64eed",
     "applicationDirtyPathCount": 252,
     "publishedSourceCommitVerified": false
   },
   "revisions": {
-    "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "packagingBaseline": "96305957540c59712335a14b4144dc891c40ac5c",
     "testedSourceIdentity": "unpublished dirty working tree on the packaging baseline (see packageSource.applicationDirtyInputsSha256)",
     "testedDate": "2026-12-05",
     "mediaDate": "2026-12-08",
@@ -118,7 +118,7 @@
   "evidenceSummary": {
     "url": "/evidence/procura-showcase-verification.json",
     "historicalUrl": "/evidence/procura-verification.json",
-    "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "packagingBaseline": "96305957540c59712335a14b4144dc891c40ac5c",
     "publishedSourceCommitVerified": false,
     "localVerifiedOn": "2026-12-05",
     "hostedObservedOn": "2026-12-05",

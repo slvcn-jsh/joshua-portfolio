@@ -61,7 +61,7 @@ for (const path of routes) {
   )
   assert(html.includes('content="index, follow"'), `${path}: robots metadata`)
   assert(
-    !/github\.com\/slvcn-jsh\/(?:FocusLoop|ResolveOps|procura|freshkeep)/i.test(
+    !/github\.com\/slvcn-jsh\/(?:ResolveOps|procura|freshkeep)/i.test(
       html,
     ),
     `${path}: private source URL exposed`,

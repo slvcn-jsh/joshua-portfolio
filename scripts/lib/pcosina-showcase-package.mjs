@@ -153,8 +153,7 @@ const FORBIDDEN_SECRET_PATTERNS = [
   },
   {
     name: 'private sister repo link',
-    pattern:
-      /github\.com\/slvcn-jsh\/(?:FocusLoop|ResolveOps|procura|freshkeep)/i,
+    pattern: /github\.com\/slvcn-jsh\/(?:ResolveOps|procura|freshkeep)/i,
   },
 ]
 
