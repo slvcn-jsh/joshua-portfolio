@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "freshkeep",
+  "kind": "historical-native-verification",
+  "executedOn": "2026-11-18",
+  "testedRevision": null,
+  "source": {
+    "path": "docs/verification/mvp-results.json",
+    "bytes": 5157,
+    "sha256": "cfb0db2f0fd8cbdddc597594d5b912d9df5e9097423d952ff55c3710d04b7617"
+  },
+  "sourceAttribution": {
+    "inspectedBaseline": "4677d1da414b8207a48ca219a2029ba5051e1184",
+    "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+    "note": "The record lacks a blanket tested SHA. Ancestor content matches the inspected native baseline; no new device execution is claimed."
+  },
+  "unit": {
+    "passed": true,
+    "testsPassed": 4,
+    "tests": [
+      {
+        "test": "adjustmentsRejectOverConsumptionAndOverflow",
+        "passed": true
+      },
+      {
+        "test": "quantitiesAreExactAndNeverRoundedSilently",
+        "passed": true
+      },
+      {
+        "test": "dateClassificationUsesCalendarBoundariesAndWarningPreference",
+        "passed": true
+      },
+      {
+        "test": "unknownDatesStayUnknownAndDatedEntriesRequireLabel",
+        "passed": true
+      }
+    ]
+  },
+  "instrumentation": {
+    "passed": true,
+    "testsPassed": 16,
+    "tests": [
+      {
+        "class": "com.freshkeep.app.DesignStatesTest",
+        "test": "allApprovedScreenFamiliesHaveNativeInspectableStates",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.FreshKeepShellTest",
+        "test": "compactAtLargeText_keepsWelcomeActionAndAllDestinationsReachable",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.FreshKeepShellTest",
+        "test": "expandedWidth_usesRailInsteadOfBottomBar",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.FreshKeepShellTest",
+        "test": "welcome_navigation_backAndRecreationPreserveDestination",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.FreshKeepShellTest",
+        "test": "expandedReference_usesLabeledSidebarAndReachableInventory",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "removalsRetainHistoryAndExcludeActiveRecords",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "fileDatabasePersistsAcrossCloseAndReopen",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "concurrentConsumptionCannotOverspendStock",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "invalidCreationRollsBackProductBatchAndEvent",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "creationAndIndependentBatchesSurviveMetadataEdits",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "locationsReassignWithoutOrphansAndNamesAreUnique",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "stockOperationsAndHistoryAreAtomic",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryRepositoryTest",
+        "test": "deleteAllErasesRecordsButPreservesBuiltInLocations",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryWorkflowTest",
+        "test": "storageChangesAndPreferencesUseTheRealStores",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryWorkflowTest",
+        "test": "formValidationSearchAndDiscardAreSafe",
+        "passed": true
+      },
+      {
+        "class": "com.freshkeep.app.InventoryWorkflowTest",
+        "test": "entrySeparateBatchesOverConsumptionAndHistoryWorkEndToEnd",
+        "passed": true
+      }
+    ],
+    "durationSeconds": 32.265
+  },
+  "build": {
+    "passed": true,
+    "command": "gradlew.bat assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --console=plain"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings_by_id": {
+      "OldTargetApi": 1,
+      "GradleDependency": 11,
+      "ModifierParameter": 2
+    }
+  },
+  "limitations": [
+    "Exact pixel identity not certified; all 27 source states inspected",
+    "No full TalkBack or real fold/cover review",
+    "No disconnected-radio manual walkthrough",
+    "No store release signing",
+    "Historical native record, not a new package/browser/device test run.",
+    "Browser simulation does not establish native Room persistence or transaction behavior."
+  ],
+  "sanitization": {
+    "policy": "freshkeep-historical-native-export-v1",
+    "omitted": [
+      "device",
+      "instrumentation.method",
+      "instrumentation.prior_15_test_runs",
+      "apk_sha256",
+      "installed_workflow",
+      "github_ci_prior_runs",
+      "visual_fixture_refresh",
+      "build.elapsed"
+    ],
+    "note": "Only dated named tests, build/lint status, limits and source anchors are exported. No device model/serial, transport, private links or raw logs."
+  }
+}

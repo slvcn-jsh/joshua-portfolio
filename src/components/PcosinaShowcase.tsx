@@ -1,37 +1,37 @@
 import { AndroidProjectShowcase } from './AndroidProjectShowcase'
+import { pcosinaMeta } from '../content/pcosina-metadata'
 import { configuredPcosinaPreview } from '../content/pcosina-preview'
 
-const media = '/demos/pcosina/media'
-
-export function PcosinaShowcase() {
+export function PcosinaShowcase({ active = true }: { active?: boolean }) {
   const preview = configuredPcosinaPreview()
   return (
     <AndroidProjectShowcase
       id="pcosina"
       name="PCOSina"
       theme="pcosina"
-      eyebrow="Android · Filipino meal planning"
+      active={active}
+      eyebrow="Android · Genuine browser companion"
       title="A week of meals, shaped around you."
-      description="Explore meals, pantry ingredients, and groceries with a fictional profile. The browser preview follows the Android app’s main screens and uses the same planning backend."
+      description="Explore saved meals, pantry ingredients, and groceries with a fictional profile in the separately hosted React/TypeScript browser companion (not a simulation or native Compose runtime)."
       tasks={[
         {
-          title: 'Explore your week.',
+          title: 'Explore your saved week.',
           description:
-            'Choose a day in Plan and open a meal for ingredients, instructions, and nutrition estimates.',
+            'Choose a day in Plan and open a meal for ingredients, preparation steps, and nutritional estimates.',
         },
         {
-          title: 'Try your preferences.',
+          title: 'Inspect preferences & pantry.',
           description:
-            'Open Settings, edit the budget or food rules, and save. Use Try planning above the app to request a new week.',
+            'Open Settings and Pantry to inspect budget limits, dietary exclusions, and stored ingredient quantities.',
         },
         {
-          title: 'Make it practical.',
+          title: 'Understand hosted & reset boundaries.',
           description:
-            'Try a validated meal replacement, review groceries, or log today’s meals in order. Restart the preview whenever you like.',
+            'Restarting resets local browser demo state only (not Firebase anonymous accounts or backend job records). Live plan generation and swaps need hosted authentication and App Check.',
         },
       ]}
-      note="A fictional workspace, separate from regular accounts. The starting week is saved planner output. New plans and meal replacements need the connected planner. Browser reminders and support delivery are outside this preview. Wellness decision support, not diagnosis."
-      version="Android reference 1.10.13 · Browser companion · AVP master supplied 6 December 2026"
+      note="Fictional companion workspace, separate from regular accounts. The starting week is historical solver output with rebased display dates; hosted authenticated generation, swaps, background reminders, and support delivery remain outside local verification. Wellness decision support, not diagnosis."
+      version={`Android reference 1.10.13 · Companion baseline ${pcosinaMeta.baselineShort} (${pcosinaMeta.workingTree}) · AVP stream prepared ${pcosinaMeta.avp.mediaDateLabel}`}
       embed={
         preview
           ? {
@@ -49,21 +49,28 @@ export function PcosinaShowcase() {
       }
       previewFallback={
         <p>
-          The interactive preview is being prepared on its own domain. Watch the
-          project AVP below or explore the application captures while public
-          access is connected.
+          The interactive browser companion is being prepared on its own domain
+          (<code>PCOSINA_PREVIEW_URL</code> unset in this build, and hosted
+          authenticated generation remains unverified). Watch the project AVP
+          below or inspect the historical captures while public companion
+          hosting is verified.
         </p>
       }
       video={{
-        src: `${media}/pcosina-avp.mp4`,
-        poster: `${media}/poster.jpg`,
-        label: 'PCOSina project AVP with original audio and burned-in captions',
+        src: pcosinaMeta.avp.src,
+        poster: pcosinaMeta.avp.poster,
+        width: pcosinaMeta.avp.width,
+        height: pcosinaMeta.avp.height,
+        label:
+          'PCOSina project AVP with burned-in captions, English WebVTT track, and narration transcript',
         title: 'Watch the PCOSina AVP.',
         description:
-          'A 2-minute-40-second project film covering the problem, Android screens, and planning approach. This edited presentation complements the interactive browser preview above.',
-        note: 'Original audio and burned-in captions retained. Optimized from the 4K captioned master for browser playback.',
-        transcriptHref: '/demos/pcosina/transcript.html',
-        transcriptLabel: 'Read the written overview',
+          'A 160-second edited project film combining kitchen scenes, graphics, and historical Android screens. Narration captions and the structured transcript were reconstructed locally and checked against burned-in captions; independent listening, non-speech sound audit, and component rights clearance remain pending.',
+        note: 'Retained 1080p stream from the 4K captioned master with closing credit “Developed by Quadrant”. Separate from current local browser/backend checks and Android device verification.',
+        captionsSrc: pcosinaMeta.avp.vttSrc,
+        captionsDefault: true,
+        transcriptHref: pcosinaMeta.avp.transcriptHref,
+        transcriptLabel: 'Read the narration transcript',
       }}
     />
   )

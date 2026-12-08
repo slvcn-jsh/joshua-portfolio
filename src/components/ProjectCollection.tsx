@@ -1,11 +1,16 @@
+import { ArrowRight, ArrowUpRight, LockKeyhole, Play } from 'lucide-react'
 import { useState } from 'react'
-import { ArrowUpRight, ArrowRight, LockKeyhole } from 'lucide-react'
 import {
-  projectSummaries as projects,
+  catalogProjectMeta,
+  type CatalogProjectMeta,
+} from '../content/catalog-meta'
+import {
   featuredProjectSlugs,
+  projectSummaries as projects,
+  type ProjectSummary,
 } from '../content/project-index'
 import { ProjectIdentity } from './ProjectIdentity'
-import { ProjectPreview } from './ProjectPreview'
+import { QuickExploreBoundary } from './QuickExploreBoundary'
 import { ResponsiveCapture } from './ResponsiveCapture'
 
 const filters = ['All', 'Android', 'Cross-platform', 'Web'] as const
@@ -13,9 +18,15 @@ type Filter = (typeof filters)[number]
 
 export function ProjectCollection() {
   const [filter, setFilter] = useState<Filter>('All')
+  const [exploreState, setExploreState] = useState<{
+    project: ProjectSummary
+    trigger: HTMLButtonElement
+  } | null>(null)
+
   const visible = projects.filter(
     (p) => filter === 'All' || p.platform === filter,
   )
+
   return (
     <section className="project-collection" aria-label="Project collection">
       <div className="collection-toolbar">
@@ -50,86 +61,144 @@ export function ProjectCollection() {
           {visible.length} of {projects.length} projects
         </p>
       </div>
+
       <div className="collection-grid" id="project-results">
-        {visible.map((p) => (
-          <article
-            key={p.slug}
-            className={`collection-card ${p.slug}`}
-            data-featured={featuredProjectSlugs.includes(p.slug)}
-          >
-            <div
-              className={`collection-media ${p.platform === 'Android' ? 'collection-phone' : 'collection-browser'}`}
+        {visible.map((p) => {
+          const meta = catalogProjectMeta[p.slug as CatalogProjectMeta['slug']]
+          const isFeatured = featuredProjectSlugs.includes(p.slug)
+
+          return (
+            <article
+              key={p.slug}
+              className={`collection-card ${p.slug}`}
+              data-featured={isFeatured}
             >
-              <a href={`/projects/${p.slug}`} aria-label={`Explore ${p.name}`}>
-                <ResponsiveCapture
-                  image={p.screenshots[0]}
-                  sizes={
-                    p.platform === 'Android'
-                      ? '180px'
-                      : '(min-width: 1024px) 550px, (min-width: 768px) 420px, 350px'
-                  }
-                />
-              </a>
-              <span className="collection-media-label">{p.previewLabel}</span>
-              <ProjectPreview project={p} floating />
-            </div>
-            <div className="collection-copy">
-              <p className="eyebrow">
-                {featuredProjectSlugs.includes(p.slug)
-                  ? 'Featured case study · '
-                  : ''}
-                {p.category}
-              </p>
-              <h2>
-                <a href={`/projects/${p.slug}`}>
-                  <ProjectIdentity project={p} />
-                  {p.name}
-                  <ArrowUpRight size={20} aria-hidden="true" />
+              <div
+                className={`collection-media ${p.platform === 'Android' ? 'collection-phone' : 'collection-browser'}`}
+              >
+                <a
+                  href={`/projects/${p.slug}`}
+                  aria-label={`Explore ${p.name}`}
+                >
+                  <ResponsiveCapture
+                    image={p.screenshots[0]}
+                    sizes={
+                      p.platform === 'Android'
+                        ? '160px'
+                        : '(min-width: 1024px) 500px, (min-width: 768px) 400px, 340px'
+                    }
+                  />
                 </a>
-              </h2>
-              <p className="collection-headline">{p.headline}</p>
-              <p className="collection-summary">{p.summary}</p>
-              <ul className="tag-list" aria-label={`${p.name} technologies`}>
-                {p.stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-              <div className="collection-footer">
-                <span className="project-status">{p.status}</span>
-                <a className="text-link" href={`/projects/${p.slug}`}>
-                  Case study <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                <span className="collection-media-label">{p.previewLabel}</span>
               </div>
-              {p.demoUrl && (
-                <a
-                  className="text-link"
-                  href={p.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live demo <ArrowUpRight size={14} aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
-              {p.repository ? (
-                <a
-                  className="collection-source"
-                  href={p.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Public source <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="collection-source">
-                  <LockKeyhole size={13} aria-hidden="true" /> Private source ·
-                  Public case study
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
+
+              <div className="collection-copy">
+                <div className="collection-meta-row">
+                  <span className="collection-platform-pill">{p.platform}</span>
+                  {isFeatured && (
+                    <span className="collection-featured-pill">
+                      Featured case study
+                    </span>
+                  )}
+                  <span className="project-status">{p.status}</span>
+                </div>
+
+                <h2>
+                  <a href={`/projects/${p.slug}`}>
+                    <ProjectIdentity project={p} />
+                    <span>{p.name}</span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </h2>
+
+                <p className="collection-headline">{p.headline}</p>
+                <p className="collection-summary">{p.summary}</p>
+
+                {meta && (
+                  <div className="collection-capability">
+                    <span className="collection-capability-label">
+                      Signature capability
+                    </span>
+                    <p>{meta.signatureCapability}</p>
+                  </div>
+                )}
+
+                <div className="collection-experience-row">
+                  {meta?.experienceBadges.map((badge) => (
+                    <span key={badge} className="collection-exp-badge">
+                      {badge}
+                    </span>
+                  ))}
+                  <ul className="tag-list" aria-label={`${p.name} key stack`}>
+                    {p.stack.slice(0, 3).map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="collection-footer">
+                  <div className="collection-actions">
+                    <button
+                      type="button"
+                      className="quick-explore-trigger"
+                      aria-haspopup="dialog"
+                      aria-label={`Quick explore ${p.name}`}
+                      onClick={(event) =>
+                        setExploreState({
+                          project: p,
+                          trigger: event.currentTarget,
+                        })
+                      }
+                    >
+                      <Play size={13} aria-hidden="true" />
+                      <span>Quick explore</span>
+                    </button>
+                    <a className="text-link" href={`/projects/${p.slug}`}>
+                      Case study <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                    {p.demoUrl && (
+                      <a
+                        className="text-link"
+                        href={p.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live demo <ArrowUpRight size={14} aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
+                  </div>
+                  {p.repository ? (
+                    <a
+                      className="collection-source"
+                      href={p.repository}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Public source{' '}
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="collection-source">
+                      <LockKeyhole size={12} aria-hidden="true" /> Private
+                      source · Public case study
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          )
+        })}
       </div>
+
+      {exploreState && (
+        <QuickExploreBoundary
+          key={exploreState.project.slug}
+          project={exploreState.project}
+          returnFocusTo={exploreState.trigger}
+          onClose={() => setExploreState(null)}
+        />
+      )}
     </section>
   )
 }

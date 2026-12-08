@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "focusloop",
+  "sourcePublic": false,
+  "manifestSha256": "ff39980fa7fd2903d6b79652088df16969dc6d1c01258fdfdbf029f591e0ec93",
+  "packageSource": {
+    "baselineRevision": "05a90d889416da55446511f21d86d458275ed482",
+    "workingTree": "clean",
+    "sourceInputs": [
+      ".gitattributes",
+      "docs/qa/evidence/native-ui-verification.json",
+      "showcase/app.mjs",
+      "showcase/assets/loop.svg",
+      "showcase/assets/native-active.webp",
+      "showcase/assets/native-expanded.webp",
+      "showcase/assets/native-home.webp",
+      "showcase/assets/provenance.json",
+      "showcase/captures/focusloop-home.webp",
+      "showcase/captures/focusloop-session.webp",
+      "showcase/demo.html",
+      "showcase/index.html",
+      "showcase/media/build-info.json",
+      "showcase/media/storyboard.json",
+      "showcase/media/transcript.html",
+      "showcase/media/transcript.md",
+      "showcase/media/walkthrough-poster.jpg",
+      "showcase/media/walkthrough.mp4",
+      "showcase/media/walkthrough.vtt",
+      "showcase/milestone.json",
+      "showcase/package.json",
+      "showcase/scripts/canonical-browser-check.mjs",
+      "showcase/scripts/canonical-cli.mjs",
+      "showcase/scripts/canonical-package.mjs",
+      "showcase/scripts/export.mjs",
+      "showcase/scripts/phase6-approved-inputs.json",
+      "showcase/scripts/prepare-phase6-inputs.mjs",
+      "showcase/scripts/prepare-transcript.mjs",
+      "showcase/scripts/serve.mjs",
+      "showcase/session.mjs",
+      "showcase/site.mjs",
+      "showcase/styles.css",
+      "showcase/tests/canonical-package.test.mjs"
+    ],
+    "changesSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306"
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "projectSlug": "focusloop",
+    "sourcePublic": false,
+    "packageSource": {
+      "baselineRevision": "05a90d889416da55446511f21d86d458275ed482",
+      "workingTree": "clean",
+      "sourceInputs": [
+        ".gitattributes",
+        "docs/qa/evidence/native-ui-verification.json",
+        "showcase/app.mjs",
+        "showcase/assets/loop.svg",
+        "showcase/assets/native-active.webp",
+        "showcase/assets/native-expanded.webp",
+        "showcase/assets/native-home.webp",
+        "showcase/assets/provenance.json",
+        "showcase/captures/focusloop-home.webp",
+        "showcase/captures/focusloop-session.webp",
+        "showcase/demo.html",
+        "showcase/index.html",
+        "showcase/media/build-info.json",
+        "showcase/media/storyboard.json",
+        "showcase/media/transcript.html",
+        "showcase/media/transcript.md",
+        "showcase/media/walkthrough-poster.jpg",
+        "showcase/media/walkthrough.mp4",
+        "showcase/media/walkthrough.vtt",
+        "showcase/milestone.json",
+        "showcase/package.json",
+        "showcase/scripts/canonical-browser-check.mjs",
+        "showcase/scripts/canonical-cli.mjs",
+        "showcase/scripts/canonical-package.mjs",
+        "showcase/scripts/export.mjs",
+        "showcase/scripts/phase6-approved-inputs.json",
+        "showcase/scripts/prepare-phase6-inputs.mjs",
+        "showcase/scripts/prepare-transcript.mjs",
+        "showcase/scripts/serve.mjs",
+        "showcase/session.mjs",
+        "showcase/site.mjs",
+        "showcase/styles.css",
+        "showcase/tests/canonical-package.test.mjs"
+      ],
+      "changesSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306"
+    },
+    "android": {
+      "version": "0.3-native-ui",
+      "sourceCommit": "ac54d8db9361e83a176144e19ca886f61a88334e"
+    },
+    "preview": {
+      "showcaseVersion": "0.1.0",
+      "updated": "2026-12-05"
+    },
+    "revisions": {
+      "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
+      "testedDate": "2026-11-17",
+      "mediaRevision": "ac54d8db9361e83a176144e19ca886f61a88334e",
+      "mediaDate": "2026-12-05",
+      "observedDeployedRevision": null,
+      "observedDeployedAt": null,
+      "artifactFirstCommittedAtRevision": "9c0ac17d58225aa775cbbf96bc5269ebbd2b185c",
+      "attributionNote": "mediaRevision names the approved native reference, not the later AVP assembly or current producer baseline. Native implementation/test record, media, packaging and current verification are distinct. No current deployment claim."
+    },
+    "developmentBaseline": {
+      "observedOn": "2026-12-08",
+      "remoteBranch": "master",
+      "remoteRevision": "ac54d8db9361e83a176144e19ca886f61a88334e",
+      "localDevelopmentRevision": "d2a8fe904cba9125daa65a0a3afa52fa541b1c03",
+      "localDevelopmentVersion": "0.7-deliberate-loop",
+      "included": false,
+      "note": "Read-only baseline observation. Local 0.7 changes were not synchronized or incorporated."
+    },
+    "demo": {
+      "kind": "embedded-preview",
+      "previewType": "browser-simulation",
+      "embedUrl": "/demos/focusloop/demo.html",
+      "fullViewUrl": "/demos/focusloop/demo.html",
+      "overviewUrl": "/demos/focusloop/index.html",
+      "embedTitle": "FocusLoop browser simulation with sample data",
+      "persistence": "memory-only",
+      "resetSupported": true,
+      "embedHeight": 1100,
+      "resetNote": "Reset confirmation clears only tab-local demo state; reload also clears it. Native records are untouched.",
+      "persistenceLabel": "Browser simulation only. Android Room, permissions, reminders and device recovery are separate."
+    },
+    "avp": {
+      "status": "approved",
+      "src": "/demos/focusloop/media/walkthrough.mp4",
+      "poster": "/demos/focusloop/media/walkthrough-poster.jpg",
+      "durationSeconds": 86.021333,
+      "width": 1280,
+      "height": 720,
+      "provenanceKind": "native-screen-state-sequence",
+      "narrationKind": "synthetic-speech",
+      "generatedAt": null,
+      "assemblyDate": "2026-12-05",
+      "capturedAt": null,
+      "captions": {
+        "mode": "webvtt",
+        "vttSrc": "/demos/focusloop/media/walkthrough.vtt",
+        "transcriptHref": "/demos/focusloop/media/transcript.html",
+        "isVerbatimTranscript": true
+      },
+      "chapters": [
+        {
+          "id": "introduction",
+          "title": "A little awareness. A plan that stays yours.",
+          "narration": "Meet FocusLoop, a native Android project for intentional app use. This walkthrough presents representative native screens with synthetic test data. Development is still in progress.",
+          "startSeconds": 0,
+          "durationSeconds": 11,
+          "source": "docs/qa/evidence/native-ui/compact-home.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "awareness",
+          "title": "Context before judgement.",
+          "narration": "The home screen brings intentions and usage context together. These numbers are examples. Android Usage Access is optional, and manual sessions remain available without it.",
+          "startSeconds": 11,
+          "durationSeconds": 11,
+          "source": "docs/qa/evidence/native-ui/compact-home.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "intention",
+          "title": "Name your next intention.",
+          "narration": "Create an intention with a title and planned duration. An app target and reminders are optional. This editor capture shows the lower part of the form.",
+          "startSeconds": 22,
+          "durationSeconds": 10,
+          "source": "docs/qa/evidence/native-ui/compact-editor.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "session",
+          "title": "Pause. Extend. Finish when ready.",
+          "narration": "Start one session at a time. Pause, resume, extend, or finish when ready. Session time is app owned, and extensions preserve the original plan.",
+          "startSeconds": 32,
+          "durationSeconds": 11,
+          "source": "docs/qa/evidence/native-ui/compact-active.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "reflection",
+          "title": "Your perspective is optional.",
+          "narration": "After finishing, choose whether to reflect. Completed, partly completed, and not completed are self reported outcomes. Choosing not to answer is always a valid option.",
+          "startSeconds": 43,
+          "durationSeconds": 11,
+          "source": "docs/qa/evidence/native-ui/compact-reflection.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "summary",
+          "title": "Keep the plan in perspective.",
+          "narration": "Review the original plan, extensions, and recorded session time. These independent test screens use different sample states, and are not a continuous recording of one session.",
+          "startSeconds": 54,
+          "durationSeconds": 10,
+          "source": "docs/qa/evidence/native-ui/compact-summary.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "adaptive",
+          "title": "One app. More room to focus.",
+          "narration": "FocusLoop includes compact and expanded layouts. This expanded test viewport shows how panels adapt. Live folding, resizing, and assistive technology still need further manual review.",
+          "startSeconds": 64,
+          "durationSeconds": 12,
+          "source": "docs/qa/evidence/native-ui/unfolded-home.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        },
+        {
+          "id": "closing",
+          "title": "Small choices. An evolving project.",
+          "narration": "Explore the interactive browser demo to try the core journey with sample data. The native Android app remains the reference as FocusLoop develops toward its next milestone.",
+          "startSeconds": 76,
+          "durationSeconds": 10,
+          "source": "docs/qa/evidence/native-ui/compact-settings.png",
+          "sourceSha256": null,
+          "captureTime": null,
+          "note": "Retained independent native synthetic fixture; precise capture timestamp unavailable."
+        }
+      ],
+      "caveat": "Independent native synthetic test screens with local synthetic narration, not continuous live interaction or native-device verification. Exact assembly time is not recorded."
+    },
+    "screenshots": [
+      {
+        "role": "home",
+        "file": "captures/focusloop-home.webp",
+        "width": 945,
+        "height": 2176,
+        "captureMethod": "synthetic-native-capture",
+        "capturedAt": null,
+        "source": "docs/qa/evidence/native-ui/compact-home.png",
+        "sourceSha256": null,
+        "sourceBaseRevision": null,
+        "sourceWorkingTree": null,
+        "contentCompatibleAncestor": "ac54d8db9361e83a176144e19ca886f61a88334e",
+        "origin": "retained-portfolio-webp",
+        "reviewDate": "2026-11-18",
+        "attributionNote": "Exact approved portfolio card WebP, distinct from the bundle native image encoding. The historical portfolio import names the PNG but does not establish its encoding-input hash, precise capture time or capture worktree; those identities remain unknown."
+      },
+      {
+        "role": "session",
+        "file": "captures/focusloop-session.webp",
+        "width": 945,
+        "height": 2176,
+        "captureMethod": "synthetic-native-capture",
+        "capturedAt": null,
+        "source": "docs/qa/evidence/native-ui/compact-active.png",
+        "sourceSha256": null,
+        "sourceBaseRevision": null,
+        "sourceWorkingTree": null,
+        "contentCompatibleAncestor": "ac54d8db9361e83a176144e19ca886f61a88334e",
+        "origin": "retained-portfolio-webp",
+        "reviewDate": "2026-11-18",
+        "attributionNote": "Exact approved portfolio card WebP, distinct from the bundle native image encoding. The historical portfolio import names the PNG but does not establish its encoding-input hash, precise capture time or capture worktree; those identities remain unknown."
+      }
+    ],
+    "evidence": {
+      "src": "/evidence/focusloop-verification.json",
+      "kind": "sanitized-historical-native-and-producer-attribution",
+      "executedOn": "2026-11-17",
+      "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
+      "currentProducerBaseline": "05a90d889416da55446511f21d86d458275ed482",
+      "record": "evidence/focusloop-verification.json"
+    },
+    "files": [
+      {
+        "role": "demo-module",
+        "sourcePath": "app.mjs",
+        "portfolioPath": "/demos/focusloop/app.mjs",
+        "bytes": 18861,
+        "sha256": "7238b3cf9f898fe459de3f2d8440e0b697eb16db2f5b81321947da4295ebbbca",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "logo",
+        "sourcePath": "assets/loop.svg",
+        "portfolioPath": "/demos/focusloop/assets/loop.svg",
+        "bytes": 278,
+        "sha256": "0e8f88328ebc2188b67f66ee17cf8cce5e1c8630616ea59376fe0983f0d2f0d8",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "native-active",
+        "sourcePath": "assets/native-active.webp",
+        "portfolioPath": "/demos/focusloop/assets/native-active.webp",
+        "bytes": 38932,
+        "sha256": "3efb955a5861431c7c4085b986cdc84aadf65b14e9063d0c2ee5c0150f524a88",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "native-expanded",
+        "sourcePath": "assets/native-expanded.webp",
+        "portfolioPath": "/demos/focusloop/assets/native-expanded.webp",
+        "bytes": 58622,
+        "sha256": "b89eb3417372ef20ab6eb61d15450787609df44b243f5ad5bfe47acf46216c16",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "native-home",
+        "sourcePath": "assets/native-home.webp",
+        "portfolioPath": "/demos/focusloop/assets/native-home.webp",
+        "bytes": 53552,
+        "sha256": "55a93747cd69cb9627d439bb38e0452d4316c9e02bedfadc1d2aa81c401fc4a1",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "capture-provenance",
+        "sourcePath": "assets/provenance.json",
+        "portfolioPath": "/demos/focusloop/assets/provenance.json",
+        "bytes": 1470,
+        "sha256": "c5a7be61624d04bd20ecea0622dc6f70acea5340c4addda940b97b4dc03a0ce4",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "screenshot-home",
+        "sourcePath": "captures/focusloop-home.webp",
+        "portfolioPath": "/images/projects/focusloop-home.webp",
+        "bytes": 81424,
+        "sha256": "4c376dc596e7b1791fc30ba6fa7bd5868e722e87f1bc9eeabf3cfbb3927296c5",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "screenshot-session",
+        "sourcePath": "captures/focusloop-session.webp",
+        "portfolioPath": "/images/projects/focusloop-session.webp",
+        "bytes": 60792,
+        "sha256": "8dc95f26ca29e970644f4b02a9b7885fe25c1d4fb9be4b9727a4d045cfa31de4",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "demo",
+        "sourcePath": "demo.html",
+        "portfolioPath": "/demos/focusloop/demo.html",
+        "bytes": 1360,
+        "sha256": "32a79c3dda912a7bf7e4f8ba5911d70b905146f1bf51112c71066b40fd3df946",
+        "encoding": "utf8-lf",
+        "transform": "focusloop-html-mount-v1"
+      },
+      {
+        "role": "verification",
+        "sourcePath": "evidence/focusloop-verification.json",
+        "portfolioPath": "/evidence/focusloop-verification.json",
+        "bytes": 2985,
+        "sha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "page",
+        "sourcePath": "index.html",
+        "portfolioPath": "/demos/focusloop/index.html",
+        "bytes": 14254,
+        "sha256": "5e8cb65903466aa117d32d4dc0160367e4025b1015f082fc5b93d3ce29a5561a",
+        "encoding": "utf8-lf",
+        "transform": "focusloop-html-mount-v1"
+      },
+      {
+        "role": "metadata",
+        "sourcePath": "media/build-info.json",
+        "portfolioPath": "/demos/focusloop/media/build-info.json",
+        "bytes": 1620,
+        "sha256": "918c5f2c2ffb2011f669f51297f4ec8be150e96d96cc4af8b1bff1f737c92573",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "transcript",
+        "sourcePath": "media/transcript.html",
+        "portfolioPath": "/demos/focusloop/media/transcript.html",
+        "bytes": 4893,
+        "sha256": "18030453c224ce35c1227523eec7ba8c55fd9e894e38a478aea91d120dace73b",
+        "encoding": "utf8-lf",
+        "transform": "focusloop-html-mount-v1"
+      },
+      {
+        "role": "transcript-markdown",
+        "sourcePath": "media/transcript.md",
+        "portfolioPath": "/demos/focusloop/media/transcript.md",
+        "bytes": 3268,
+        "sha256": "f081997f980d8816ae0f3b2677127c7b8f71ef3eca7c1d08eb1476c408264e25",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "poster",
+        "sourcePath": "media/walkthrough-poster.jpg",
+        "portfolioPath": "/demos/focusloop/media/walkthrough-poster.jpg",
+        "bytes": 90534,
+        "sha256": "6df849831f88d94d656375512745eef76d66ced0b6be0f10405cbbd82ea56f44",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "avp",
+        "sourcePath": "media/walkthrough.mp4",
+        "portfolioPath": "/demos/focusloop/media/walkthrough.mp4",
+        "bytes": 1619179,
+        "sha256": "be5effc45232d6a79446d626b89a4a6499174b61a150221d0348af9a83219c30",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "captions",
+        "sourcePath": "media/walkthrough.vtt",
+        "portfolioPath": "/demos/focusloop/media/walkthrough.vtt",
+        "bytes": 2102,
+        "sha256": "e9469412f3489581a9c0fc410d8583b3ad4720ba881ceb7be172f28526a7de22",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "compatibility",
+        "sourcePath": "milestone.json",
+        "portfolioPath": "/demos/focusloop/milestone.json",
+        "bytes": 604,
+        "sha256": "3144182b5e815257595dce1a025d3159454dac907c313138cfe1fb6b7d2ff2b0",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "model-module",
+        "sourcePath": "session.mjs",
+        "portfolioPath": "/demos/focusloop/session.mjs",
+        "bytes": 4213,
+        "sha256": "d2c1ced9762fe100f7387faff292da76065bd2e1b0eb1c8a4d48a7a935a6525e",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "showcase-module",
+        "sourcePath": "site.mjs",
+        "portfolioPath": "/demos/focusloop/site.mjs",
+        "bytes": 817,
+        "sha256": "d31c2989c4218310f239aeb36f356a9768d8939cc0fa86e1563b6ac60f06256f",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "stylesheet",
+        "sourcePath": "styles.css",
+        "portfolioPath": "/demos/focusloop/styles.css",
+        "bytes": 22917,
+        "sha256": "9fc8e6061044cfb79dab115a9b11bda84629ff4b0333237b2aeb864cd5247d79",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      }
+    ],
+    "migration": {
+      "policy": "Declared export-only CRLF-to-LF derivatives; original sources and approved binary bytes preserved. Never normalize during raw integrity checks.",
+      "textDerivatives": [
+        {
+          "sourcePath": "assets/provenance.json",
+          "kind": "CRLF-to-LF-export-only",
+          "original": {
+            "bytes": 1503,
+            "sha256": "3c28589d8a7a54a6999b83641b5a084b04604e021baab442b9e50d84e791ffdd"
+          },
+          "output": {
+            "bytes": 1470,
+            "sha256": "c5a7be61624d04bd20ecea0622dc6f70acea5340c4addda940b97b4dc03a0ce4"
+          },
+          "historicalGit": {
+            "bytes": 1470,
+            "sha256": "c5a7be61624d04bd20ecea0622dc6f70acea5340c4addda940b97b4dc03a0ce4"
+          },
+          "crlfPairs": 33
+        },
+        {
+          "sourcePath": "media/walkthrough.vtt",
+          "kind": "CRLF-to-LF-export-only",
+          "original": {
+            "bytes": 2178,
+            "sha256": "4f27f2bb010da5aa8969e17f1ffea1b7c414ca84a3b71fe8dd6eac822747e4dd"
+          },
+          "output": {
+            "bytes": 2102,
+            "sha256": "e9469412f3489581a9c0fc410d8583b3ad4720ba881ceb7be172f28526a7de22"
+          },
+          "historicalGit": {
+            "bytes": 2102,
+            "sha256": "e9469412f3489581a9c0fc410d8583b3ad4720ba881ceb7be172f28526a7de22"
+          },
+          "crlfPairs": 76
+        },
+        {
+          "sourcePath": "media/transcript.md",
+          "kind": "CRLF-to-LF-export-only",
+          "original": {
+            "bytes": 3345,
+            "sha256": "ffc162f8751df47af2354f5a688c767430f1d75b5ef4717f92008951cd1840bf"
+          },
+          "output": {
+            "bytes": 3268,
+            "sha256": "f081997f980d8816ae0f3b2677127c7b8f71ef3eca7c1d08eb1476c408264e25"
+          },
+          "historicalGit": {
+            "bytes": 3268,
+            "sha256": "f081997f980d8816ae0f3b2677127c7b8f71ef3eca7c1d08eb1476c408264e25"
+          },
+          "crlfPairs": 77
+        },
+        {
+          "sourcePath": "media/build-info.json",
+          "kind": "CRLF-to-LF-export-only",
+          "original": {
+            "bytes": 1697,
+            "sha256": "a6cbdc924c93f53a1a427df2fae66de1e243d45b9cddc9cbe4f21b22efb20c45"
+          },
+          "output": {
+            "bytes": 1620,
+            "sha256": "918c5f2c2ffb2011f669f51297f4ec8be150e96d96cc4af8b1bff1f737c92573"
+          },
+          "historicalGit": {
+            "bytes": 1620,
+            "sha256": "918c5f2c2ffb2011f669f51297f4ec8be150e96d96cc4af8b1bff1f737c92573"
+          },
+          "crlfPairs": 77
+        }
+      ]
+    },
+    "gates": {
+      "P5-L01": "DEFERRED / DOCUMENTED LIMITATION",
+      "P7-LINUX": "OPEN / UNVERIFIED / RELEASE-BLOCKING",
+      "P7-LINK": "OPEN / UNVERIFIED / RELEASE-BLOCKING"
+    }
+  },
+  "files": [
+    {
+      "role": "demo-module",
+      "sourcePath": "app.mjs",
+      "targetPath": "public/demos/focusloop/app.mjs",
+      "portfolioUrl": "/demos/focusloop/app.mjs",
+      "sourceBytes": 18861,
+      "sourceSha256": "7238b3cf9f898fe459de3f2d8440e0b697eb16db2f5b81321947da4295ebbbca",
+      "bytes": 18861,
+      "sha256": "7238b3cf9f898fe459de3f2d8440e0b697eb16db2f5b81321947da4295ebbbca",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "logo",
+      "sourcePath": "assets/loop.svg",
+      "targetPath": "public/demos/focusloop/assets/loop.svg",
+      "portfolioUrl": "/demos/focusloop/assets/loop.svg",
+      "sourceBytes": 278,
+      "sourceSha256": "0e8f88328ebc2188b67f66ee17cf8cce5e1c8630616ea59376fe0983f0d2f0d8",
+      "bytes": 278,
+      "sha256": "0e8f88328ebc2188b67f66ee17cf8cce5e1c8630616ea59376fe0983f0d2f0d8",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "native-active",
+      "sourcePath": "assets/native-active.webp",
+      "targetPath": "public/demos/focusloop/assets/native-active.webp",
+      "portfolioUrl": "/demos/focusloop/assets/native-active.webp",
+      "sourceBytes": 38932,
+      "sourceSha256": "3efb955a5861431c7c4085b986cdc84aadf65b14e9063d0c2ee5c0150f524a88",
+      "bytes": 38932,
+      "sha256": "3efb955a5861431c7c4085b986cdc84aadf65b14e9063d0c2ee5c0150f524a88",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "native-expanded",
+      "sourcePath": "assets/native-expanded.webp",
+      "targetPath": "public/demos/focusloop/assets/native-expanded.webp",
+      "portfolioUrl": "/demos/focusloop/assets/native-expanded.webp",
+      "sourceBytes": 58622,
+      "sourceSha256": "b89eb3417372ef20ab6eb61d15450787609df44b243f5ad5bfe47acf46216c16",
+      "bytes": 58622,
+      "sha256": "b89eb3417372ef20ab6eb61d15450787609df44b243f5ad5bfe47acf46216c16",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "native-home",
+      "sourcePath": "assets/native-home.webp",
+      "targetPath": "public/demos/focusloop/assets/native-home.webp",
+      "portfolioUrl": "/demos/focusloop/assets/native-home.webp",
+      "sourceBytes": 53552,
+      "sourceSha256": "55a93747cd69cb9627d439bb38e0452d4316c9e02bedfadc1d2aa81c401fc4a1",
+      "bytes": 53552,
+      "sha256": "55a93747cd69cb9627d439bb38e0452d4316c9e02bedfadc1d2aa81c401fc4a1",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "capture-provenance",
+      "sourcePath": "assets/provenance.json",
+      "targetPath": "public/demos/focusloop/assets/provenance.json",
+      "portfolioUrl": "/demos/focusloop/assets/provenance.json",
+      "sourceBytes": 1470,
+      "sourceSha256": "c5a7be61624d04bd20ecea0622dc6f70acea5340c4addda940b97b4dc03a0ce4",
+      "bytes": 1470,
+      "sha256": "c5a7be61624d04bd20ecea0622dc6f70acea5340c4addda940b97b4dc03a0ce4",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "screenshot-home",
+      "sourcePath": "captures/focusloop-home.webp",
+      "targetPath": "public/images/projects/focusloop-home.webp",
+      "portfolioUrl": "/images/projects/focusloop-home.webp",
+      "sourceBytes": 81424,
+      "sourceSha256": "4c376dc596e7b1791fc30ba6fa7bd5868e722e87f1bc9eeabf3cfbb3927296c5",
+      "bytes": 81424,
+      "sha256": "4c376dc596e7b1791fc30ba6fa7bd5868e722e87f1bc9eeabf3cfbb3927296c5",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "screenshot-session",
+      "sourcePath": "captures/focusloop-session.webp",
+      "targetPath": "public/images/projects/focusloop-session.webp",
+      "portfolioUrl": "/images/projects/focusloop-session.webp",
+      "sourceBytes": 60792,
+      "sourceSha256": "8dc95f26ca29e970644f4b02a9b7885fe25c1d4fb9be4b9727a4d045cfa31de4",
+      "bytes": 60792,
+      "sha256": "8dc95f26ca29e970644f4b02a9b7885fe25c1d4fb9be4b9727a4d045cfa31de4",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "demo",
+      "sourcePath": "demo.html",
+      "targetPath": "public/demos/focusloop/demo.html",
+      "portfolioUrl": "/demos/focusloop/demo.html",
+      "sourceBytes": 1360,
+      "sourceSha256": "32a79c3dda912a7bf7e4f8ba5911d70b905146f1bf51112c71066b40fd3df946",
+      "bytes": 1445,
+      "sha256": "4aad69914d7e2682bdb5086d504d5ac14e81a7f7635f2f10f9ce5896f87a781b",
+      "encoding": "utf8-lf",
+      "transform": "focusloop-html-mount-v1"
+    },
+    {
+      "role": "verification",
+      "sourcePath": "evidence/focusloop-verification.json",
+      "targetPath": "public/evidence/focusloop-verification.json",
+      "portfolioUrl": "/evidence/focusloop-verification.json",
+      "sourceBytes": 2985,
+      "sourceSha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+      "bytes": 2985,
+      "sha256": "685045ed0806f26b52a9566e5a224071c811941c44fbf506958132b55d1c6de9",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "page",
+      "sourcePath": "index.html",
+      "targetPath": "public/demos/focusloop/index.html",
+      "portfolioUrl": "/demos/focusloop/index.html",
+      "sourceBytes": 14254,
+      "sourceSha256": "5e8cb65903466aa117d32d4dc0160367e4025b1015f082fc5b93d3ce29a5561a",
+      "bytes": 14543,
+      "sha256": "24da39e62550f1d7fa490d520b3bc1c850e02d2984b7fbe3f2b8e51866888cde",
+      "encoding": "utf8-lf",
+      "transform": "focusloop-html-mount-v1"
+    },
+    {
+      "role": "metadata",
+      "sourcePath": "media/build-info.json",
+      "targetPath": "public/demos/focusloop/media/build-info.json",
+      "portfolioUrl": "/demos/focusloop/media/build-info.json",
+      "sourceBytes": 1620,
+      "sourceSha256": "918c5f2c2ffb2011f669f51297f4ec8be150e96d96cc4af8b1bff1f737c92573",
+      "bytes": 1620,
+      "sha256": "918c5f2c2ffb2011f669f51297f4ec8be150e96d96cc4af8b1bff1f737c92573",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "transcript",
+      "sourcePath": "media/transcript.html",
+      "targetPath": "public/demos/focusloop/media/transcript.html",
+      "portfolioUrl": "/demos/focusloop/media/transcript.html",
+      "sourceBytes": 4893,
+      "sourceSha256": "18030453c224ce35c1227523eec7ba8c55fd9e894e38a478aea91d120dace73b",
+      "bytes": 4944,
+      "sha256": "5d3c90b6794c62c4664e1f4a7cdf1f18913d043a7b1206cd9e3a8e52f33fdfc4",
+      "encoding": "utf8-lf",
+      "transform": "focusloop-html-mount-v1"
+    },
+    {
+      "role": "transcript-markdown",
+      "sourcePath": "media/transcript.md",
+      "targetPath": "public/demos/focusloop/media/transcript.md",
+      "portfolioUrl": "/demos/focusloop/media/transcript.md",
+      "sourceBytes": 3268,
+      "sourceSha256": "f081997f980d8816ae0f3b2677127c7b8f71ef3eca7c1d08eb1476c408264e25",
+      "bytes": 3268,
+      "sha256": "f081997f980d8816ae0f3b2677127c7b8f71ef3eca7c1d08eb1476c408264e25",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "poster",
+      "sourcePath": "media/walkthrough-poster.jpg",
+      "targetPath": "public/demos/focusloop/media/walkthrough-poster.jpg",
+      "portfolioUrl": "/demos/focusloop/media/walkthrough-poster.jpg",
+      "sourceBytes": 90534,
+      "sourceSha256": "6df849831f88d94d656375512745eef76d66ced0b6be0f10405cbbd82ea56f44",
+      "bytes": 90534,
+      "sha256": "6df849831f88d94d656375512745eef76d66ced0b6be0f10405cbbd82ea56f44",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "avp",
+      "sourcePath": "media/walkthrough.mp4",
+      "targetPath": "public/demos/focusloop/media/walkthrough.mp4",
+      "portfolioUrl": "/demos/focusloop/media/walkthrough.mp4",
+      "sourceBytes": 1619179,
+      "sourceSha256": "be5effc45232d6a79446d626b89a4a6499174b61a150221d0348af9a83219c30",
+      "bytes": 1619179,
+      "sha256": "be5effc45232d6a79446d626b89a4a6499174b61a150221d0348af9a83219c30",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "captions",
+      "sourcePath": "media/walkthrough.vtt",
+      "targetPath": "public/demos/focusloop/media/walkthrough.vtt",
+      "portfolioUrl": "/demos/focusloop/media/walkthrough.vtt",
+      "sourceBytes": 2102,
+      "sourceSha256": "e9469412f3489581a9c0fc410d8583b3ad4720ba881ceb7be172f28526a7de22",
+      "bytes": 2102,
+      "sha256": "e9469412f3489581a9c0fc410d8583b3ad4720ba881ceb7be172f28526a7de22",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "compatibility",
+      "sourcePath": "milestone.json",
+      "targetPath": "public/demos/focusloop/milestone.json",
+      "portfolioUrl": "/demos/focusloop/milestone.json",
+      "sourceBytes": 604,
+      "sourceSha256": "3144182b5e815257595dce1a025d3159454dac907c313138cfe1fb6b7d2ff2b0",
+      "bytes": 604,
+      "sha256": "3144182b5e815257595dce1a025d3159454dac907c313138cfe1fb6b7d2ff2b0",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "model-module",
+      "sourcePath": "session.mjs",
+      "targetPath": "public/demos/focusloop/session.mjs",
+      "portfolioUrl": "/demos/focusloop/session.mjs",
+      "sourceBytes": 4213,
+      "sourceSha256": "d2c1ced9762fe100f7387faff292da76065bd2e1b0eb1c8a4d48a7a935a6525e",
+      "bytes": 4213,
+      "sha256": "d2c1ced9762fe100f7387faff292da76065bd2e1b0eb1c8a4d48a7a935a6525e",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "showcase-module",
+      "sourcePath": "site.mjs",
+      "targetPath": "public/demos/focusloop/site.mjs",
+      "portfolioUrl": "/demos/focusloop/site.mjs",
+      "sourceBytes": 817,
+      "sourceSha256": "d31c2989c4218310f239aeb36f356a9768d8939cc0fa86e1563b6ac60f06256f",
+      "bytes": 817,
+      "sha256": "d31c2989c4218310f239aeb36f356a9768d8939cc0fa86e1563b6ac60f06256f",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "stylesheet",
+      "sourcePath": "styles.css",
+      "targetPath": "public/demos/focusloop/styles.css",
+      "portfolioUrl": "/demos/focusloop/styles.css",
+      "sourceBytes": 22917,
+      "sourceSha256": "9fc8e6061044cfb79dab115a9b11bda84629ff4b0333237b2aeb864cd5247d79",
+      "bytes": 22917,
+      "sha256": "9fc8e6061044cfb79dab115a9b11bda84629ff4b0333237b2aeb864cd5247d79",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    }
+  ],
+  "generatedOutputs": [
+    "src/content/generated/focusloop-showcase.json",
+    "src/content/focusloop-milestone.json",
+    "docs/focusloop-showcase-manifest.json"
+  ]
+}

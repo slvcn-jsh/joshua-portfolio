@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "procura",
+  "manifestSha256": "028c5343389a5daae166bf48cb60d99a86964ba795d8f8366f2f7d5c118039cd",
+  "sourcePublic": false,
+  "demoUrl": "https://procura-mauve.vercel.app",
+  "packageSource": {
+    "baselineRevision": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "workingTree": "modified",
+    "changesSha256": "b094427447bdbe7f95a48946eb6e8ab70b919650a4b3a9a6e4702935a1a17438",
+    "applicationDirtyInputsSha256": "6231afe7e3ee7957cd4baddd119852399f28de51bab0c97684f59b164ff64eed",
+    "applicationDirtyPathCount": 252,
+    "publishedSourceCommitVerified": false
+  },
+  "revisions": {
+    "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "testedSourceIdentity": "unpublished dirty working tree on the packaging baseline (see packageSource.applicationDirtyInputsSha256)",
+    "testedDate": "2026-12-05",
+    "mediaDate": "2026-12-08",
+    "observedDeployedRevision": null,
+    "observedDeploymentId": "dpl_C5TKBgoRVGe6JQYehepkrixcoKTr",
+    "observedDeploymentAt": "2026-12-05T11:01:42.469Z",
+    "observedBuildSourceSha256": "bf0a53a4878fa40ed7ea6fb763685f93ac73af1b867bbd0caffcec1c65bf1d9c",
+    "deploymentStatusNote": "Deployment dpl_C5TKBgoRVGe6JQYehepkrixcoKTr was promoted and live-smoke tested on 2026-12-05 (27 checks). It was built from a source inventory (sha256 above) rather than a Git commit. The package is not evidence of the current endpoint; re-observe before stating a current deployment.",
+    "attributionNote": "No Git commit contains the tested source: HEAD 9e83d7c predates it and the tree was dirty. publishedSourceCommitVerified is false. All 116 files of the 5 December release-source inventory matched on 2026-12-08. The film was captured locally on 2026-12-08; the two screenshots are the accepted 6 December captures."
+  },
+  "demo": {
+    "resetSupported": false,
+    "resetNote": "There is no public reset button or reset API. An operator can add a fresh scenario batch additively; records are never reset for visitors.",
+    "signupRequired": false,
+    "visitorIsolation": "This demo uses a single shared fictional workspace and database; visitors are not isolated from one another and queues can change as others explore.",
+    "sharedFictionalDatabase": true,
+    "accountAdministrationReadOnly": true,
+    "hostingNote": "Hosted on Vercel with a dedicated Neon demo database. Local PostgreSQL 16 test counts and hosted verification counts are reported separately."
+  },
+  "avp": {
+    "src": "/demos/procura/media/procura-avp.mp4",
+    "poster": "/demos/procura/media/poster.jpg",
+    "vttSrc": "/demos/procura/media/walkthrough.vtt",
+    "transcriptHref": "/demos/procura/transcript.html",
+    "durationSeconds": 71.73,
+    "durationLabel": "72 seconds",
+    "resolution": "1280×720",
+    "fileSizeLabel": "2.3 MB",
+    "downloadLabel": "Download recording (MP4, 2.3 MB)",
+    "captureMethod": "narrated-local-disposable-instance-capture-sequence",
+    "narrationKind": "synthetic-speech",
+    "voice": "Microsoft Zira Desktop",
+    "captureObservedOn": "2026-12-08",
+    "sourceAttribution": "local-disposable-instance; unpublished-dirty-working-tree-on-baseline",
+    "captionsMode": "webvtt",
+    "isVerbatimTranscript": true,
+    "chapters": [
+      {
+        "key": "overview",
+        "title": "One purchase, followed from request to audit.",
+        "clipSeconds": 10.3
+      },
+      {
+        "key": "guide",
+        "title": "Roles come from the server.",
+        "clipSeconds": 10.57
+      },
+      {
+        "key": "request",
+        "title": "Describe the need, then submit it.",
+        "clipSeconds": 9.74
+      },
+      {
+        "key": "decision",
+        "title": "A manager decides, never on their own request.",
+        "clipSeconds": 8.1
+      },
+      {
+        "key": "purchasing",
+        "title": "Approved requests become supplier orders.",
+        "clipSeconds": 7.63
+      },
+      {
+        "key": "receiving",
+        "title": "Receipts update stock and the audit trail together.",
+        "clipSeconds": 9.09
+      },
+      {
+        "key": "audit",
+        "title": "Follow who changed what.",
+        "clipSeconds": 7.22
+      },
+      {
+        "key": "boundaries",
+        "title": "Shared, fictional and read only.",
+        "clipSeconds": 12.22
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "role": "workspace",
+      "portfolioUrl": "/images/projects/procura-workspace.webp",
+      "width": 1440,
+      "height": 1100,
+      "captureObservedOn": "2026-12-06",
+      "sourceRevision": null,
+      "historical": true,
+      "attributionNote": "Accepted 6 December 2026 capture (1440x1100) of the inventory workspace from a controlled local synthetic demo database, preserved byte-for-byte. Source revision unknown: the source was an unpublished working tree. Not a capture of the public deployment."
+    },
+    {
+      "role": "mobile",
+      "portfolioUrl": "/images/projects/procura-demo-mobile.webp",
+      "width": 390,
+      "height": 844,
+      "captureObservedOn": "2026-12-06",
+      "sourceRevision": null,
+      "historical": true,
+      "attributionNote": "Accepted 6 December 2026 capture (390x844) of the first mobile demo-entry viewport from a controlled local synthetic demo, preserved byte-for-byte. Source revision unknown: the source was an unpublished working tree. Not a capture of the public deployment."
+    }
+  ],
+  "evidenceSummary": {
+    "url": "/evidence/procura-showcase-verification.json",
+    "historicalUrl": "/evidence/procura-verification.json",
+    "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "publishedSourceCommitVerified": false,
+    "localVerifiedOn": "2026-12-05",
+    "hostedObservedOn": "2026-12-05",
+    "mediaCapturedOn": "2026-12-08",
+    "deploymentId": "dpl_C5TKBgoRVGe6JQYehepkrixcoKTr",
+    "privateSource": true
+  }
+}

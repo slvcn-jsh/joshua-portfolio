@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
-;async (page) => {
+;async (page, configuration) => {
   const live = process.argv.includes('--live')
   const origin = live
     ? 'https://joshuasalvacion.dev'
@@ -26,18 +26,26 @@
       window.procuraPolicyViolations.push(event.violatedDirective)
     })
   })
-  const policy =
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co; frame-ancestors 'none'"
-  // Local previews model the existing host CSP. Live checks use production
-  // responses unchanged; neither path logs in or writes to the Procura app.
-  if (!live)
+  // Enforce the exact vercel.json CSP & security headers in local mode; live checks use production responses unchanged.
+  if (!live && configuration?.headers) {
     await page.context().route(`${origin}/**`, async (route) => {
       const response = await route.fetch()
-      await route.fulfill({
-        response,
-        headers: { ...response.headers(), 'content-security-policy': policy },
-      })
+      const path = new URL(route.request().url()).pathname
+      const headers = { ...response.headers() }
+      for (const rule of configuration.headers) {
+        if (
+          rule.source === '/(.*)' ||
+          rule.source === path ||
+          (rule.source.endsWith('/(.*)') &&
+            path.startsWith(rule.source.slice(0, -4)))
+        ) {
+          for (const header of rule.headers)
+            headers[header.key.toLowerCase()] = header.value
+        }
+      }
+      await route.fulfill({ response, headers })
     })
+  }
 
   const noOverflow = () =>
     page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)
@@ -68,6 +76,24 @@
       introduction.locator(`a[href="${demo}"]`),
       `Case-study demo link preserves the verified external destination and new-tab safety at ${width}px`,
     )
+    const obsoletePattern =
+      /not a completed receiving|receiving and inventory are outside|suppliers, orders, receiving, the inventory ledger and full reporting need persisted implementation/i
+    const overviewText = (await page.locator('main').innerText()).toLowerCase()
+    check(
+      ['receiving', 'inventory', 'audit', 'report'].every((word) =>
+        overviewText.includes(word),
+      ) && !obsoletePattern.test(overviewText),
+      `Current persisted workflow replaces obsolete request-only implementation claims at ${width}px`,
+    )
+    await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
+    const engineeringText = (
+      await page.locator('main').innerText()
+    ).toLowerCase()
+    check(
+      !obsoletePattern.test(engineeringText),
+      `Engineering tab contains no obsolete request-only implementation claims at ${width}px`,
+    )
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
       .getByRole('heading', {
         name: 'Try the procurement workflow',
@@ -80,20 +106,12 @@
     )
     const text = (await page.locator('main').innerText()).toLowerCase()
     check(
-      /no signup|no sign-up|no registration/.test(text) &&
+      !obsoletePattern.test(text) &&
+        /no signup|no sign-up|no registration/.test(text) &&
         /password entry/.test(text) &&
         /shared/.test(text) &&
         /fictional|synthetic/.test(text),
       `Case study explains credential-free access and the shared fictional-data boundary at ${width}px`,
-    )
-    check(
-      ['receiving', 'inventory', 'audit', 'report'].every((word) =>
-        text.includes(word),
-      ) &&
-        !/not a completed receiving|receiving and inventory are outside|suppliers, orders, receiving, the inventory ledger and full reporting need persisted implementation/i.test(
-          text,
-        ),
-      `Current persisted workflow replaces obsolete request-only implementation claims at ${width}px`,
     )
     check(
       (await page
@@ -102,6 +120,36 @@
         /repository (?:is |remains )?private|private source/.test(text),
       `Private source boundaries remain visible and no private repository link is exposed at ${width}px`,
     )
+
+    // Verify lazy AVP disclosure mounts on open, loads captions, plays, and pauses on close.
+    check(
+      (await page.locator('.procura-showcase video').count()) === 0,
+      `Procura AVP lazy before disclosure open at ${width}px`,
+    )
+    const summary = page.locator('.procura-avp-disclosure > summary')
+    await summary.click()
+    const video = page.locator('.procura-showcase video')
+    await video.waitFor({ state: 'visible' })
+    check(
+      (await video.getAttribute('preload')) === 'none' &&
+        (await video.getAttribute('autoplay')) === null &&
+        (await video.locator('track[kind="captions"]').count()) === 1,
+      `Procura AVP opt-in + captions present at ${width}px`,
+    )
+    await video.evaluate(async (el) => {
+      el.muted = true
+      await el.play()
+    })
+    await page.waitForFunction(
+      () =>
+        (document.querySelector('.procura-showcase video')?.currentTime ?? 0) >
+        0.2,
+    )
+    await summary.click()
+    await page.waitForFunction(
+      () => document.querySelector('.procura-showcase video')?.paused,
+    )
+
     const gallery = page.locator('.project-gallery')
     await gallery.scrollIntoViewIfNeeded()
     const captures = gallery.locator('img')
@@ -143,7 +191,19 @@
   try {
     for (const width of [320, 390, 768, 1440]) await verifyCase(width)
 
+    phase = 'transcript'
+    await page.goto(`${origin}/demos/procura/transcript.html`)
+    await page
+      .getByRole('heading', { name: 'Procura walkthrough', exact: true })
+      .waitFor()
+    check(
+      (await page.locator('a[href="/projects/procura"]').count()) === 1,
+      'Procura transcript back-link present',
+    )
+
     phase = 'image-viewer'
+    await page.goto(`${origin}/projects/procura`)
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     const imageLink = page.locator('.project-gallery .gallery-capture').first()
     await imageLink.click()
     await page
@@ -168,12 +228,27 @@
     )
 
     phase = 'verification-record'
+    const canonicalEvResp = await page.request.get(
+      `${origin}/evidence/procura-showcase-verification.json`,
+    )
+    check(
+      canonicalEvResp.status() === 200,
+      'Canonical Procura showcase verification record is downloadable',
+    )
+    const canonicalEv = await canonicalEvResp.json()
+    check(
+      canonicalEv.projectSlug === 'procura' &&
+        canonicalEv.publishedSourceCommitVerified === false &&
+        canonicalEv.privateSource === true,
+      'Canonical Procura verification record preserves unpublished-tree and private-source boundaries',
+    )
+
     const response = await page.request.get(
       `${origin}/evidence/procura-verification.json`,
     )
     check(
       response.status() === 200,
-      'A sanitized public verification record is downloadable',
+      'A sanitized historical public verification record is downloadable',
     )
     const record = await response.json()
     const values = []
@@ -211,17 +286,13 @@
         `Project collection remains within the ${width}px viewport`,
       )
 
-      phase = 'home-carousel'
+      phase = 'home-showcase'
       await page.goto(origin)
       await page.locator('html[data-enhanced]').waitFor()
-      await page
-        .getByRole('group', { name: 'Choose a project', exact: true })
-        .getByRole('button', { name: 'Procura', exact: true })
-        .click()
       const slide = page.locator('#showcase-procura')
       await verifyLink(
         slide.locator(`a[href="${demo}"]`),
-        `The selected Procura home slide offers the live demo at ${width}px`,
+        `The Procura home card offers the live demo at ${width}px`,
       )
       check(
         await noOverflow(),
@@ -229,11 +300,130 @@
       )
     }
 
+    phase = 'quick-explore'
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/projects`)
+    await page.locator('html[data-enhanced]').waitFor()
+    const qeTrigger = page
+      .locator('.collection-card.procura')
+      .getByRole('button', { name: /Quick explore Procura/i })
+    await qeTrigger.click()
+    const qeDialog = page.locator('dialog.quick-explore-dialog[open]')
+    await qeDialog.waitFor()
+    await qeDialog.locator('.qe-provenance').waitFor()
+    const qeOverviewText = await qeDialog.innerText()
+    check(
+      qeOverviewText.includes('9e83d7c') &&
+        qeOverviewText.includes('publishedSourceCommitVerified: false'),
+      'Procura Quick Explore Overview discloses unpublished dirty baseline 9e83d7c',
+    )
+    await qeDialog.getByRole('tab', { name: 'Watch', exact: true }).click()
+    const qeVideo = qeDialog.locator('video')
+    await qeVideo.waitFor({ state: 'visible' })
+    check(
+      (await qeVideo.getAttribute('preload')) === 'metadata' &&
+        (await qeDialog
+          .locator('a[href="/demos/procura/transcript.html"]')
+          .count()) === 1,
+      'Procura Quick Explore Watch mounts lazy AVP and transcript link',
+    )
+    await qeDialog.getByRole('tab', { name: 'Try', exact: true }).click()
+    check(
+      (await qeDialog.locator('.qe-warning-note').innerText()).includes(
+        'Shared demo boundary:',
+      ),
+      'Procura Quick Explore Try preserves shared fictional DB warning',
+    )
+    await page.keyboard.press('Escape')
+    await qeDialog.waitFor({ state: 'detached' })
+    check(
+      await qeTrigger.evaluate((el) => el === document.activeElement),
+      'Procura Quick Explore restores exact trigger focus on Escape',
+    )
+
+    if (!live) {
+      phase = 'quick-explore-caption-recovery'
+      const capCtx = await page
+        .context()
+        .browser()
+        .newContext({ viewport: { width: 390, height: 844 } })
+      try {
+        const capPage = await capCtx.newPage()
+        let failVtt = true
+        await capPage.route(
+          '**/demos/procura/media/walkthrough.vtt',
+          (route) => {
+            if (failVtt)
+              return route.fulfill({ status: 500, body: 'VTT fault' })
+            return route.continue()
+          },
+        )
+        await capPage.goto(`${origin}/`)
+        await capPage.locator('html[data-enhanced]').waitFor()
+        await capPage
+          .locator('#showcase-procura')
+          .getByRole('button', { name: /Quick explore/i })
+          .click()
+        const dlg = capPage.locator('dialog.quick-explore-dialog[open]')
+        await dlg.waitFor()
+        await dlg.getByRole('tab', { name: 'Watch', exact: true }).click()
+        await dlg.locator('video').evaluate((el) => {
+          el.muted = true
+          el.play().catch(() => {})
+        })
+        await dlg
+          .getByRole('button', { name: /Retry captions/i })
+          .waitFor({ state: 'visible' })
+        failVtt = false
+        await dlg.getByRole('button', { name: /Retry captions/i }).click()
+        await capPage.waitForFunction(() => {
+          const v = document.querySelector(
+            'dialog.quick-explore-dialog[open] video',
+          )
+          const track = v?.textTracks?.[0]
+          return Boolean(track?.cues && track.cues.length === 16)
+        })
+        check(
+          true,
+          'Procura Quick Explore Watch recovers 16 WebVTT caption cues on retry',
+        )
+      } finally {
+        await capCtx.close()
+      }
+    }
+
+    phase = 'nojs'
+    const plain = await page
+      .context()
+      .browser()
+      .newContext({ javaScriptEnabled: false })
+    try {
+      const fallback = await plain.newPage()
+      await fallback.goto(`${origin}/projects/procura`)
+      await verifyLink(
+        fallback.getByRole('link', { name: /^Try live demo/ }),
+        'Procura Try live demo works without JavaScript',
+      )
+      await fallback.locator('.procura-avp-disclosure > summary').click()
+      check(
+        await fallback.locator('.procura-showcase video[controls]').isVisible(),
+        'Procura no-JS AVP fallback video visible inside opened disclosure',
+      )
+      check(
+        await fallback
+          .getByRole('link', { name: 'Read full transcript', exact: true })
+          .isVisible(),
+        'Procura no-JS transcript link visible',
+      )
+    } finally {
+      await plain.close()
+    }
+
     // Validate actual new-tab behavior without making CI depend on another app.
-    // Live mode never intercepts production and leaves remote-app health to the
-    // explicit Procura release smoke rather than authenticating from this suite.
     if (!live) {
       phase = 'new-tab-launch'
+      await page.goto(origin)
+      await page.locator('html[data-enhanced]').waitFor()
       await page.context().route(`${demo}/**`, (route) =>
         route.fulfill({
           contentType: 'text/html',
@@ -279,7 +469,7 @@
       externalDemo: demo,
       policy: live
         ? 'Actual public responses; no interception or remote authentication'
-        : 'Existing host CSP; popup destination response controlled only in local checks',
+        : 'Existing vercel.json CSP headers; popup destination response controlled only in local checks',
       errors: 0,
       failedResources: 0,
     }

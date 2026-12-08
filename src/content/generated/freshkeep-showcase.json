@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "freshkeep",
+  "sourcePublic": false,
+  "manifestSha256": "545cd19f7a17d777e1cd489d7743acb07247ca22b39ea73895136537da8f1db3",
+  "packageSource": {
+    "baselineRevision": "ab9043ff24be18aabdfa28f3a12c1cc58181897b",
+    "workingTree": "clean",
+    "sourceInputs": [
+      ".gitattributes",
+      "docs/TEST_RESULTS.md",
+      "docs/screenshots/README.md",
+      "docs/screenshots/S03-home-populated.png",
+      "docs/screenshots/S04-inventory.png",
+      "docs/screenshots/S08-add-details.png",
+      "docs/screenshots/S12-multiple-batches.png",
+      "docs/screenshots/S15-quantity-updated.png",
+      "docs/screenshots/S16-dates.png",
+      "docs/screenshots/S22-settings.png",
+      "docs/screenshots/S24-history.png",
+      "docs/screenshots/manifest.json",
+      "docs/verification/mvp-results.json",
+      "scripts/package_showcase.py",
+      "scripts/showcase_manifest.py",
+      "scripts/test_showcase_delivery.py",
+      "scripts/verify_showcase.py",
+      "showcase/captures/freshkeep-batches.webp",
+      "showcase/captures/freshkeep-inventory.webp",
+      "showcase/demo.css",
+      "showcase/demo.html",
+      "showcase/demo.mjs",
+      "showcase/index.html",
+      "showcase/media/freshkeep-walkthrough.mp4",
+      "showcase/media/metadata.json",
+      "showcase/media/poster.jpg",
+      "showcase/media/walkthrough.vtt",
+      "showcase/model.mjs",
+      "showcase/release.mjs",
+      "showcase/showcase.css",
+      "showcase/showcase.json",
+      "showcase/showcase.mjs",
+      "showcase/transcript.html"
+    ],
+    "changesSha256": null
+  },
+  "android": {
+    "version": "0.1.0",
+    "sourceCommit": "4677d1da414b8207a48ca219a2029ba5051e1184"
+  },
+  "preview": {
+    "showcaseVersion": "preview-0.1.0",
+    "updated": "2026-12-05"
+  },
+  "revisions": {
+    "testedRevision": null,
+    "testedDate": "2026-11-18",
+    "mediaRevision": "4677d1da414b8207a48ca219a2029ba5051e1184",
+    "mediaDate": "2026-12-05",
+    "observedDeployedRevision": null,
+    "observedDeployedAt": null,
+    "deploymentStatusNote": "No observed deployed revision is asserted by this producer package; the browser prototype is intended for same-origin portfolio hosting. Native Android is unpublished.",
+    "attributionNote": "Native test record is dated November 18, 2026 and lacks a blanket tested SHA. Native/capture content is present in ancestor 42a14cc and unchanged at inspected baseline 4677d1d. Media assembly is independent of screenshot capture time and package acceptance."
+  },
+  "demo": {
+    "kind": "embedded-preview",
+    "previewType": "browser-prototype",
+    "embedUrl": "/demos/freshkeep/demo.html",
+    "fullViewUrl": "/demos/freshkeep/demo.html",
+    "embedTitle": "FreshKeep interactive browser prototype with temporary sample inventory",
+    "persistence": "memory-only",
+    "resetSupported": true,
+    "embedHeight": 800,
+    "resetNote": "Reset/reload restores fictional samples. In-preview reset confirms first; parent reset remounts the frame. No native inventory is touched.",
+    "persistenceLabel": "Temporary browser state only. Room and DataStore persistence run in native Android, not this prototype."
+  },
+  "avp": {
+    "src": "/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+    "poster": "/demos/freshkeep/media/poster.jpg",
+    "vttSrc": "/demos/freshkeep/media/walkthrough.vtt",
+    "transcriptHref": "/demos/freshkeep/transcript.html",
+    "durationSeconds": 72,
+    "durationLabel": "72 seconds",
+    "resolution": "1280×720",
+    "fileSizeLabel": "0.6 MB",
+    "provenanceKind": "native-screen-state-sequence",
+    "narrationKind": "silent-onscreen-text",
+    "generatedAt": "2026-12-05T15:26:15+00:00",
+    "capturedAt": null,
+    "isVerbatimTranscript": true,
+    "caveat": "Silent, captioned presentation of independent native Android screen captures with synthetic fixture data. Not a continuous interaction recording or persistence proof."
+  },
+  "screenshots": [
+    {
+      "role": "inventory",
+      "portfolioUrl": "/images/projects/freshkeep-inventory.webp",
+      "width": 720,
+      "height": 1600,
+      "captureMethod": "synthetic-native-capture",
+      "capturedAt": null,
+      "source": "docs/screenshots/S04-inventory.png",
+      "sourceSha256": null,
+      "reviewedSourceSha256": "a69a95c1d06507a2da811f5331dcae735f07e79944de6a6bf0a10b7b95545460",
+      "sourceBaseRevision": null,
+      "sourceWorkingTree": null,
+      "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+      "origin": "retained-portfolio-webp",
+      "attributionNote": "Exact approved WebP bootstrapped read-only from the existing portfolio. Its media import record names the native PNG but records no input PNG hash at encoding. reviewedSourceSha256 identifies the retained current PNG, not a proven encoding input. Precise capture time, capture revision and working-tree state are unavailable; the ancestor is a content association only."
+    },
+    {
+      "role": "batches",
+      "portfolioUrl": "/images/projects/freshkeep-batches.webp",
+      "width": 720,
+      "height": 1600,
+      "captureMethod": "synthetic-native-capture",
+      "capturedAt": null,
+      "source": "docs/screenshots/S12-multiple-batches.png",
+      "sourceSha256": null,
+      "reviewedSourceSha256": "07a7b469077baa2947c5def6ce81f27039a1a71fb2e0a340ab249b43f41a4ac4",
+      "sourceBaseRevision": null,
+      "sourceWorkingTree": null,
+      "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+      "origin": "retained-portfolio-webp",
+      "attributionNote": "Exact approved WebP bootstrapped read-only from the existing portfolio. Its media import record names the native PNG but records no input PNG hash at encoding. reviewedSourceSha256 identifies the retained current PNG, not a proven encoding input. Precise capture time, capture revision and working-tree state are unavailable; the ancestor is a content association only."
+    }
+  ],
+  "evidenceSummary": {
+    "url": "/evidence/freshkeep-verification.json",
+    "executedOn": "2026-11-18",
+    "testedRevision": null,
+    "jvmTestsPassed": 4,
+    "deviceTestsPassed": 16,
+    "sourceAnchor": {
+      "path": "docs/verification/mvp-results.json",
+      "bytes": 5157,
+      "sha256": "cfb0db2f0fd8cbdddc597594d5b912d9df5e9097423d952ff55c3710d04b7617"
+    },
+    "sourceAttribution": {
+      "inspectedBaseline": "4677d1da414b8207a48ca219a2029ba5051e1184",
+      "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+      "note": "The record lacks a blanket tested SHA. Ancestor content matches the inspected native baseline; no new device execution is claimed."
+    }
+  }
+}

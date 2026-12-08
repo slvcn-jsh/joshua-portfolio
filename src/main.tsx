@@ -12,11 +12,12 @@ import './collection.css'
 import './theme.css'
 import './experience.css'
 import './showcase.css'
-import './project-preview.css'
+import './quick-explore.css'
 import './feedback.css'
 import './procura-demo.css'
 import './android-project-showcase.css'
 import './barion-showcase.css'
+import './phase3.css'
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const root = document.getElementById('root')!

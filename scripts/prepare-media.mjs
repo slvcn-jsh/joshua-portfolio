@@ -1,15 +1,13 @@
 // One-time import of explicitly reviewed assets. Original repositories stay read-only.
-// Usage: node scripts/prepare-media.mjs <PCOSina-root> <Barion-root> <approved-PDF>
+// Usage: node scripts/prepare-media.mjs <PCOSina-root> <approved-PDF>
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
-const [pcosina, barion, resume] = process.argv.slice(2)
-if (!pcosina || !barion || !resume)
-  throw new Error(
-    'Provide PCOSina root, Barion root, and the approved PDF path.',
-  )
+const [pcosina, resume] = process.argv.slice(2)
+if (!pcosina || !resume)
+  throw new Error('Provide PCOSina root and the approved PDF path.')
 await mkdir('public/images', { recursive: true })
 const sources = [
   [
@@ -20,8 +18,6 @@ const sources = [
     resolve(pcosina, 'tools/avp/v2_3d/public/assets/shopping.png'),
     'pcosina-grocery.webp',
   ],
-  [resolve(barion, 'medstudy-home-settled.png'), 'barion-home.webp'],
-  [resolve(barion, 'medstudy-study-mobile.png'), 'barion-review.webp'],
 ]
 const records = []
 for (const [source, name] of sources) {

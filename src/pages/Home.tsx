@@ -1,13 +1,17 @@
-import { ArrowRight, Download } from 'lucide-react'
-import { identity } from '../content/site'
+import { ArrowRight, Award, Download } from 'lucide-react'
+import { availability, identity } from '../content/site'
+import { getHomeRecognition } from '../content/recognition'
+import { BrandIcon } from '../components/BrandIcon'
 import { TechnologyList } from '../components/TechnologyList'
 import { ProjectShowcase } from '../components/ProjectShowcase'
 
 export function Home() {
+  const recognition = getHomeRecognition()
+
   return (
     <div className="container home-page">
       <section className="home-introduction" aria-labelledby="intro-title">
-        <p className="intro-role">Software Engineering Student</p>
+        <p className="intro-role">{identity.role}</p>
         <h1 id="intro-title">
           Joshua Escalicas
           <br />
@@ -17,9 +21,7 @@ export function Home() {
           <p className="intro-description">
             I build Android applications and dependable web workflows.
           </p>
-          <p className="intro-availability">
-            Seeking a software engineering internship.
-          </p>
+          <p className="intro-availability">{availability.detail}</p>
           <a className="intro-education" href="/about#education">
             <span className="education-mini-mark">
               <img
@@ -49,18 +51,65 @@ export function Home() {
           </div>
           <div className="hero-actions">
             <a className="button button-primary" href="/projects">
-              View projects <ArrowRight size={16} aria-hidden="true" />
+              Explore projects <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a className="text-link" href={identity.resume} download>
+            <a
+              className="button button-secondary"
+              href={identity.resume}
+              download
+            >
               Download resume <Download size={16} aria-hidden="true" />
             </a>
           </div>
-          <a
-            className="intro-email text-link"
-            href={`mailto:${identity.email}`}
-          >
-            {identity.email}
-          </a>
+          {recognition.length > 0 && (
+            <div
+              className="intro-recognition"
+              aria-label="Selected recognition"
+            >
+              <p className="intro-recognition-label">Selected recognition</p>
+              {recognition.map((entry) => (
+                <a
+                  key={entry.id}
+                  className="intro-recognition-item"
+                  href="/achievements"
+                >
+                  <Award size={16} aria-hidden="true" />
+                  <span>
+                    <strong>{entry.title}</strong>
+                    <span>
+                      {entry.type} · {entry.date}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="intro-links">
+            <a
+              className="intro-email text-link"
+              href={`mailto:${identity.email}`}
+            >
+              {identity.email}
+            </a>
+            <a
+              className="intro-social-link text-link"
+              href={identity.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <BrandIcon name="GitHub" /> GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              className="intro-social-link text-link"
+              href={identity.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <BrandIcon name="LinkedIn" /> LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
       <ProjectShowcase />

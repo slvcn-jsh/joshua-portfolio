@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "focusloop",
+  "kind": "sanitized-historical-native-and-producer-attribution",
+  "historicalNative": {
+    "executedOn": "2026-11-17",
+    "version": "0.3-native-ui",
+    "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
+    "documentationRevision": "ac54d8db9361e83a176144e19ca886f61a88334e",
+    "source": {
+      "path": "docs/qa/evidence/native-ui-verification.json",
+      "bytes": 5025,
+      "sha256": "157eb9bf32e3c3ea914dc27bdf20ebfc983d4e17c65ec45a31470a9a9976ab25"
+    },
+    "build": "passed",
+    "jvm": {
+      "passed": 36,
+      "failures": 0,
+      "skipped": 0
+    },
+    "instrumentation": {
+      "passed": 26,
+      "failures": 0,
+      "skipped": 0,
+      "interaction": "Synthetic Compose state and semantic control actions; physical taps are not established."
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 21,
+      "informational": 1
+    },
+    "limitations": [
+      "actual new-UI fold/rotation/multi-window transitions",
+      "TalkBack/system font scaling",
+      "matched StayFree accuracy comparison",
+      "real permission revoke/regrant",
+      "actual notification delivery/idle/battery restrictions",
+      "actual reboot and full navigation/process recovery",
+      "release dependency/target/signing/backup review"
+    ]
+  },
+  "currentProducer": {
+    "inspectedOn": "2026-12-08",
+    "implementationBaseline": "05a90d889416da55446511f21d86d458275ed482",
+    "workingTree": "clean",
+    "includedInputsSha256": "095ff85b673897ee90f2d3d605c88033eb59f4a8e5795203c3b19a4411498306",
+    "scope": "Canonical assembly, raw-byte validation, transcript parity and package regression tests only; actual commands/results are in the producer acceptance report. No native tests rerun."
+  },
+  "deployment": {
+    "observedDeployedRevision": null,
+    "observedAt": null,
+    "note": "No live deployment observation or consumer intake performed for Phase 6 producer work."
+  },
+  "boundaries": [
+    "Browser simulation and native Android have separate implementations.",
+    "Only memory-local demo state; native usage access, Room storage, alarms, physical folding and TalkBack are not demonstrated.",
+    "Native counts are historical, not 0.7 development counts or new package acceptance results.",
+    "Independent synthetic native screenshots and synthetic narration; no personal usage data."
+  ],
+  "sanitization": {
+    "policy": "focusloop-historical-native-allowlist-v1",
+    "omitted": [
+      "device",
+      "applicationId",
+      "apkSha256",
+      "upgradePreservation private-row details",
+      "raw logs",
+      "private source URLs",
+      "absolute machine paths"
+    ],
+    "note": "Allowlisted dated results and revision anchors only. No assertion that omitted fields contained secrets."
+  },
+  "gates": {
+    "P5-L01": "DEFERRED / DOCUMENTED LIMITATION",
+    "P7-LINUX": "OPEN / UNVERIFIED / RELEASE-BLOCKING",
+    "P7-LINK": "OPEN / UNVERIFIED / RELEASE-BLOCKING"
+  }
+}

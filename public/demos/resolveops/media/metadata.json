@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-08T05:24:01.897499+00:00",
+  "liveUrl": "https://resolveops-2vpc.onrender.com",
+  "sourceCommit": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+  "resolution": "1280x720",
+  "durationSeconds": 81.9,
+  "narration": "Microsoft Zira Desktop",
+  "chapters": [
+    {
+      "key": "overview",
+      "title": "One request, followed from report to resolution.",
+      "screenshot": "01-entry.png",
+      "clipSeconds": 10.97
+    },
+    {
+      "key": "requester",
+      "title": "Each requester sees only their own work.",
+      "screenshot": "02-requester-dashboard.png",
+      "clipSeconds": 10.58
+    },
+    {
+      "key": "report",
+      "title": "Report an incident to a support team.",
+      "screenshot": "03-create-ticket.png",
+      "clipSeconds": 9.89
+    },
+    {
+      "key": "agent",
+      "title": "Switch roles inside the same workspace.",
+      "screenshot": "04-agent-queue.png",
+      "clipSeconds": 9.76
+    },
+    {
+      "key": "handling",
+      "title": "Every change is saved with an activity record.",
+      "screenshot": "05-agent-handling.png",
+      "clipSeconds": 11.38
+    },
+    {
+      "key": "closure",
+      "title": "Confirmation closes the ticket.",
+      "screenshot": "06-requester-closure.png",
+      "clipSeconds": 8.11
+    },
+    {
+      "key": "governance",
+      "title": "Permissions are enforced by the server.",
+      "screenshot": "07-admin-governance.png",
+      "clipSeconds": 11.77
+    },
+    {
+      "key": "boundaries",
+      "title": "Start again whenever you like.",
+      "screenshot": "08-reset-and-boundaries.png",
+      "clipSeconds": 12.59
+    }
+  ],
+  "assets": [
+    {
+      "path": "/demos/resolveops/media/resolveops-avp.mp4",
+      "bytes": 2789530,
+      "sha256": "d803f0bee64f2bc479219ea51f14d5f390a65d817229e25a3d5ad4f5e22711b7"
+    },
+    {
+      "path": "/demos/resolveops/media/poster.jpg",
+      "bytes": 118276,
+      "sha256": "516778e0493028ae77e9305a7a3bdba0b1296838eb07f7b666fa183da4f01a5c"
+    },
+    {
+      "path": "/demos/resolveops/media/walkthrough.vtt",
+      "bytes": 1975,
+      "sha256": "430f6a9e812b1590029ad834ed0e69cefde9b9755c9491984426b1764dc99e45"
+    },
+    {
+      "path": "/demos/resolveops/media/overview.css",
+      "bytes": 1853,
+      "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5"
+    },
+    {
+      "path": "/demos/resolveops/transcript.html",
+      "bytes": 5671,
+      "sha256": "141c027faa42f37bada31329b1c1503ca48e50c9af5461fcde09a6510e82d502"
+    }
+  ]
+}

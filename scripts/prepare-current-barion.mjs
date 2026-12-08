@@ -1,12 +1,11 @@
 import sharp from 'sharp'
-import { mkdir, copyFile, readFile, writeFile, stat } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
 // Run only after visually reviewing the isolated capture for private data.
 const input = 'output/playwright/barion-current'
-await mkdir('public/videos', { recursive: true })
 const assets = []
-for (const name of ['home', 'source', 'review']) {
+for (const name of ['home', 'source']) {
   const target = `public/images/barion-current-${name}.webp`
   const metadata = await sharp(`${input}/${name}.png`)
     .webp({ quality: 90, effort: 6 })
@@ -21,15 +20,6 @@ for (const name of ['home', 'source', 'review']) {
       .digest('hex'),
   })
 }
-const video = 'public/videos/barion-review.webm'
-await copyFile(`${input}/review.webm`, video)
-assets.push({
-  path: video.replace('public', ''),
-  bytes: (await stat(video)).size,
-  sha256: createHash('sha256')
-    .update(await readFile(video))
-    .digest('hex'),
-})
 const capture = JSON.parse(await readFile(`${input}/capture.json`, 'utf8'))
 await writeFile(
   'docs/barion-capture-manifest.json',

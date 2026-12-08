@@ -92,23 +92,24 @@ html[data-enhanced] .theme-control {
   background: var(--color-elevated);
 }
 .collection-card,
+.showcase-card,
 .showcase,
 .showcase-slide {
   --project-tint: light-dark(#edf2f7, #222c38);
 }
-:is(.collection-card, .showcase, .showcase-slide).pcosina {
+:is(.collection-card, .showcase-card, .showcase, .showcase-slide).pcosina {
   --project-tint: light-dark(#f1ecef, #30272e);
 }
-:is(.collection-card, .showcase, .showcase-slide).barion {
+:is(.collection-card, .showcase-card, .showcase, .showcase-slide).barion {
   --project-tint: light-dark(#f0eff7, #28273b);
 }
-:is(.collection-card, .showcase, .showcase-slide).focusloop {
+:is(.collection-card, .showcase-card, .showcase, .showcase-slide).focusloop {
   --project-tint: light-dark(#e8f2f1, #1c3032);
 }
-:is(.collection-card, .showcase, .showcase-slide).freshkeep {
+:is(.collection-card, .showcase-card, .showcase, .showcase-slide).freshkeep {
   --project-tint: light-dark(#edf2e9, #243026);
 }
-:is(.collection-card, .showcase, .showcase-slide).procura {
+:is(.collection-card, .showcase-card, .showcase, .showcase-slide).procura {
   --project-tint: light-dark(#ebeff8, #232c40);
 }
 .project-symbol {

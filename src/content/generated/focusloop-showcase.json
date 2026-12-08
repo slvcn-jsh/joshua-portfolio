@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "focusloop",
+  "sourcePublic": false,
+  "android": {
+    "version": "0.3-native-ui",
+    "sourceCommit": "ac54d8db9361e83a176144e19ca886f61a88334e"
+  },
+  "preview": {
+    "showcaseVersion": "0.1.0",
+    "updated": "2026-12-05"
+  },
+  "revisions": {
+    "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
+    "testedDate": "2026-11-17",
+    "mediaRevision": "ac54d8db9361e83a176144e19ca886f61a88334e",
+    "mediaDate": "2026-12-05",
+    "observedDeployedRevision": null,
+    "observedDeployedAt": null,
+    "attributionNote": "mediaRevision names the approved native reference, not the later AVP assembly or current producer baseline. Native implementation/test record, media, packaging and current verification are distinct. No current deployment claim."
+  },
+  "demo": {
+    "kind": "embedded-preview",
+    "previewType": "browser-simulation",
+    "embedUrl": "/demos/focusloop/demo.html",
+    "fullViewUrl": "/demos/focusloop/demo.html",
+    "overviewUrl": "/demos/focusloop/index.html",
+    "embedTitle": "FocusLoop browser simulation with sample data",
+    "persistence": "memory-only",
+    "resetSupported": true,
+    "embedHeight": 1100,
+    "resetNote": "Reset confirmation clears only tab-local demo state; reload also clears it. Native records are untouched.",
+    "persistenceLabel": "Browser simulation only. Android Room, permissions, reminders and device recovery are separate."
+  },
+  "avp": {
+    "src": "/demos/focusloop/media/walkthrough.mp4",
+    "poster": "/demos/focusloop/media/walkthrough-poster.jpg",
+    "vttSrc": "/demos/focusloop/media/walkthrough.vtt",
+    "transcriptHref": "/demos/focusloop/media/transcript.html",
+    "durationSeconds": 86.021333,
+    "durationLabel": "86 seconds",
+    "resolution": "1280×720",
+    "fileSizeLabel": "1.62 MB",
+    "downloadLabel": "Download walkthrough (MP4, 1.62 MB)",
+    "provenanceKind": "native-screen-state-sequence",
+    "narrationKind": "synthetic-speech",
+    "assemblyDate": "2026-12-05",
+    "isVerbatimTranscript": true,
+    "caveat": "Independent native synthetic test screens with local synthetic narration, not continuous live interaction or native-device verification. Exact assembly time is not recorded."
+  },
+  "screenshots": [
+    {
+      "role": "home",
+      "portfolioUrl": "/images/projects/focusloop-home.webp",
+      "width": 945,
+      "height": 2176,
+      "captureMethod": "synthetic-native-capture",
+      "reviewDate": "2026-11-18"
+    },
+    {
+      "role": "session",
+      "portfolioUrl": "/images/projects/focusloop-session.webp",
+      "width": 945,
+      "height": 2176,
+      "captureMethod": "synthetic-native-capture",
+      "reviewDate": "2026-11-18"
+    }
+  ],
+  "evidenceSummary": {
+    "url": "/evidence/focusloop-verification.json",
+    "executedOn": "2026-11-17",
+    "testedRevision": "6ce57556b8137b8bae87ece67d28b6c40c2b649f",
+    "documentationRevision": "ac54d8db9361e83a176144e19ca886f61a88334e",
+    "jvmTestsPassed": 36,
+    "deviceTestsPassed": 26,
+    "lintErrors": 0,
+    "lintWarnings": 21
+  }
+}

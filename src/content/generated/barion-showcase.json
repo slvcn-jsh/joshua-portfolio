@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "barion",
+  "manifestSha256": "455bb0cbea9d87bcdb6a39b71c699f44406757473847f880cc649cf5f9f67130",
+  "repositoryUrl": "https://github.com/slvcn-jsh/barion",
+  "demoUrl": "https://barion-lemon.vercel.app",
+  "resetSupported": false,
+  "resetNote": "Erasing local data in Privacy sets library-erased=true and suppresses automatic sample-deck re-seeding; recover by importing a saved format-4 JSON backup, clearing browser site data, or opening a fresh private window.",
+  "packageSource": {
+    "baselineRevision": "fe6a67b74755d40b6e06a3cb1dae28b486c1feed",
+    "workingTree": "clean",
+    "changesSha256": null
+  },
+  "revisions": {
+    "testedRevision": "0a86e2c05c9d5531ca16a07f3d79b458e4abbae6",
+    "testedDate": "2026-12-06",
+    "mediaRevision": "0a86e2c05c9d5531ca16a07f3d79b458e4abbae6",
+    "mediaDate": "2026-12-06",
+    "observedDeployedRevision": null,
+    "observedDeployedAt": null,
+    "deploymentStatusNote": "No unauthenticated deployed-revision endpoint is exposed by Barion static web export; live revision remains unobserved.",
+    "attributionNote": "Historical AVP and test verification record belong to commit 0a86e2c (2026-12-06); packageSource identifies the Phase 4 producer baseline and local source inputs."
+  },
+  "avp": {
+    "src": "/demos/barion/media/barion-avp.mp4",
+    "poster": "/demos/barion/media/poster.jpg",
+    "vttSrc": "/demos/barion/media/walkthrough.vtt",
+    "transcriptHref": "/demos/barion/transcript.html",
+    "durationSeconds": 81.27,
+    "durationLabel": "81 seconds",
+    "resolution": "1280×720",
+    "fileSizeLabel": "2.6 MB",
+    "downloadLabel": "Download recording (MP4, 2.6 MB)",
+    "captureMethod": "narrated-live-browser-capture-sequence",
+    "narrationKind": "synthetic-speech",
+    "sourceObservedAt": "2026-12-06T06:36:40.356Z",
+    "sourceAttribution": "historical-record; deployed-revision-unobserved",
+    "captionsMode": "webvtt",
+    "isVerbatimTranscript": true
+  },
+  "screenshots": [
+    {
+      "role": "home",
+      "portfolioUrl": "/images/barion-current-home.webp",
+      "width": 1366,
+      "height": 900,
+      "capturedAt": "2026-11-15T16:40:52.004Z",
+      "priorDisplayDate": "2026-11-16",
+      "sourceBaseRevision": "7e83b70917ff68b68bb5eaacaa458b2f096795a7",
+      "sourceWorkingTree": "modified",
+      "historical": true
+    },
+    {
+      "role": "source",
+      "portfolioUrl": "/images/barion-current-source.webp",
+      "width": 390,
+      "height": 844,
+      "capturedAt": "2026-11-15T16:40:52.004Z",
+      "priorDisplayDate": "2026-11-16",
+      "sourceBaseRevision": "7e83b70917ff68b68bb5eaacaa458b2f096795a7",
+      "sourceWorkingTree": "modified",
+      "historical": true
+    }
+  ],
+  "evidenceSummary": {
+    "url": "/evidence/barion-verification.json",
+    "executedOn": "2026-12-06",
+    "baseCommit": "0a86e2c05c9d5531ca16a07f3d79b458e4abbae6",
+    "frontendSuitesPassed": 84,
+    "frontendTestsPassed": 511,
+    "backendTestsPassed": 432,
+    "backendTestsSkipped": 2
+  }
+}

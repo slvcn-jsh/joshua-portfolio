@@ -1,0 +1,71 @@
+WEBVTT
+
+NOTE Automated ResolveOps walkthrough from local disposable demo captures; fictional data only.
+
+1
+00:00:00.350 --> 00:00:05.371
+ResolveOps is a service desk where one request can be followed from report to resolution.
+
+2
+00:00:05.371 --> 00:00:10.222
+Open the demo and you get a private fictional workspace for two hours, with no signup.
+
+3
+00:00:10.872 --> 00:00:16.743
+A requester sees only their own work: open requests, waiting tickets and resolutions to confirm.
+
+4
+00:00:16.743 --> 00:00:20.350
+Every visitor's workspace is separate from everyone else's.
+
+5
+00:00:21.000 --> 00:00:25.023
+Reporting an incident takes a title, a description and a support team.
+
+6
+00:00:25.023 --> 00:00:29.793
+The result is a numbered ticket, and file uploads stay disabled in the public demo.
+
+7
+00:00:30.443 --> 00:00:34.291
+Switching to the support agent role stays inside the same workspace.
+
+8
+00:00:34.291 --> 00:00:39.101
+The agent dashboard summarizes the team queue and service targets for that workspace.
+
+9
+00:00:39.751 --> 00:00:45.676
+The agent assigns the ticket, moves it through open and in progress, and records a resolution summary.
+
+10
+00:00:45.676 --> 00:00:50.033
+Each change is saved with an activity record, and stale edits are rejected.
+
+11
+00:00:50.683 --> 00:00:54.991
+Back as the requester, confirming the resolution closes the ticket.
+
+12
+00:00:54.991 --> 00:00:57.691
+A closed ticket no longer accepts changes.
+
+13
+00:00:58.341 --> 00:01:03.860
+The administrator view adds reports, policies, an audit explorer and an automation monitor.
+
+14
+00:01:03.860 --> 00:01:09.014
+The server enforces who may do what, so hiding a button is never the only protection.
+
+15
+00:01:09.664 --> 00:01:14.885
+Reset replaces your workspace with fresh sample data without touching other visitors.
+
+16
+00:01:14.885 --> 00:01:16.544
+Use fictional details only.
+
+17
+00:01:16.544 --> 00:01:21.151
+Free hosting can sleep, so the first visit may take about a minute to wake.

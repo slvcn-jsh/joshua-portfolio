@@ -1,3 +1,7 @@
+import { focusloopMeta } from './focusloop-metadata'
+import { freshkeepMeta } from './freshkeep-metadata'
+import { procuraMeta } from './procura-metadata'
+import { resolveopsMeta } from './resolveops-metadata'
 import { projectIndex } from './project-index'
 import type { Project } from './projects'
 
@@ -6,7 +10,7 @@ import type { Project } from './projects'
 export const additionalProjects: Project[] = [
   {
     ...projectIndex.focusloop,
-    sourceRef: 'ac54d8d',
+    sourceRef: focusloopMeta.mediaShort,
     focus: 'Session state · Platform permissions · Local persistence',
     ownership:
       'My work spans the native interface, session rules, Room storage, Android usage integration and device-test coverage.',
@@ -82,14 +86,14 @@ export const additionalProjects: Project[] = [
         'A process restart, reboot or clock change can make a wall-clock-only timer misleading.',
       implementation:
         'Session rules use monotonic timing and boot context. Uncertain recovery becomes an explicit state; it does not silently declare the session complete.',
-      verification:
-        'The 17 November repository report records 36 JVM and 26 device instrumentation tests, covering session rules, migration, storage, usage access and synthetic Compose flows.',
+      verification: `The ${focusloopMeta.evidence.executedDateLabel} repository report (tested commit ${focusloopMeta.testedShort}; native reference ${focusloopMeta.androidVersion} at ${focusloopMeta.mediaShort}) records ${focusloopMeta.evidence.jvmTestsPassed} JVM unit tests and ${focusloopMeta.evidence.deviceTestsPassed} device instrumentation tests covering session rules, migration, storage, usage access and synthetic Compose flows.`,
       limit:
-        'These records were reviewed, not rerun for this portfolio update. Semantic UI tests do not establish physical taps, TalkBack, continuous folding or real reminder delivery.',
+        'These historical native records were reviewed, not freshly rerun. Semantic UI tests do not establish physical taps, TalkBack, continuous folding or real reminder delivery.',
     },
     verification: {
-      summary: 'Session, storage & device test records',
-      scope: 'Repository report · 17 November 2026 · Reviewed 18 November',
+      summary: focusloopMeta.evidence.verificationSummary,
+      scope: focusloopMeta.evidence.verificationScope,
+      record: focusloopMeta.evidence.url,
     },
     result:
       'The native development build implements the main navigation, intention/session flow, usage views, settings and local history.',
@@ -99,12 +103,11 @@ export const additionalProjects: Project[] = [
       'Data provenance belongs in the interface. A recorded intention, a platform estimate and a personal reflection answer different questions and should not be presented as interchangeable evidence.',
     next: 'Complete manual accessibility, fold/resize and reminder-delivery checks before release preparation.',
     evidence: [],
-    snapshot:
-      'Private source snapshot ac54d8d, inspected 18 November 2026. Public content contains only reviewed summaries and synthetic application captures.',
+    snapshot: `Historical native test record dated ${focusloopMeta.evidence.executedDateLabel} (tested commit ${focusloopMeta.testedShort}, native reference ${focusloopMeta.androidVersion} at ${focusloopMeta.mediaShort}); showcase ${focusloopMeta.showcaseVersion} (${focusloopMeta.mediaDateLabel}) publishes synthetic captures and memory-only simulation.`,
   },
   {
     ...projectIndex.resolveops,
-    sourceRef: 'a52efee',
+    sourceRef: resolveopsMeta.testedShort,
     focus: 'Scoped operations · Recoverable work · Isolated demonstrations',
     ownership:
       'My work connects the React role workspaces, NestJS authorization and ticket policies, PostgreSQL transactions, recoverable worker, service catalog and isolated demonstration tooling.',
@@ -189,26 +192,24 @@ export const additionalProjects: Project[] = [
         'These are reviewed application records, not rerun by this portfolio. Live trusted-ingress probing ran from one operator network alongside CI’s multi-IP Nginx fixture; hosted browser checks cover headless Chromium only (not Safari/VoiceOver or Canva visual parity); and free hosting sleeps between visits.',
     },
     verification: {
-      summary:
-        'Hosted entry, isolation, sleep recovery and trusted ingress verified',
-      scope:
-        'Application evidence reviewed 6 December 2026 · Published main revision a52efee',
-      record: '/evidence/resolveops-verification.json',
+      summary: resolveopsMeta.evidence.verificationSummary,
+      scope: resolveopsMeta.evidence.verificationScope,
+      record: resolveopsMeta.evidence.url,
     },
     result:
       'The live demonstration lets visitors open an isolated fictional workspace without signup, follow requester-to-agent ticket closure, inspect release metadata and reset their workspace.',
     limitations:
-      'Free hosting sleeps between visits and may take up to a minute to wake; rapid unthrottled bursts hit the 120 req/min API rate guard as designed. Live trusted-ingress checks probed one operator network alongside CI’s multi-IP fixture, hosted browser checks are Chromium-only, and the case-study screenshot remains a labeled historical preview.',
+      'Free hosting sleeps between visits and may take up to a minute to wake; rapid unthrottled bursts hit the 120 req/min API rate guard as designed. Live trusted-ingress checks probed one operator network alongside CI’s multi-IP fixture, hosted browser checks are Chromium-only, and local AVP/still captures illustrate tested behavior rather than live hosted output.',
     lessons:
       'Convenient demo entry still needs real boundaries. Per-visitor data, expiring sessions, trusted proxy hops, bounded writes and truthful release information make the demonstration part of the engineering work.',
-    next: 'Maintain the historical preview label until refreshed live captures are reviewed, and clean up a minor silent 403 query on requester ticket views.',
+    next: 'Maintain separation between local disposable-instance media, dated hosted acceptance on a52efee, and docs-only packaging baseline 23e28a7; clean up the minor silent 403 query on requester ticket views only if separately authorized.',
     evidence: [],
     snapshot:
-      'Published main revision a52efee, verified 6 December 2026 against the live Render demo and read-only Neon demo database. The existing screenshot is a labeled historical preview. No company records, raw visitor IPs, credentials or private source are published.',
+      'Tested main revision a52efee was verified on 6 December 2026 against the live Render demo and read-only Neon demo database (archived historical record at /evidence/resolveops-verification.json). Packaging baseline 23e28a7 adds documentation only; the 82-second narrated AVP and workspace/mobile captures were recorded locally on 8 December 2026 against a temporary PostgreSQL instance. No company records, raw visitor IPs, credentials or private source are published.',
   },
   {
     ...projectIndex.procura,
-    sourceRef: '9e83d7c + uncommitted application changes',
+    sourceRef: `${procuraMeta.baselineShort} + uncommitted application changes`,
     focus: 'Procurement lifecycle · Concurrency controls · Audit consistency',
     ownership:
       'My work connects the React procurement interface to Express policies, validated commands, PostgreSQL transactions, audit writes and authorization/concurrency tests.',
@@ -309,25 +310,24 @@ export const additionalProjects: Project[] = [
         'These are attributed December 5 application and live-demo records, not a fresh execution of the application suites by this portfolio page. The app was deployed from an uncommitted worktree, not a verified public source commit. The live walkthrough did not mutate procurement records.',
     },
     verification: {
-      summary: '168 API tests and 27 live demo checks recorded',
-      scope:
-        '5 December 2026 · Local application tests and separate public-demo verification',
-      record: '/evidence/procura-verification.json',
+      summary: procuraMeta.evidence.verificationSummary,
+      scope: procuraMeta.evidence.verificationScope,
+      record: procuraMeta.evidence.url,
     },
     result:
       'The request, approval, purchasing, receiving, inventory and reporting modules are persisted and connected. Visitors can start a guided Employee session, browse as a read-only Auditor or explore the other ready-made roles without registration.',
     limitations:
-      'The public demo uses shared fictional data: visitors can affect queues and quantities. Administration is read-only; no private visitor workspace or company production certification is claimed. Backup schedules, operational monitoring, distributed abuse controls and client acceptance remain separate work.',
+      'The public demo uses shared fictional data: visitors can affect queues and quantities, there is no public reset button, and account administration is read-only; no per-visitor isolation or company production certification is claimed. The 72-second AVP was captured locally on PostgreSQL 17, whereas tests target PostgreSQL 16 and the hosted Neon demo reports PostgreSQL 18. Bounded 5-seed DSR comparisons are local evidence only.',
     lessons:
       'Conflict, replay and rollback behavior are part of the product experience. A clear recovery path matters as much as a successful form submission, especially when an operation may already have committed.',
     next: 'Keep public examples useful through operator-controlled additive replenishment, and verify operational ownership and recovery requirements before a real company rollout.',
     evidence: [],
     snapshot:
-      'Application evidence dated 5 December 2026: private worktree based on 9e83d7c with uncommitted changes, deployed to the existing public demo. This portfolio publishes a sanitized summary and synthetic captures, not private source or company records.',
+      'Application evidence dated 5 December 2026 (publishedSourceCommitVerified: false): unpublished dirty working tree on packaging baseline 9e83d7c, deployed to dpl_C5TKBgoRVGe6JQYehepkrixcoKTr (archived December 5/6 portfolio record at /evidence/procura-verification.json). The 72-second narrated AVP was captured locally on 8 December 2026 against a temporary PostgreSQL 17 instance; both workspace and mobile screenshots are the preserved 6 December 2026 captures. No private source or company records are published.',
   },
   {
     ...projectIndex.freshkeep,
-    sourceRef: '4677d1d',
+    sourceRef: freshkeepMeta.baselineShort,
     focus: 'Exact quantities · Atomic stock changes · Offline persistence',
     ownership:
       'My work covers the Compose interface, inventory rules, Room transactions, DataStore preferences and isolated device/UI tests.',
@@ -403,14 +403,14 @@ export const additionalProjects: Project[] = [
         'Separate reads and writes can allow concurrent actions to consume more stock than exists.',
       implementation:
         'The repository re-reads a batch within a Room transaction, validates the change and writes stock plus history atomically. A failed event insertion rolls the update back.',
-      verification:
-        'The 17 November report records 4 JVM and 16 physical-device tests. They cover exact quantities, concurrent consumption, rollback, storage reassignment, reopen persistence and isolated Compose workflows.',
+      verification: `The ${freshkeepMeta.evidence.executedDateLabel} report records ${freshkeepMeta.evidence.jvmTestsPassed} JVM unit tests and ${freshkeepMeta.evidence.deviceTestsPassed} instrumentation tests. They cover exact quantities, concurrent consumption, rollback, storage reassignment, reopen persistence and isolated Compose workflows without asserting a blanket tested SHA.`,
       limit:
         'Historical repository evidence reviewed for this case study, not freshly rerun. Synthetic screen-state captures alone do not prove persistence or all physical fold/accessibility behavior.',
     },
     verification: {
-      summary: 'Inventory rules & device test records',
-      scope: 'Repository report · 17 November 2026 · Reviewed 18 November',
+      summary: freshkeepMeta.evidence.verificationSummary,
+      scope: freshkeepMeta.evidence.verificationScope,
+      record: freshkeepMeta.evidence.url,
     },
     result:
       'The offline-first MVP implements manual entry, independent batches, stock changes, date review, storage management and local history.',
@@ -420,7 +420,6 @@ export const additionalProjects: Project[] = [
       'Local-first removes a network dependency, but makes data preservation especially important. Clear units, safe deletion and explicit backup limits matter as much as the inventory screen.',
     next: 'Complete broader accessibility/device checks and release preparation; evaluate backup/restore before expanding into convenience features.',
     evidence: [],
-    snapshot:
-      'Private source snapshot 4677d1d, inspected 18 November 2026. Published captures contain synthetic fixtures only.',
+    snapshot: `Historical native test record dated ${freshkeepMeta.evidence.executedDateLabel} (no blanket tested SHA) associated with private baseline ${freshkeepMeta.baselineShort}; synthetic media walkthrough reflects ${freshkeepMeta.showcaseVersion} (${freshkeepMeta.mediaDateLabel}) and publishes only synthetic fixtures.`,
   },
 ]

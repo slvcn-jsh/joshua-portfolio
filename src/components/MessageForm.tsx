@@ -12,30 +12,54 @@ export function MessageForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>(
     'idle',
   )
+  const [invalidField, setInvalidField] = useState<'email' | 'message' | null>(
+    null,
+  )
+  const [failureCount, setFailureCount] = useState(0)
   const [status, setStatus] = useState('')
   const request = useRef<AbortController | null>(null)
+  const emailInputRef = useRef<HTMLInputElement>(null)
+  const messageInputRef = useRef<HTMLTextAreaElement>(null)
+
   useEffect(() => () => request.current?.abort(), [])
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (request.current) return
     const data = new FormData(event.currentTarget)
     if (String(data.get('_honey') ?? '').trim()) {
+      setInvalidField(null)
       setState('error')
       setStatus('Unable to submit this message.')
       return
     }
+    const trimmedEmail = email.trim()
+    const emailInput = emailInputRef.current
+    if (trimmedEmail && emailInput && !emailInput.validity.valid) {
+      setInvalidField('email')
+      setState('error')
+      setStatus(
+        'Please enter a valid reply email address or leave this field blank.',
+      )
+      emailInput.focus()
+      return
+    }
     if (message.trim().length < 10) {
+      setInvalidField('message')
       setState('error')
       setStatus(
         'Please write at least 10 characters so I can understand your message.',
       )
+      messageInputRef.current?.focus()
       return
     }
+
     const controller = new AbortController()
     request.current = controller
     const timeout = window.setTimeout(() => controller.abort(), 15000)
+    setInvalidField(null)
     setState('sending')
-    setStatus('')
+    setStatus('Sending your message…')
     try {
       const response = await fetch(
         `https://formsubmit.co/ajax/${identity.email}`,
@@ -49,8 +73,8 @@ export function MessageForm() {
           body: JSON.stringify({
             message: message.trim(),
             topic,
-            ...(email.trim()
-              ? { email: email.trim(), _replyto: email.trim() }
+            ...(trimmedEmail
+              ? { email: trimmedEmail, _replyto: trimmedEmail }
               : {}),
             _subject: `Portfolio feedback: ${topic}`,
             _template: 'table',
@@ -73,11 +97,13 @@ export function MessageForm() {
         throw new Error(
           'The message service could not accept your message yet. Your draft is saved here; please try again later.',
         )
+      setFailureCount(0)
       setState('success')
       setStatus(
         'Your message has been submitted. Thank you for taking the time.',
       )
     } catch (error) {
+      setFailureCount((count) => count + 1)
       if (controller.signal.aborted)
         setStatus(
           'We couldn’t confirm submission. Your message is still here; please try again.',
@@ -94,6 +120,7 @@ export function MessageForm() {
       request.current = null
     }
   }
+
   if (state === 'success')
     return (
       <div className="message-success" role="status">
@@ -109,6 +136,8 @@ export function MessageForm() {
             setMessage('')
             setEmail('')
             setStatus('')
+            setInvalidField(null)
+            setFailureCount(0)
             setState('idle')
           }}
         >
@@ -116,11 +145,13 @@ export function MessageForm() {
         </button>
       </div>
     )
+
   return (
     <form
       className="message-form"
       action={`https://formsubmit.co/${identity.email}`}
       method="POST"
+      noValidate
       onSubmit={submit}
       aria-busy={state === 'sending'}
     >
@@ -164,29 +195,52 @@ export function MessageForm() {
           Your email <span className="muted">(optional, for a reply)</span>
         </label>
         <input
+          ref={emailInputRef}
           id={`${id}-email`}
           type="email"
           name="email"
           autoComplete="email"
           maxLength={254}
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          aria-invalid={invalidField === 'email' ? true : undefined}
+          aria-describedby={
+            invalidField === 'email' ? `${id}-status` : undefined
+          }
+          onChange={(event) => {
+            setEmail(event.target.value)
+            if (invalidField === 'email') {
+              setInvalidField(null)
+              setState('idle')
+              setStatus('')
+            }
+          }}
           placeholder="you@example.com"
         />
         <label htmlFor={`${id}-message`}>Your message</label>
         <textarea
+          ref={messageInputRef}
           id={`${id}-message`}
           name="message"
           value={message}
           onChange={(event) => {
             setMessage(event.target.value)
+            if (invalidField === 'message') {
+              setInvalidField(null)
+              setState('idle')
+              setStatus('')
+            }
           }}
           required
           minLength={10}
           maxLength={1500}
           rows={4}
           placeholder="I was exploring your portfolio and…"
-          aria-describedby={state === 'error' ? `${id}-status` : undefined}
+          aria-invalid={invalidField === 'message' ? true : undefined}
+          aria-describedby={
+            state === 'error' && invalidField !== 'email'
+              ? `${id}-status`
+              : undefined
+          }
         />
         <p className="feedback-note">
           Sent privately to Joshua via{' '}
@@ -234,6 +288,14 @@ export function MessageForm() {
       >
         {status}
       </p>
+      {state === 'error' && failureCount >= 2 && (
+        <p className="feedback-recovery small">
+          Still unable to reach the form service?{' '}
+          <a href={`mailto:${identity.email}`} className="text-link">
+            Send via email instead <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </p>
+      )}
     </form>
   )
 }

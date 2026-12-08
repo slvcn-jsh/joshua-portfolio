@@ -6,7 +6,14 @@ import refresh from 'eslint-plugin-react-refresh'
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**', 'output/**', '.playwright-cli/**'],
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'output/**',
+      '.playwright-cli/**',
+      // Archived Phase 2 independent-review execution harness; preserved verbatim as immutable evidence.
+      'docs/portfolio-v2-phase2-review/h01-final-verification/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

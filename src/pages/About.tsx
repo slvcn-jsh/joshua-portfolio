@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { availability } from '../content/site'
 import { PageIntro } from '../components/Layout'
 
 export function About() {
@@ -15,59 +16,93 @@ export function About() {
     <div className="container page-bottom">
       <PageIntro title="About me">
         <p>
-          My development interests span mobile and web applications, backend
-          services and reliable data. I’m working toward a career in software
-          engineering.
+          Fourth-year Computer Science student at FEU Institute of Technology
+          focused on native Android, TypeScript web interfaces and reliable
+          backend persistence.
         </p>
       </PageIntro>
       <div className="about-layout">
         <div className="about-prose">
-          <section>
-            <h2>Application development</h2>
+          <section aria-labelledby="about-philosophy">
+            <h2 id="about-philosophy">Engineering philosophy</h2>
             <p>
-              I’m the sole developer of PCOSina and Barion, working across the
-              interface, local storage and supporting backend services with AI
-              coding assistance. FocusLoop and FreshKeep extend my native
-              Android work; ResolveOps and Procura bring that attention to data
-              and workflow correctness into React and TypeScript web systems.
+              I design around the user’s next concrete action and keep core
+              day-to-day workflows independent of optional remote services. In
+              PCOSina, reading a saved weekly meal plan works without new server
+              generation; in Barion, reviewing SQLite FSRS flashcards stays
+              available even when an AI gateway is unconfigured.
+            </p>
+            <p>
+              Across multi-user web applications (ResolveOps and Procura), I
+              treat the server as the authority for role scope, state changes
+              and transaction boundaries rather than relying on hidden UI
+              controls, and document verified checks alongside current limits.
             </p>
           </section>
-          <section>
-            <h2>How I approach the work</h2>
-            <p>
-              I start with the user’s next action and the data it needs. In
-              PCOSina, viewing a saved meal plan is separate from generating a
-              new one. In Barion, reviewing saved cards is separate from
-              requesting AI-generated candidates.
-            </p>
-            <p>
-              I use that separation to keep everyday tasks independent of
-              optional services. The case studies show the implementation,
-              focused checks and limits—not just the intended behavior.
-            </p>
+          <section aria-labelledby="about-ownership">
+            <h2 id="about-ownership">
+              Individual work, research collaboration &amp; AI tooling
+            </h2>
+            <dl className="attribution-list">
+              <div>
+                <dt>Individual software engineering</dt>
+                <dd>
+                  Sole developer for Barion interfaces, local SQLite storage and
+                  optional Python gateway, with individual engineering work
+                  across FocusLoop, FreshKeep, ResolveOps and Procura.
+                </dd>
+              </div>
+              <div>
+                <dt>Collaborative academic research &amp; team events</dt>
+                <dd>
+                  PCOSina was developed by Team Quadrant (Larraine Carmelite R.
+                  Geronimo, Janelle P. Facto, Hanna P. Libut and Joshua E.
+                  Salvacion) as academic capstone research at FEU Institute of
+                  Technology; exact individual PCOSina software responsibilities
+                  await owner confirmation, and academic capstone recognition
+                  remains pending approved evidence. Also includes team
+                  participation in campus design jams and hackathons.
+                </dd>
+              </div>
+              <div>
+                <dt>AI-assisted development workflow</dt>
+                <dd>
+                  I use AI coding and verification assistants (including Orca,
+                  Codex and Antigravity) to accelerate implementation and
+                  review, while owning architecture decisions, debugging and
+                  test verification.
+                </dd>
+              </div>
+            </dl>
           </section>
           <nav
             className="background-links"
             aria-label="More about my background"
           >
             <a className="text-link" href="/achievements">
-              Achievements & activities{' '}
+              Achievements &amp; activities{' '}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a className="text-link" href="/certifications">
-              Certification documents{' '}
-              <ArrowRight size={16} aria-hidden="true" />
+              Certifications <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="text-link" href="/projects">
+              Case studies <ArrowRight size={16} aria-hidden="true" />
             </a>
           </nav>
-          <section>
-            <h2>What’s next</h2>
+          <section aria-labelledby="about-direction">
+            <h2 id="about-direction">Professional direction</h2>
             <p>
-              I’m pursuing software engineering internship opportunities where I
-              can contribute to application development, learn from an
-              experienced team and strengthen my engineering practice.
+              <strong className="about-availability-inline">
+                {availability.label}:
+              </strong>{' '}
+              {availability.detail} I am looking to contribute to production
+              application teams, learn established code-review practices and
+              grow across mobile, web and backend engineering.
             </p>
             <a className="text-link" href="/contact">
-              Start a conversation <ArrowUpRight size={16} aria-hidden="true" />
+              Contact &amp; availability{' '}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </section>
         </div>
@@ -100,9 +135,14 @@ export function About() {
             <span>Fourth-year student</span>
             <span>August 2023 – Present</span>
           </div>
-          <a className="text-link" href="/resume">
-            View resume <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          <div className="education-actions">
+            <a className="text-link" href="/resume">
+              View resume <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="text-link" href="/skills">
+              Technical skills <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </div>
     </div>

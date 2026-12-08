@@ -44,36 +44,6 @@
       "sha256": "74dd28342506a1b3b58a8adb9f75c0f1d94cbe40dc740def8b5998d90fedf4c5"
     },
     {
-      "path": "/images/projects/resolveops-queue.webp",
-      "project": "resolveops",
-      "source": "tests/e2e/visual.spec.ts-snapshots/S10-1440-chromium-win32.png",
-      "context": "Fictional React UI preview; not the authenticated workspace. SLA values are illustrative.",
-      "width": 1440,
-      "height": 900,
-      "bytes": 92884,
-      "sha256": "30e6313087c39631898f56a22e2a26e6537334e2aa1ecfb4dafd4f930c4ee4e6"
-    },
-    {
-      "path": "/images/projects/procura-approval.webp",
-      "project": "procura",
-      "source": "output/playwright/live/approved-desktop.png",
-      "context": "Persisted approval in an isolated browser-test database; synthetic accounts and request. Downstream modules are not implemented.",
-      "width": 1440,
-      "height": 1590,
-      "bytes": 94452,
-      "sha256": "3532c60f6e8a4e648f297c2ecff1110b9cd858224c2520642565c98b93f0d1dd"
-    },
-    {
-      "path": "/images/projects/procura-mobile.webp",
-      "project": "procura",
-      "source": "output/playwright/live/approved-mobile.png",
-      "context": "Same isolated persisted approval flow at mobile width.",
-      "width": 390,
-      "height": 2222,
-      "bytes": 60312,
-      "sha256": "bcf296e61925570a0aaa64454ab75fad77b1cc70f922a9e3552ace83e7656cb8"
-    },
-    {
       "path": "/brands/procura.svg",
       "project": "procura",
       "source": "apps/web/public/favicon.svg",

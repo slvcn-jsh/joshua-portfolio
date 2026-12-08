@@ -53,7 +53,9 @@
       })),
     )
     if (collectionViolations.length)
-      throw new Error('Collection a11y: ' + JSON.stringify(collectionViolations))
+      throw new Error(
+        'Collection a11y: ' + JSON.stringify(collectionViolations),
+      )
     if (width === 390 || width === 1440)
       await page.screenshot({
         path: `output/playwright/collection-${width}.png`,
@@ -62,6 +64,7 @@
     for (const slug of slugs) {
       await page.goto(origin + '/projects/' + slug)
       await page.locator('html[data-enhanced]').waitFor()
+      await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
       if ((await page.locator('.system-sequence .system-node').count()) !== 3)
         throw new Error('Architecture missing for ' + slug)
       if (
@@ -72,6 +75,7 @@
         throw new Error('Private source link leaked')
       if ((await page.locator('.private-source-note').count()) !== 1)
         throw new Error('Private-source disclosure missing')
+      await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       const sharedShowcase = ['focusloop', 'freshkeep'].includes(slug)
       const captures = page.locator(
         sharedShowcase ? '.case-opening-capture' : '.gallery-capture',

@@ -55,6 +55,8 @@
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(`${origin}/projects/focusloop`)
+    await page.locator('html[data-enhanced]').waitFor()
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
       .getByRole('heading', {
         name: 'Try the intention → session → reflection flow',
@@ -106,6 +108,116 @@
     if ((await page.evaluate(() => window.focusLoopPolicyViolations)).length)
       throw new Error('CSP violation on case page')
   }
+
+  // Verify case-study Reset preview restores mutated intention state and announces status.
+  phase = 'case-reset'
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`${origin}/projects/focusloop#product`)
+  await page.locator('html[data-enhanced]').waitFor()
+  const casePanel = page.locator('.focusloop-preview')
+  const caseFrame = page.frameLocator('.focusloop-preview iframe')
+  await caseFrame.getByRole('button', { name: 'Create an intention →' }).click()
+  await caseFrame.getByLabel('I want to…').fill('ResetCheckIntention')
+  await casePanel.getByRole('button', { name: 'Reset preview' }).click()
+  await casePanel
+    .locator('[role="status"]')
+    .filter({ hasText: 'FocusLoop preview reset to sample state.' })
+    .waitFor({ state: 'attached' })
+  await caseFrame
+    .getByRole('button', { name: 'Create an intention →' })
+    .waitFor()
+
+  // Verify verbatim HTML transcript link, 8 narration chapters, chapter navigation, zero CSP violations, and verification record.
+  phase = 'transcript-and-evidence'
+  await page.locator('.focusloop-video-disclosure > summary').click()
+  const transcriptLink = casePanel.getByRole('link', {
+    name: 'Read the verbatim transcript',
+    exact: true,
+  })
+  await transcriptLink.waitFor({ state: 'visible' })
+  const transcriptHref = await transcriptLink.getAttribute('href')
+  if (transcriptHref !== '/demos/focusloop/media/transcript.html')
+    throw new Error(`Unexpected transcript link href: ${transcriptHref}`)
+  await page.goto(`${origin}${transcriptHref}`)
+  await page
+    .getByRole('heading', {
+      name: 'FocusLoop walkthrough transcript',
+      exact: true,
+    })
+    .waitFor()
+  await page
+    .locator('a[href="/demos/focusloop/index.html#walkthrough"]')
+    .waitFor()
+  await page
+    .locator('a[href="/demos/focusloop/media/walkthrough.vtt"]')
+    .waitFor()
+  if ((await page.locator('[data-narration]').count()) !== 8)
+    throw new Error('Expected 8 verbatim narration sections in transcript.html')
+  await page.getByRole('link', { name: /01:16 — Small choices/ }).click()
+  if (
+    await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)
+  )
+    throw new Error('FocusLoop transcript overflow')
+  if ((await page.evaluate(() => window.focusLoopPolicyViolations)).length)
+    throw new Error('CSP violation on FocusLoop transcript')
+
+  const evResponse = await page.request.get(
+    `${origin}/evidence/focusloop-verification.json`,
+  )
+  if (!evResponse.ok())
+    throw new Error('FocusLoop verification evidence unavailable')
+  const evText = await evResponse.text()
+  if (/github\.com\/slvcn-jsh\/focusloop/i.test(evText))
+    throw new Error('Private FocusLoop repo URL leaked in evidence JSON')
+  const evJson = JSON.parse(evText)
+  if (
+    evJson.historicalNative?.jvm?.passed !== 36 ||
+    evJson.historicalNative?.instrumentation?.passed !== 26 ||
+    evJson.historicalNative?.testedRevision?.slice(0, 7) !== '6ce5755'
+  )
+    throw new Error('Unexpected FocusLoop historical verification values')
+
+  // Verify FocusLoop Quick Explore Overview -> Watch (transcript + VTT cues) -> Try (Reset preview).
+  phase = 'quick-explore'
+  await page.goto(`${origin}/projects`)
+  await page.locator('html[data-enhanced]').waitFor()
+  const trigger = page.getByRole('button', {
+    name: 'Quick explore FocusLoop',
+    exact: true,
+  })
+  await trigger.click()
+  const dialog = page.locator('.quick-explore-dialog[open]')
+  await dialog.waitFor()
+  await dialog.locator('.qe-provenance').waitFor()
+  if (
+    !(await dialog.innerText()).includes('6ce5755') ||
+    !(await dialog.innerText()).includes(
+      'Unavailable / not separately verified',
+    )
+  )
+    throw new Error('FocusLoop Quick Explore Overview missing tested revision')
+  await dialog.getByRole('tab', { name: 'Watch', exact: true }).click()
+  const qeTranscriptHref = await dialog
+    .getByRole('link', { name: /Read verbatim transcript/ })
+    .getAttribute('href')
+  if (qeTranscriptHref !== '/demos/focusloop/media/transcript.html')
+    throw new Error(
+      `Unexpected Quick Explore transcript href: ${qeTranscriptHref}`,
+    )
+  await dialog.getByRole('tab', { name: 'Try', exact: true }).click()
+  const qeFrame = page.frameLocator('iframe.quick-explore-frame')
+  await qeFrame.getByRole('button', { name: 'Create an intention →' }).click()
+  await dialog.getByRole('button', { name: 'Reset preview' }).click()
+  await dialog
+    .locator('.qe-status-note[role="status"]')
+    .filter({ hasText: 'FocusLoop preview reset to initial sample state.' })
+    .waitFor()
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'detached' })
+
+  await page.goto(`${origin}/projects/focusloop`)
+  await page.locator('html[data-enhanced]').waitFor()
+  await page.getByRole('tab', { name: 'Experience', exact: true }).click()
   await page.setViewportSize({ width: 390, height: 844 })
   phase = 'open-demo'
   const [demoPage] = await Promise.all([
@@ -194,6 +306,9 @@
   return {
     caseViewports: [320, 390, 768, 1440],
     video: 'plays with English captions',
+    transcript: 'verbatim 8-chapter HTML transcript verified',
+    evidence: 'sanitized historical verification JSON verified',
+    quickExplore: 'Overview, Watch, and Try Reset preview verified',
     demo: 'complete same-origin browser journey',
     policy: live
       ? 'actual production CSP, no response interception'

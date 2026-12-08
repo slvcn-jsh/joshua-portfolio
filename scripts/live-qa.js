@@ -74,9 +74,9 @@ async (page) => {
         } else {
           const panel = page.locator('.pcosina-preview')
           if (await panel.locator('.android-showcase-tasks li').count() !== 3 || await panel.locator('video[controls]').count() !== 1) throw new Error('Live PCOSina shared showcase incomplete')
-          const overview = await panel.getByRole('link', { name: 'Read the written overview', exact: true }).getAttribute('href')
+          const overview = await panel.getByRole('link', { name: 'Read the narration transcript', exact: true }).getAttribute('href')
           const response = await page.request.get(origin + overview)
-          if (response.status() !== 200 || !(await response.text()).includes('Written overview, not a verbatim transcript.')) throw new Error('Live PCOSina written alternative unavailable')
+          if (response.status() !== 200 || !(await response.text()).includes('PCOSina project AVP: narration transcript')) throw new Error('Live PCOSina narration transcript unavailable')
         }
         const capture = page.locator(pcosina ? '.case-opening-capture' : '.capture-link')
         await capture.click()
@@ -84,7 +84,7 @@ async (page) => {
         await page.keyboard.press('Escape')
         await page.locator('dialog[open]').waitFor({ state: 'detached' })
         if (!await capture.evaluate(el => el === document.activeElement)) throw new Error('Focus restoration failed')
-        if (!await page.getByRole('heading', { name: 'Sole developer', exact: true }).isVisible()) throw new Error('Ownership missing')
+        if (!await page.getByRole('heading', { name: pcosina ? 'Development work' : 'Sole developer', exact: true }).isVisible()) throw new Error('Ownership missing')
         const record = await page.request.get(origin + '/evidence/' + (pcosina ? 'pcosina-preview' : 'barion') + '-verification.json')
         if (record.status() !== 200) throw new Error('Verification record unavailable')
         const evidence = await record.json()

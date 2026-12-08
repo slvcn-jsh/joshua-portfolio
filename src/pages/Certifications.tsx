@@ -1,4 +1,4 @@
-import { Download, Expand } from 'lucide-react'
+import { ArrowRight, Download, Expand } from 'lucide-react'
 import { PageIntro, ExternalLink } from '../components/Layout'
 import { ImageViewer } from '../components/ImageViewer'
 import { certificates } from '../content/certificates'
@@ -8,8 +8,8 @@ export function Certifications() {
     <div className="container page-bottom">
       <PageIntro title="Certifications">
         <p>
-          Credentials in programming and enterprise technology, with the
-          original documents available to inspect.
+          Credentials in programming and enterprise technology with verified
+          issuance details. Previews enlarge and original PDFs open on demand.
         </p>
       </PageIntro>
       <div className="certificate-list">
@@ -24,11 +24,22 @@ export function Certifications() {
           return (
             <article className="certificate" key={certificate.slug} data-reveal>
               <div className="certificate-copy">
-                <p className="eyebrow">{certificate.category}</p>
+                <div className="certificate-head-row">
+                  <p className="eyebrow">
+                    {certificate.credentialType} · {certificate.category}
+                  </p>
+                  <span className="certificate-validity-pill">
+                    {certificate.validityShort}
+                  </span>
+                </div>
                 <h2>{certificate.title}</h2>
                 <p className="certificate-issuer">{certificate.issuer}</p>
                 <p className="muted">{certificate.description}</p>
                 <dl className="certificate-facts">
+                  <div>
+                    <dt>Credential type</dt>
+                    <dd>{certificate.credentialType}</dd>
+                  </div>
                   <div>
                     <dt>Issued</dt>
                     <dd>{certificate.issued}</dd>
@@ -55,10 +66,10 @@ export function Certifications() {
                   <ExternalLink href={`/certificates/${certificate.slug}.pdf`}>
                     Open original PDF
                   </ExternalLink>
+                  <ExternalLink href={certificate.verification}>
+                    {certificate.verificationLabel}
+                  </ExternalLink>
                 </div>
-                <ExternalLink href={certificate.verification}>
-                  {certificate.verificationLabel}
-                </ExternalLink>
               </div>
               <figure className="certificate-preview">
                 <ImageViewer
@@ -78,13 +89,22 @@ export function Certifications() {
                   </span>
                 </ImageViewer>
                 <figcaption>
-                  Preview of the original document. Download the PDF for full
-                  detail.
+                  Original document preview. Select to inspect or download the
+                  PDF.
                 </figcaption>
               </figure>
             </article>
           )
         })}
+      </div>
+      <div className="page-end-link">
+        <a className="text-link" href="/skills">
+          Technical skills <ArrowRight size={16} aria-hidden="true" />
+        </a>
+        <a className="text-link" href="/achievements">
+          Achievements &amp; activities{' '}
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
       </div>
     </div>
   )

@@ -48,13 +48,16 @@
   border-top: 1px solid var(--color-line);
 }
 
-.barion-showcase .barion-avp-layout {
+:is(.barion-showcase, .resolveops-showcase, .procura-showcase)
+  .barion-avp-layout {
   grid-template-columns: 1fr;
   gap: 1.25rem;
   padding-bottom: 1.5rem;
 }
 
-.barion-showcase .barion-avp-layout video {
+:is(.barion-showcase, .resolveops-showcase, .procura-showcase)
+  .barion-avp-layout
+  video {
   width: 100%;
   max-width: 100%;
   height: auto;

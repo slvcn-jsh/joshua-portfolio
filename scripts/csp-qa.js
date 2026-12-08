@@ -36,6 +36,8 @@ async (page, configuration) => {
     })
     for (const slug of ['pcosina', 'barion']) {
       await secure.goto('http://127.0.0.1:4173/projects/' + slug)
+      await secure.locator('html[data-enhanced]').waitFor()
+      await secure.getByRole('tab', { name: 'Experience', exact: true }).click()
       if (slug === 'barion') {
         await secure.locator('.annotation-controls button').nth(1).click()
         const width = await secure
@@ -47,13 +49,14 @@ async (page, configuration) => {
         const background = await panel.evaluate((el) => getComputedStyle(el).backgroundColor)
         if (background !== 'rgb(255, 246, 248)')
           throw new Error('Shared PCOSina showcase theme blocked')
-        const overview = await panel.getByRole('link', { name: 'Read the written overview', exact: true }).getAttribute('href')
+        const overview = await panel.getByRole('link', { name: 'Read the narration transcript', exact: true }).getAttribute('href')
         if (overview !== '/demos/pcosina/transcript.html')
-          throw new Error('Shared PCOSina written alternative missing')
+          throw new Error('Shared PCOSina narration transcript missing')
       }
       await secure.locator(slug === 'pcosina' ? '.case-opening-capture' : '.capture-link').click()
       await secure.getByRole('dialog').waitFor()
       await secure.getByRole('button', { name: 'Close image' }).click()
+      await secure.getByRole('tab', { name: 'Engineering', exact: true }).click()
       await secure.locator('.scenario-disclosure > summary').click()
       await secure.locator('.scenario-controls button').nth(1).click()
       const violations = await secure.evaluate(() => window.policyViolations)
@@ -73,7 +76,6 @@ async (page, configuration) => {
     await secure.getByRole('button', { name: 'Switch to night theme' }).click()
     await secure.locator('html[data-theme="dark"]').waitFor()
     await secure.keyboard.press('Escape')
-    await secure.getByRole('button', { name: 'Procura', exact: true }).click()
     await secure.locator('#showcase-procura .showcase-capture').click()
     await secure.getByRole('button', { name: 'Close image' }).click()
     await secure.getByRole('button', { name: 'Leave a thought' }).click()

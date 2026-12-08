@@ -4,3 +4,50 @@ public/brands/*.svg text eol=lf
 public/demos/focusloop/** -text
 public/demos/freshkeep/** -text
 public/demos/barion/** -text
+# Preserved historical verification evidence (immutable CRLF bytes across Windows/Linux checkouts).
+public/evidence/barion-verification.json -text
+public/evidence/pcosina-verification.json -text
+public/evidence/resolveops-verification.json -text
+public/evidence/procura-verification.json -text
+public/images/barion-current-home.webp -text
+public/images/barion-current-source.webp -text
+# Canonical Barion consumer-generated JSON outputs stay deterministic LF across checkouts.
+src/content/generated/barion-showcase.json text eol=lf
+docs/barion-avp-manifest.json text eol=lf
+docs/barion-package-import.json text eol=lf
+# Canonical FreshKeep assets and consumer-generated JSON outputs stay byte-stable across checkouts.
+public/evidence/freshkeep-verification.json text eol=lf
+public/images/projects/freshkeep-inventory.webp -text
+public/images/projects/freshkeep-batches.webp -text
+src/content/generated/freshkeep-showcase.json text eol=lf
+docs/freshkeep-showcase-manifest.json text eol=lf
+docs/freshkeep-package-import.json text eol=lf
+# Canonical FocusLoop assets and consumer-generated JSON outputs stay byte-stable across checkouts.
+public/evidence/focusloop-verification.json text eol=lf
+public/images/projects/focusloop-home.webp -text
+public/images/projects/focusloop-session.webp -text
+src/content/generated/focusloop-showcase.json text eol=lf
+src/content/focusloop-milestone.json text eol=lf
+docs/focusloop-showcase-manifest.json text eol=lf
+docs/focusloop-package-import.json text eol=lf
+# Canonical PCOSina assets and consumer-generated JSON outputs stay byte-stable across checkouts.
+public/demos/pcosina/** -text
+public/evidence/pcosina-preview-verification.json text eol=lf
+public/images/pcosina-plan.webp -text
+public/images/pcosina-grocery.webp -text
+src/content/generated/pcosina-showcase.json text eol=lf
+docs/pcosina-package-import.json text eol=lf
+# Canonical ResolveOps assets and consumer-generated JSON outputs stay byte-stable across checkouts.
+public/demos/resolveops/** -text
+public/evidence/resolveops-showcase-verification.json text eol=lf
+public/images/resolveops-current-workspace.webp -text
+public/images/resolveops-current-mobile.webp -text
+src/content/generated/resolveops-showcase.json text eol=lf
+docs/resolveops-package-import.json text eol=lf
+# Canonical Procura assets and consumer-generated JSON outputs stay byte-stable across checkouts.
+public/demos/procura/** -text
+public/evidence/procura-showcase-verification.json text eol=lf
+public/images/projects/procura-workspace.webp -text
+public/images/projects/procura-demo-mobile.webp -text
+src/content/generated/procura-showcase.json text eol=lf
+docs/procura-package-import.json text eol=lf

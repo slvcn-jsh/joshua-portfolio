@@ -1,15 +1,15 @@
-import milestone from '../content/focusloop-milestone.json'
+import { focusloopMeta } from '../content/focusloop-metadata'
 import { AndroidProjectShowcase } from './AndroidProjectShowcase'
 
-const base = '/demos/focusloop'
-
 /** A separate simulation, intentionally not ProjectRecording's native/live claims. */
-export function FocusLoopShowcase() {
+export function FocusLoopShowcase({ active = true }: { active?: boolean }) {
   return (
     <AndroidProjectShowcase
       id="focusloop"
       name="FocusLoop"
       theme="focusloop"
+      active={active}
+      resetSupported={focusloopMeta.demo.resetSupported}
       eyebrow="In development · Interactive preview"
       title="Try the intention → session → reflection flow"
       description="Create an intention, pause or extend a session, then reflect or skip. This is a separate browser simulation with sample data. No APK, account, or access to your device is needed."
@@ -29,15 +29,18 @@ export function FocusLoopShowcase() {
         },
       ]}
       note="Separate browser simulation with sample data. Demo records clear on reset or reload. Native permissions, Room persistence and background reminders are outside this preview."
-      version={`Android reference ${milestone.nativeVersion} · Showcase updated ${milestone.updated} · Snapshot ${milestone.sourceCommit.slice(0, 7)}.`}
+      version={`Android reference ${focusloopMeta.androidVersion} · Showcase updated ${focusloopMeta.previewUpdated} · Snapshot ${focusloopMeta.mediaShort}.`}
       embed={{
-        src: `${base}/demo.html`,
-        title: 'FocusLoop interactive browser simulation with sample data',
-        height: 800,
+        src: focusloopMeta.demo.embedUrl,
+        title: focusloopMeta.demo.embedTitle,
+        height: focusloopMeta.demo.embedHeight,
       }}
-      fullView={{ href: `${base}/demo.html`, label: 'Try browser simulation' }}
+      fullView={{
+        href: focusloopMeta.demo.fullViewUrl,
+        label: 'Try browser simulation',
+      }}
       secondaryLink={{
-        href: `${base}/index.html`,
+        href: focusloopMeta.demo.overviewUrl,
         label: 'Explore the project preview',
       }}
       video={{
@@ -45,12 +48,17 @@ export function FocusLoopShowcase() {
         description:
           'Representative native Compose test captures with synthetic data and local synthetic narration. These independent fixture screens are not a continuous live interaction recording. Original test banners remain visible. No private usage records or behavioral-effectiveness claim.',
         label: 'FocusLoop native screen walkthrough with synthetic test data',
-        src: `${base}/media/walkthrough.mp4`,
-        poster: `${base}/media/walkthrough-poster.jpg`,
-        captionsSrc: `${base}/media/walkthrough.vtt`,
+        src: focusloopMeta.avp.src,
+        poster: focusloopMeta.avp.poster,
+        width: 1280,
+        height: 720,
+        captionsSrc: focusloopMeta.avp.vttSrc,
         captionsDefault: true,
         collapsible: true,
-        summary: 'Watch the native screen walkthrough · 86 seconds',
+        summary: `Watch the native screen walkthrough · ${focusloopMeta.avp.durationSecondsRounded} seconds`,
+        transcriptHref: focusloopMeta.avp.transcriptHref,
+        transcriptLabel: 'Read the verbatim transcript',
+        inlineTranscriptLabel: 'Read the walkthrough summary',
         transcript: (
           <ol>
             <li>
@@ -73,8 +81,8 @@ export function FocusLoopShowcase() {
           </ol>
         ),
         download: {
-          href: `${base}/media/walkthrough.mp4`,
-          label: 'Download walkthrough (MP4, 1.62 MB)',
+          href: focusloopMeta.avp.src,
+          label: focusloopMeta.avp.downloadLabel,
         },
       }}
     />

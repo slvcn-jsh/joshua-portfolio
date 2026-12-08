@@ -1,110 +1,349 @@
 {
-  "title": "PCOSina project presentation",
-  "preparedAtUtc": "2026-12-06T04:51:34.995040+00:00",
-  "source": {
-    "fileName": "PCOSINA_AVP_FINAL_MASTER_4K_CAPTIONED.mp4",
-    "bytes": 153203606,
-    "sha256": "e2d3bd79e440bccd379307e24c5da89d70ca5017c30a63249d8c42c3b5068b35",
-    "durationSeconds": 160.0,
-    "video": {
-      "codec": "h264",
-      "width": 3840,
-      "height": 2160,
-      "frameRate": "30/1",
-      "pixelFormat": "yuv420p"
-    },
-    "audio": {
-      "codec": "aac",
-      "sampleRateHz": 48000,
-      "channels": 2
-    },
-    "subtitleStreamCount": 0
+  "accessibility": {
+    "fullSoundAuditCompleted": false,
+    "independentListeningReviewed": false,
+    "narration": {
+      "cues": [
+        {
+          "end": 5.28,
+          "start": 0.0,
+          "text": "Meal planning with PCOS sounds simple until one week has to fit real life."
+        },
+        {
+          "end": 12.72,
+          "start": 5.28,
+          "text": "Budget, time, restrictions, goals, and what is already at home all compete for the same seven days."
+        },
+        {
+          "end": 15.92,
+          "start": 12.72,
+          "text": "A low-cost meal may take too long to prepare."
+        },
+        {
+          "end": 18.48,
+          "start": 15.92,
+          "text": "A quick option may not fit the budget."
+        },
+        {
+          "end": 19.988,
+          "start": 18.48,
+          "text": "Choosing meals separately,"
+        },
+        {
+          "end": 24.428,
+          "start": 19.988,
+          "text": "does not automatically coordinate the whole week."
+        },
+        {
+          "end": 27.888,
+          "start": 24.428,
+          "text": "That is the problem PCOSina is built to organize."
+        },
+        {
+          "end": 30.268,
+          "start": 27.888,
+          "text": "One process for the whole week."
+        },
+        {
+          "end": 35.548,
+          "start": 30.268,
+          "text": "PCOSina starts with Mina's real planning context, her budget, available cooking time,"
+        },
+        {
+          "end": 39.978,
+          "start": 35.548,
+          "text": "dietary restrictions, goals, and pantry information."
+        },
+        {
+          "end": 42.298,
+          "start": 39.978,
+          "text": "Instead of treating these as separate choices,"
+        },
+        {
+          "end": 46.098,
+          "start": 42.298,
+          "text": "it brings them together as the inputs for one weekly plan."
+        },
+        {
+          "end": 50.098,
+          "start": 46.098,
+          "text": "Together, those details become one shared planning brief."
+        },
+        {
+          "end": 52.578,
+          "start": 50.098,
+          "text": "Then those inputs become structure."
+        },
+        {
+          "end": 55.018,
+          "start": 52.578,
+          "text": "Seven days, breakfast, lunch, and dinner,"
+        },
+        {
+          "end": 59.658,
+          "start": 55.018,
+          "text": "21 coordinated meal slots designed to work as one week."
+        },
+        {
+          "end": 62.287,
+          "start": 59.967,
+          "text": "Now the result becomes usable."
+        },
+        {
+          "end": 66.967,
+          "start": 62.287,
+          "text": "Mina can see the whole week, three meal slots per day."
+        },
+        {
+          "end": 69.767,
+          "start": 66.967,
+          "text": "From there, she can focus on one day,"
+        },
+        {
+          "end": 72.867,
+          "start": 69.767,
+          "text": "with breakfast, lunch, and dinner in view."
+        },
+        {
+          "end": 75.367,
+          "start": 72.867,
+          "text": "Open a planned meal to see its recipe,"
+        },
+        {
+          "end": 78.167,
+          "start": 75.367,
+          "text": "the ingredients it needs, and how to prepare it."
+        },
+        {
+          "end": 85.556,
+          "start": 79.956,
+          "text": "Before shopping, check pantry quantities, not just ingredient names."
+        },
+        {
+          "end": 90.836,
+          "start": 85.556,
+          "text": "The grocery list then guides what still needs buying."
+        },
+        {
+          "end": 94.756,
+          "start": 90.836,
+          "text": "That guidance leaves the screen and becomes real action."
+        },
+        {
+          "end": 98.236,
+          "start": 94.756,
+          "text": "Mina buys the remaining ingredients at the palengke."
+        },
+        {
+          "end": 99.946,
+          "start": 98.236,
+          "text": "Then comes home and prepares the meal."
+        },
+        {
+          "end": 105.226,
+          "start": 99.946,
+          "text": "The plan is no longer just a calendar. It is something she can actually follow."
+        },
+        {
+          "end": 109.866,
+          "start": 105.226,
+          "text": "The workflow continues after planning. Meals are logged as the week happens,"
+        },
+        {
+          "end": 115.946,
+          "start": 109.866,
+          "text": "progress becomes visible, and weekly review asks what worked and what did not."
+        },
+        {
+          "end": 119.826,
+          "start": 115.946,
+          "text": "Too expensive? That is useful feedback."
+        },
+        {
+          "end": 122.935,
+          "start": 119.935,
+          "text": "It can make budget a priority for the next plan."
+        },
+        {
+          "end": 128.935,
+          "start": 124.435,
+          "text": "Plan, Live, Reflect, Adjust, then Plan again."
+        },
+        {
+          "end": 131.935,
+          "start": 128.935,
+          "text": "Hard rules remove options that violate restrictions."
+        },
+        {
+          "end": 134.935,
+          "start": 131.935,
+          "text": "Machine learning may rank the remaining candidates."
+        },
+        {
+          "end": 138.935,
+          "start": 134.935,
+          "text": "CP-SAT optimization builds the coordinated weekly plan."
+        },
+        {
+          "end": 141.9,
+          "start": 139.2,
+          "text": "The week leads to recipes and shopping."
+        },
+        {
+          "end": 144.964,
+          "start": 141.964,
+          "text": "Real-life meals lead to progress and reflection."
+        },
+        {
+          "end": 148.164,
+          "start": 146.084,
+          "text": "So PCOSina connects the whole week"
+        },
+        {
+          "end": 149.724,
+          "start": 148.164,
+          "text": "into one practical process,"
+        },
+        {
+          "end": 152.244,
+          "start": 149.724,
+          "text": "helping the plan fit the life Mina is already living."
+        }
+      ],
+      "durationSeconds": 160,
+      "kind": "verbatim-narration",
+      "language": "en",
+      "mediaSha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3",
+      "method": "Local FFmpeg whisper.cpp base.en speech transcription of retained AAC; text compared with burned-in captions across the film; corrected names, palengke and a false recognition near 139 seconds. Queue-boundary overlaps removed. No voice or video regeneration.",
+      "reviewLimits": [
+        "No independent human listening or assistive-technology certification.",
+        "Timing is speech-recognition alignment checked against captioned frames, not original author cue data.",
+        "Narration only; no exhaustive non-speech sound audit or audio-description certification."
+      ],
+      "schemaVersion": 1
+    }
   },
-  "video": {
-    "url": "/demos/pcosina/media/pcosina-avp.mp4",
-    "bytes": 22880746,
-    "sha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3",
-    "fastStart": true,
-    "durationSeconds": 160.0,
-    "video": {
-      "codec": "h264",
-      "width": 1920,
-      "height": 1080,
-      "frameRate": "30/1",
-      "pixelFormat": "yuv420p"
+  "avp": {
+    "captions": {
+      "isVerbatimTranscript": true,
+      "mode": "webvtt-and-burned-in",
+      "scope": "narration; independent listening and sound audit pending",
+      "transcriptHref": "/demos/pcosina/transcript.html",
+      "vttSrc": "/demos/pcosina/media/walkthrough.vtt"
     },
-    "audio": {
-      "codec": "aac",
-      "sampleRateHz": 48000,
-      "channels": 2
-    },
-    "subtitleStreamCount": 0
-  },
-  "poster": {
-    "url": "/demos/pcosina/media/poster.jpg",
-    "sourceTimeSeconds": 64,
-    "width": 1920,
+    "durationSeconds": 160,
     "height": 1080,
-    "bytes": 170708,
-    "sha256": "481d96b59aef83587b94ae8116d9ec08ab35ad0d2d96ec7450754caf1b6ea86a"
+    "kind": "historical-edited-project-presentation",
+    "poster": "/demos/pcosina/media/poster.jpg",
+    "src": "/demos/pcosina/media/pcosina-avp.mp4",
+    "status": "approved-retained",
+    "width": 1920
   },
-  "captions": {
-    "burnedIn": true,
-    "verification": "Visible in sampled source and derivative frames",
-    "separateTrackAvailable": false,
-    "vttUrl": null
-  },
-  "audioVerification": {
-    "method": "Original AAC stream copied without re-encoding; encoded audio packet SHA256 compared",
-    "sourcePacketSha256": "9f585b3231b4326d07233793d679b2535f87a0ab73fbaab61accb05486bb6c12",
-    "outputPacketSha256": "9f585b3231b4326d07233793d679b2535f87a0ab73fbaab61accb05486bb6c12",
-    "match": true,
-    "spokenContentTranscribed": false
-  },
-  "writtenOverview": {
-    "url": "/demos/pcosina/transcript.html",
-    "kind": "written-overview",
-    "isVerbatimTranscript": false,
-    "stylesheetUrl": "/demos/pcosina/media/overview.css"
-  },
-  "processing": {
-    "tool": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
-    "videoEncoder": "libx264",
-    "preset": "slow",
-    "crf": 22,
-    "maxVideoBitrate": "1600k",
-    "bufferSize": "3200k",
-    "audio": "stream-copy",
-    "creativeChanges": false,
-    "masterModified": false
-  },
-  "review": {
-    "sampledSourceTimesSeconds": [
-      8,
-      24,
-      40,
-      56,
-      64,
-      72,
-      88,
-      104,
-      120,
-      136,
-      152,
-      153
+  "demo": {
+    "acceptanceScope": "saved-plan exploration and local automated behavior; hosted live planning unverified",
+    "configurationVariable": "PCOSINA_PREVIEW_URL",
+    "kind": "separately-hosted-genuine-browser-companion",
+    "limits": [
+      "Browser is separate from Kotlin/Compose and native persistence.",
+      "Background reminders and support-message delivery are unavailable in the browser.",
+      "A health response does not prove authenticated generation or swaps.",
+      "Starting week is historical captured solver output; capture-time planner/catalog/profile lineage is incomplete.",
+      "Dates/IDs are rebased for display; no fictional meal history is seeded."
     ],
-    "observedContent": [
-      "Kitchen narrative scenes",
-      "Recorded Android profile, meal plan, grocery and progress screens",
-      "Hard-rule filtering, optional ML ranking and optimization explanation"
+    "liveRequirements": [
+      "Available backend and current response schema",
+      "Firebase anonymous authentication",
+      "reCAPTCHA Enterprise App Check",
+      "Exact authorized origins/domains and separate-origin hosting"
     ],
-    "uiCaveat": "Edited recording documents the app version captured for this presentation; exact parity with today's Android build is not established by these samples.",
-    "claimsCaveat": "Sampled frames do not establish clinical outcomes. No exhaustive review or verbatim transcription of spoken claims was performed."
+    "nativeParityVerified": false,
+    "persistence": "visitor-local IndexedDB and prefixed localStorage",
+    "previewUrl": null,
+    "query": "?demo=1&embed=1",
+    "resetNote": "Clears demo browser state; does not delete Firebase anonymous accounts or backend request/job records.",
+    "resetSupported": true,
+    "simulation": false,
+    "unconfiguredFallback": "Companion unavailable; explore the saved media and historical captures."
   },
-  "durationSeconds": 160.0,
-  "width": 1920,
-  "height": 1080,
-  "captionMode": "burned-in",
-  "sourceFilename": "PCOSINA_AVP_FINAL_MASTER_4K_CAPTIONED.mp4",
-  "videoSha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3"
+  "gates": {
+    "FocusLoop-WebKit-transcript": "DOCUMENTED LIMITATION / PRESERVED: Windows WebKit link Tab traversal unverified; programmatic focus/Enter is separate evidence",
+    "P5-L01": "DEFERRED / DOCUMENTED LIMITATION / PRESERVED",
+    "P7-LINK": "OPEN / UNVERIFIED / RELEASE-BLOCKING",
+    "P7-LINUX": "OPEN / UNVERIFIED / RELEASE-BLOCKING"
+  },
+  "ownership": {
+    "individual": "Joshua E. Salvacion is a research coauthor; exact individual software responsibilities await owner confirmation.",
+    "projectCredit": "Developed by Quadrant (retained film closing credit)",
+    "recognition": "pending approved evidence; no public award claim",
+    "researchAuthors": [
+      "Larraine Carmelite R. Geronimo",
+      "Janelle P. Facto",
+      "Hanna P. Libut",
+      "Joshua E. Salvacion"
+    ],
+    "researchTeam": "Quadrant",
+    "soleDeveloperClaim": false
+  },
+  "planning": {
+    "contract": "deterministic preference-aware filtering followed by deterministic optimization",
+    "implementation": "OR-Tools CP-SAT in current backend; preserve separately from research MILP terminology",
+    "ml": "optional assistive ranking; cannot override hard constraints"
+  },
+  "product": {
+    "kind": "offline-first Filipino-PCOS wellness meal planning",
+    "medicalDevice": false,
+    "name": "PCOSina"
+  },
+  "projectSlug": "pcosina",
+  "provenance": {
+    "captures": {
+      "buildRevision": null,
+      "captureMethod": null,
+      "captureTime": null,
+      "device": null,
+      "dimensions": [
+        784,
+        1745
+      ],
+      "origin": "retained portfolio representative WebP captures",
+      "originalNames": [
+        "tools/avp/v2_3d/public/assets/week.png",
+        "tools/avp/v2_3d/public/assets/shopping.png"
+      ],
+      "originalsRecovered": false,
+      "privacyReview": "retained historical representative app screens, not new visitor captures; no current-state/native parity claim"
+    },
+    "film": {
+      "audioPacketSha256Historical": "9f585b3231b4326d07233793d679b2535f87a0ab73fbaab61accb05486bb6c12",
+      "capturedAt": null,
+      "masterFilename": "PCOSINA_AVP_FINAL_MASTER_4K_CAPTIONED.mp4",
+      "masterSha256": "e2d3bd79e440bccd379307e24c5da89d70ca5017c30a63249d8c42c3b5068b35",
+      "origin": "owner-supplied master; retained portfolio derivative",
+      "preparedOn": "2026-12-06",
+      "regenerated": false,
+      "sourceRevision": null
+    },
+    "poster": {
+      "regenerated": false,
+      "sourceTimeSeconds": 64
+    },
+    "rights": "Owner supplied/approved film retained; independent component-level voice/music/footage/screenshot redistribution clearance is not established."
+  },
+  "revisions": {
+    "captureRevision": null,
+    "historicalHostingCorrection": "3209c5be657b8e3b161fbb25f4eb18a18dd0e912",
+    "mediaRevision": null,
+    "observedDeployedAt": null,
+    "observedDeployedRevision": null,
+    "producerBaseline": "39ba03e96ace06f27c20642e99b0aaa430057b1d"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "currentUncommittedInputsPublished": false,
+    "note": "Public source links identify the source baseline, not external unreviewed local files.",
+    "publicBaselineRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+    "repository": "https://github.com/slvcn-jsh/PCOSina",
+    "visibilityVerifiedOn": "2026-12-08"
+  },
+  "sourcePublic": true
 }

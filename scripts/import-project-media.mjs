@@ -46,27 +46,6 @@ const captures = [
     'docs/screenshots/S12-multiple-batches.png',
     'Native Compose independent batches; synthetic fixture data.',
   ],
-  [
-    'resolveops-queue',
-    developer,
-    'ResolveOps',
-    'tests/e2e/visual.spec.ts-snapshots/S10-1440-chromium-win32.png',
-    'Fictional React UI preview; not the authenticated workspace. SLA values are illustrative.',
-  ],
-  [
-    'procura-approval',
-    developer,
-    'Procura',
-    'output/playwright/live/approved-desktop.png',
-    'Persisted approval in an isolated browser-test database; synthetic accounts and request. Downstream modules are not implemented.',
-  ],
-  [
-    'procura-mobile',
-    developer,
-    'Procura',
-    'output/playwright/live/approved-mobile.png',
-    'Same isolated persisted approval flow at mobile width.',
-  ],
 ]
 await mkdir('public/images/projects', { recursive: true })
 const assets = []

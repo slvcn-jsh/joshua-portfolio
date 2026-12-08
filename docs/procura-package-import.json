@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "procura",
+  "manifestSha256": "028c5343389a5daae166bf48cb60d99a86964ba795d8f8366f2f7d5c118039cd",
+  "packageSource": {
+    "baselineRevision": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+    "workingTree": "modified",
+    "changesSha256": "b094427447bdbe7f95a48946eb6e8ab70b919650a4b3a9a6e4702935a1a17438",
+    "applicationDirtyInputsSha256": "6231afe7e3ee7957cd4baddd119852399f28de51bab0c97684f59b164ff64eed",
+    "applicationDirtyPathCount": 252,
+    "publishedSourceCommitVerified": false
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "projectSlug": "procura",
+    "repositoryUrl": "private",
+    "packageSource": {
+      "baselineRevision": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+      "workingTree": "modified",
+      "changesSha256": "b094427447bdbe7f95a48946eb6e8ab70b919650a4b3a9a6e4702935a1a17438",
+      "applicationDirtyInputsSha256": "6231afe7e3ee7957cd4baddd119852399f28de51bab0c97684f59b164ff64eed",
+      "applicationDirtyPathCount": 252,
+      "publishedSourceCommitVerified": false
+    },
+    "revisions": {
+      "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+      "testedSourceIdentity": "unpublished dirty working tree on the packaging baseline (see packageSource.applicationDirtyInputsSha256)",
+      "testedDate": "2026-12-05",
+      "mediaDate": "2026-12-08",
+      "observedDeployedRevision": null,
+      "observedDeploymentId": "dpl_C5TKBgoRVGe6JQYehepkrixcoKTr",
+      "observedDeploymentAt": "2026-12-05T11:01:42.469Z",
+      "observedBuildSourceSha256": "bf0a53a4878fa40ed7ea6fb763685f93ac73af1b867bbd0caffcec1c65bf1d9c",
+      "deploymentStatusNote": "Deployment dpl_C5TKBgoRVGe6JQYehepkrixcoKTr was promoted and live-smoke tested on 2026-12-05 (27 checks). It was built from a source inventory (sha256 above) rather than a Git commit. The package is not evidence of the current endpoint; re-observe before stating a current deployment.",
+      "attributionNote": "No Git commit contains the tested source: HEAD 9e83d7c predates it and the tree was dirty. publishedSourceCommitVerified is false. All 116 files of the 5 December release-source inventory matched on 2026-12-08. The film was captured locally on 2026-12-08; the two screenshots are the accepted 6 December captures."
+    },
+    "demo": {
+      "kind": "external-launch",
+      "url": "https://procura-mauve.vercel.app",
+      "resetSupported": false,
+      "resetNote": "There is no public reset button or reset API. An operator can add a fresh scenario batch additively; records are never reset for visitors.",
+      "signupRequired": false,
+      "visitorIsolation": "This demo uses a single shared fictional workspace and database; visitors are not isolated from one another and queues can change as others explore.",
+      "sharedFictionalDatabase": true,
+      "accountAdministrationReadOnly": true,
+      "sourceVisibility": "private",
+      "hostingNote": "Hosted on Vercel with a dedicated Neon demo database. Local PostgreSQL 16 test counts and hosted verification counts are reported separately."
+    },
+    "avp": {
+      "status": "approved",
+      "durationSeconds": 71.73,
+      "width": 1280,
+      "height": 720,
+      "captureMethod": "narrated-local-disposable-instance-capture-sequence",
+      "narrationKind": "synthetic-speech",
+      "voice": "Microsoft Zira Desktop",
+      "captureObservedOn": "2026-12-08",
+      "sourceAttribution": "local-disposable-instance; unpublished-dirty-working-tree-on-baseline",
+      "captionsMode": "webvtt",
+      "isVerbatimTranscript": true,
+      "chapters": [
+        {
+          "key": "overview",
+          "title": "One purchase, followed from request to audit.",
+          "screenshot": "01-entry.png",
+          "clipSeconds": 10.3
+        },
+        {
+          "key": "guide",
+          "title": "Roles come from the server.",
+          "screenshot": "02-employee-guide.png",
+          "clipSeconds": 10.57
+        },
+        {
+          "key": "request",
+          "title": "Describe the need, then submit it.",
+          "screenshot": "03-create-request.png",
+          "clipSeconds": 9.74
+        },
+        {
+          "key": "decision",
+          "title": "A manager decides, never on their own request.",
+          "screenshot": "04-manager-decision.png",
+          "clipSeconds": 8.1
+        },
+        {
+          "key": "purchasing",
+          "title": "Approved requests become supplier orders.",
+          "screenshot": "05-purchasing.png",
+          "clipSeconds": 7.63
+        },
+        {
+          "key": "receiving",
+          "title": "Receipts update stock and the audit trail together.",
+          "screenshot": "06-receiving.png",
+          "clipSeconds": 9.09
+        },
+        {
+          "key": "audit",
+          "title": "Follow who changed what.",
+          "screenshot": "07-audit-trail.png",
+          "clipSeconds": 7.22
+        },
+        {
+          "key": "boundaries",
+          "title": "Shared, fictional and read only.",
+          "screenshot": "08-admin-read-only.png",
+          "clipSeconds": 12.22
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "role": "workspace",
+        "file": "captures/procura-workspace.webp",
+        "width": 1440,
+        "height": 1100,
+        "captureObservedOn": "2026-12-06",
+        "sourceRevision": null,
+        "historical": true,
+        "attributionNote": "Accepted 6 December 2026 capture (1440x1100) of the inventory workspace from a controlled local synthetic demo database, preserved byte-for-byte. Source revision unknown: the source was an unpublished working tree. Not a capture of the public deployment."
+      },
+      {
+        "role": "mobile",
+        "file": "captures/procura-demo-mobile.webp",
+        "width": 390,
+        "height": 844,
+        "captureObservedOn": "2026-12-06",
+        "sourceRevision": null,
+        "historical": true,
+        "attributionNote": "Accepted 6 December 2026 capture (390x844) of the first mobile demo-entry viewport from a controlled local synthetic demo, preserved byte-for-byte. Source revision unknown: the source was an unpublished working tree. Not a capture of the public deployment."
+      }
+    ],
+    "evidence": {
+      "file": "evidence/verification.json",
+      "kind": "sanitized-producer-verification",
+      "contentEncoding": "utf8-lf"
+    },
+    "files": [
+      {
+        "role": "screenshot-mobile",
+        "sourcePath": "captures/procura-demo-mobile.webp",
+        "portfolioPath": "/images/projects/procura-demo-mobile.webp",
+        "bytes": 25400,
+        "sha256": "4c2036b6823c0bafe92dc9e34d0ab204f2c8f282829aded39cf8308f617d9dff",
+        "encoding": "binary"
+      },
+      {
+        "role": "screenshot-workspace",
+        "sourcePath": "captures/procura-workspace.webp",
+        "portfolioPath": "/images/projects/procura-workspace.webp",
+        "bytes": 94626,
+        "sha256": "b19219ed1dde9bb20ae23ab5a692fb5597dabd3e31ffc339ff02e48ccbf70e34",
+        "encoding": "binary"
+      },
+      {
+        "role": "verification",
+        "sourcePath": "evidence/verification.json",
+        "portfolioPath": "/evidence/procura-showcase-verification.json",
+        "bytes": 3602,
+        "sha256": "a6be717eabb2645955b661bbc2a3109c6cbdabe1d0e67cdc3582f65392682887",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "metadata",
+        "sourcePath": "media/metadata.json",
+        "portfolioPath": "/demos/procura/media/metadata.json",
+        "bytes": 2452,
+        "sha256": "dc2113b85aca6b7738a20fc95d335442e9684ac628d0c484dd17ca107c7dfcd3",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "stylesheet",
+        "sourcePath": "media/overview.css",
+        "portfolioPath": "/demos/procura/media/overview.css",
+        "bytes": 1853,
+        "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "poster",
+        "sourcePath": "media/poster.jpg",
+        "portfolioPath": "/demos/procura/media/poster.jpg",
+        "bytes": 95212,
+        "sha256": "10ee988f253da8db952f3588b51bd705df9a7ab3f836ed451fc3d81d97ff3989",
+        "encoding": "binary"
+      },
+      {
+        "role": "avp",
+        "sourcePath": "media/procura-avp.mp4",
+        "portfolioPath": "/demos/procura/media/procura-avp.mp4",
+        "bytes": 2365375,
+        "sha256": "9a2649032c81af2dccd671cf7831bd003655f6828784a48d9966fd53450ccc8d",
+        "encoding": "binary"
+      },
+      {
+        "role": "captions",
+        "sourcePath": "media/walkthrough.vtt",
+        "portfolioPath": "/demos/procura/media/walkthrough.vtt",
+        "bytes": 1785,
+        "sha256": "168911b2985c70e5c04317fe103339396a9758e02565a7d821696dcc04591658",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "transcript",
+        "sourcePath": "transcript.html",
+        "portfolioPath": "/demos/procura/transcript.html",
+        "bytes": 5373,
+        "sha256": "e3e391878294ffe53c503e504fbf6a11bfc34883ccffcc865f2edb2ac79b6ab0",
+        "encoding": "utf8-lf"
+      }
+    ]
+  },
+  "files": [
+    {
+      "role": "screenshot-mobile",
+      "sourcePath": "captures/procura-demo-mobile.webp",
+      "targetPath": "public/images/projects/procura-demo-mobile.webp",
+      "portfolioUrl": "/images/projects/procura-demo-mobile.webp",
+      "bytes": 25400,
+      "sha256": "4c2036b6823c0bafe92dc9e34d0ab204f2c8f282829aded39cf8308f617d9dff",
+      "encoding": "binary"
+    },
+    {
+      "role": "screenshot-workspace",
+      "sourcePath": "captures/procura-workspace.webp",
+      "targetPath": "public/images/projects/procura-workspace.webp",
+      "portfolioUrl": "/images/projects/procura-workspace.webp",
+      "bytes": 94626,
+      "sha256": "b19219ed1dde9bb20ae23ab5a692fb5597dabd3e31ffc339ff02e48ccbf70e34",
+      "encoding": "binary"
+    },
+    {
+      "role": "verification",
+      "sourcePath": "evidence/verification.json",
+      "targetPath": "public/evidence/procura-showcase-verification.json",
+      "portfolioUrl": "/evidence/procura-showcase-verification.json",
+      "bytes": 3602,
+      "sha256": "a6be717eabb2645955b661bbc2a3109c6cbdabe1d0e67cdc3582f65392682887",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "metadata",
+      "sourcePath": "media/metadata.json",
+      "targetPath": "public/demos/procura/media/metadata.json",
+      "portfolioUrl": "/demos/procura/media/metadata.json",
+      "bytes": 2452,
+      "sha256": "dc2113b85aca6b7738a20fc95d335442e9684ac628d0c484dd17ca107c7dfcd3",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "stylesheet",
+      "sourcePath": "media/overview.css",
+      "targetPath": "public/demos/procura/media/overview.css",
+      "portfolioUrl": "/demos/procura/media/overview.css",
+      "bytes": 1853,
+      "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "poster",
+      "sourcePath": "media/poster.jpg",
+      "targetPath": "public/demos/procura/media/poster.jpg",
+      "portfolioUrl": "/demos/procura/media/poster.jpg",
+      "bytes": 95212,
+      "sha256": "10ee988f253da8db952f3588b51bd705df9a7ab3f836ed451fc3d81d97ff3989",
+      "encoding": "binary"
+    },
+    {
+      "role": "avp",
+      "sourcePath": "media/procura-avp.mp4",
+      "targetPath": "public/demos/procura/media/procura-avp.mp4",
+      "portfolioUrl": "/demos/procura/media/procura-avp.mp4",
+      "bytes": 2365375,
+      "sha256": "9a2649032c81af2dccd671cf7831bd003655f6828784a48d9966fd53450ccc8d",
+      "encoding": "binary"
+    },
+    {
+      "role": "captions",
+      "sourcePath": "media/walkthrough.vtt",
+      "targetPath": "public/demos/procura/media/walkthrough.vtt",
+      "portfolioUrl": "/demos/procura/media/walkthrough.vtt",
+      "bytes": 1785,
+      "sha256": "168911b2985c70e5c04317fe103339396a9758e02565a7d821696dcc04591658",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "transcript",
+      "sourcePath": "transcript.html",
+      "targetPath": "public/demos/procura/transcript.html",
+      "portfolioUrl": "/demos/procura/transcript.html",
+      "bytes": 5373,
+      "sha256": "e3e391878294ffe53c503e504fbf6a11bfc34883ccffcc865f2edb2ac79b6ab0",
+      "encoding": "utf8-lf"
+    }
+  ],
+  "generatedOutputs": [
+    "src/content/generated/procura-showcase.json"
+  ]
+}

@@ -59,6 +59,7 @@
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(`${origin}/projects/freshkeep`)
     await page.locator('html[data-enhanced]').waitFor()
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     const panel = page.locator('.freshkeep-preview')
     await panel.scrollIntoViewIfNeeded()
     assert.equal(await panel.locator('iframe').count(), 1)
@@ -66,6 +67,7 @@
     // The case-study panel is taller than the window. Bring the actual phone,
     // rather than the whole introduction/video panel, into the outer viewport.
     await panel.locator('iframe').scrollIntoViewIfNeeded()
+    assert.equal(await panel.locator('iframe').getAttribute('height'), '800')
     const frame = page.frameLocator('.freshkeep-preview iframe')
     await frame.getByRole('heading', { name: 'A calmer kitchen' }).waitFor()
     await frame.getByRole('button', { name: 'Inventory', exact: true }).click()
@@ -74,19 +76,37 @@
       .click()
     assert.equal(await frame.locator('.batch-row').count(), 2)
     await frame.getByRole('button', { name: 'Go back' }).click()
+
+    // Signature journey: Demo eggs, 6 pcs, Fridge, unknown date -> consume 2 -> reject 5 -> history -> Cancel/Reset
     await frame.getByRole('button', { name: 'Add food', exact: true }).click()
-    await frame
-      .getByLabel('Food name *', { exact: true })
-      .fill('Portfolio tomatoes')
+    await frame.getByLabel('Food name *', { exact: true }).fill('Demo eggs')
     await frame.getByLabel('Quantity *', { exact: true }).fill('6')
     await frame.getByRole('button', { name: 'Save food', exact: true }).click()
-    await frame
-      .getByRole('button', { name: /Portfolio tomatoes · 6 pcs/ })
-      .click()
+    await frame.getByRole('button', { name: /Demo eggs · 6 pcs/ }).click()
+    const batchText6 = await frame.locator('#screen').innerText()
+    assert(batchText6.includes('6 pcs') && /unknown/i.test(batchText6))
+    if (await frame.locator('#feedback button').isVisible()) {
+      await frame.locator('#feedback button').click()
+    }
+
+    await panel.locator('iframe').scrollIntoViewIfNeeded()
     await frame
       .getByRole('button', { name: 'Adjust quantity', exact: true })
       .click()
-    await frame.getByLabel('Amount (pcs)', { exact: true }).fill('7')
+    await frame.getByLabel('Amount (pcs)', { exact: true }).fill('2')
+    await frame
+      .getByRole('button', { name: 'Confirm update', exact: true })
+      .click()
+    await frame.locator('.quantity').filter({ hasText: '4 pcs' }).waitFor()
+    if (await frame.locator('#feedback button').isVisible()) {
+      await frame.locator('#feedback button').click()
+    }
+
+    await panel.locator('iframe').scrollIntoViewIfNeeded()
+    await frame
+      .getByRole('button', { name: 'Adjust quantity', exact: true })
+      .click()
+    await frame.getByLabel('Amount (pcs)', { exact: true }).fill('5')
     await frame
       .getByRole('button', { name: 'Confirm update', exact: true })
       .click()
@@ -94,26 +114,63 @@
       .getByRole('alert')
       .filter({ hasText: 'Amount cannot exceed current quantity.' })
       .waitFor()
-    await frame.getByLabel('Amount (pcs)', { exact: true }).fill('2')
-    await frame
-      .getByRole('button', { name: 'Confirm update', exact: true })
-      .click()
+    await frame.getByRole('button', { name: 'Cancel', exact: true }).click()
     await frame.locator('.quantity').filter({ hasText: '4 pcs' }).waitFor()
+
     await frame.getByRole('button', { name: 'Settings', exact: true }).click()
     await frame
       .getByRole('button', { name: 'Inventory history', exact: true })
       .click()
-    assert((await frame.locator('#screen').innerText()).includes('Consumed'))
+    const histText = await frame.locator('#screen').innerText()
+    assert(
+      histText.includes('Demo eggs') &&
+        histText.includes('Consumed') &&
+        histText.includes('2 pcs'),
+    )
     await frame.getByRole('button', { name: 'Inventory', exact: true }).click()
-    await frame
-      .getByLabel('Search food', { exact: true })
-      .fill('Portfolio tomatoes')
+    await frame.getByLabel('Search food', { exact: true }).fill('Demo eggs')
     assert.equal(await frame.locator('.product-row').count(), 1)
+
+    // Cancel Reset preserves Demo eggs
+    await frame.getByRole('button', { name: 'Reset', exact: true }).click()
+    await frame.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await frame.getByRole('button', { name: 'Inventory', exact: true }).click()
+    await frame.getByLabel('Search food', { exact: true }).fill('Demo eggs')
+    assert.equal(await frame.locator('.product-row').count(), 1)
+
+    // In-preview Reset samples clears Demo eggs
     await frame.getByRole('button', { name: 'Reset', exact: true }).click()
     await frame
       .getByRole('button', { name: 'Reset samples', exact: true })
       .click()
     await frame.getByRole('heading', { name: 'A calmer kitchen' }).waitFor()
+    await frame.getByRole('button', { name: 'Inventory', exact: true }).click()
+    assert.equal(
+      await frame.getByRole('button', { name: /Demo eggs/ }).count(),
+      0,
+    )
+
+    // Parent Reset preview remounts clean sample inventory and announces status
+    await frame.getByRole('button', { name: 'Add food', exact: true }).click()
+    await frame
+      .getByLabel('Food name *', { exact: true })
+      .fill('ParentResetCheck')
+    await frame.getByLabel('Quantity *', { exact: true }).fill('3')
+    await frame.getByRole('button', { name: 'Save food', exact: true }).click()
+    await frame.getByRole('button', { name: /ParentResetCheck/ }).waitFor()
+    await panel.getByRole('button', { name: 'Reset preview' }).click()
+    await panel
+      .locator('[role="status"]')
+      .filter({ hasText: 'FreshKeep preview reset to sample state.' })
+      .waitFor({ state: 'attached' })
+    await frame.getByRole('heading', { name: 'A calmer kitchen' }).waitFor()
+    await frame.getByRole('button', { name: 'Inventory', exact: true }).click()
+    assert.equal(
+      await frame.getByRole('button', { name: /ParentResetCheck/ }).count(),
+      0,
+    )
+
+    // Escape closes inner add-food dialog inside iframe
     await frame
       .getByRole('button', { name: 'Add food', exact: true })
       .first()
@@ -184,6 +241,93 @@
     (await fetch('/projects')).headers.get('x-frame-options'),
   )
   assert.equal(projectFramePolicy, 'DENY')
+
+  // FreshKeep-specific Quick Explore: Overview provenance, Watch caption recovery, and Try >12s timeout recovery
+  const recoveryCtx = await page
+    .context()
+    .browser()
+    .newContext({ viewport: { width: 1440, height: 900 } })
+  try {
+    const rp = await recoveryCtx.newPage()
+    let failVtt = true
+    let holdDemo = true
+    let releaseDemo = null
+    await rp.route('**/demos/freshkeep/media/walkthrough.vtt', (route) => {
+      if (failVtt) return route.fulfill({ status: 500, body: 'VTT fault' })
+      return route.continue()
+    })
+    await rp.route('**/demos/freshkeep/demo.html', async (route) => {
+      if (holdDemo) {
+        await new Promise((resolve) => {
+          releaseDemo = () => resolve()
+        })
+        return route.abort()
+      }
+      return route.continue()
+    })
+    await rp.goto(`${origin}/projects`)
+    await rp.locator('html[data-enhanced]').waitFor()
+    const fkTrigger = rp
+      .locator('.collection-card.freshkeep')
+      .getByRole('button', { name: /Quick explore FreshKeep/i })
+    await fkTrigger.click()
+    const dlg = rp.locator('dialog.quick-explore-dialog[open]')
+    await dlg.waitFor()
+    await dlg.locator('.qe-provenance').waitFor()
+    const ovText = await dlg.innerText()
+    assert(
+      ovText.includes('Room') &&
+        ovText.includes('memory') &&
+        ovText.includes('Unavailable / not separately verified'),
+      'FreshKeep Quick Explore Overview missing native-vs-browser provenance',
+    )
+
+    // Watch tab: VTT failure -> Retry captions recovers 8 cues
+    await dlg.getByRole('tab', { name: 'Watch', exact: true }).click()
+    await dlg.locator('video').evaluate((v) => {
+      v.muted = true
+      v.play().catch(() => {})
+    })
+    await dlg
+      .getByRole('button', { name: /Retry captions/i })
+      .waitFor({ state: 'visible' })
+    failVtt = false
+    await dlg.getByRole('button', { name: /Retry captions/i }).click()
+    await rp.waitForFunction(() => {
+      const v = document.querySelector(
+        'dialog.quick-explore-dialog[open] video',
+      )
+      const t = v?.textTracks?.[0]
+      return Boolean(t?.cues && t.cues.length === 8)
+    })
+
+    // Try tab: held >12s demo.html -> timeout banner -> Retry recovers loaded iframe + full view link
+    await dlg.getByRole('tab', { name: 'Try', exact: true }).click()
+    await dlg
+      .locator('.qe-embed-toolbar')
+      .getByText(/taking longer than expected/i)
+      .waitFor({ timeout: 16000 })
+    holdDemo = false
+    releaseDemo?.()
+    await dlg.getByRole('button', { name: 'Retry', exact: true }).click()
+    await dlg
+      .locator('.qe-embed-toolbar')
+      .getByText('Preview frame loaded')
+      .waitFor()
+    const fullLink = dlg.locator('a[href="/demos/freshkeep/demo.html"]')
+    assert.equal(await fullLink.getAttribute('target'), '_blank')
+    assert(((await fullLink.getAttribute('rel')) ?? '').includes('noopener'))
+
+    await rp.keyboard.press('Escape')
+    await dlg.waitFor({ state: 'detached' })
+    assert(
+      await fkTrigger.evaluate((el) => el === document.activeElement),
+      'Quick Explore Escape did not restore trigger focus',
+    )
+  } finally {
+    await recoveryCtx.close()
+  }
+
   assert.deepEqual(failures, [])
   assert.deepEqual(errors, [])
   return {

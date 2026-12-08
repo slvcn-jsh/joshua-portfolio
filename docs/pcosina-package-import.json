@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "pcosina",
+  "manifestSha256": "db760a26a61aa565cdd642351f07ba71b64a55c7e5e8ca8d30648d738f611a4f",
+  "packageSource": {
+    "baselineRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+    "workingTree": "clean",
+    "publishedSourceCommitVerified": false,
+    "sourceInputsCount": 135,
+    "changesSha256": "7e47ae2bf8ddd6e68b1037ba8d019cc22d072f272e784db0695da753bf020c2e"
+  },
+  "manifest": {
+    "files": [
+      {
+        "bytes": 107414,
+        "encoding": "binary",
+        "portfolioPath": "/images/pcosina-grocery.webp",
+        "role": "screenshot-grocery",
+        "sha256": "0f0f2ec8c5c5abe7c3f9db77d717dd1d649e239f1694a3ac7ff3eedd1c1575fd",
+        "sourcePath": "captures/pcosina-grocery.webp",
+        "transform": "none"
+      },
+      {
+        "bytes": 105886,
+        "encoding": "binary",
+        "portfolioPath": "/images/pcosina-plan.webp",
+        "role": "screenshot-plan",
+        "sha256": "f8dfbf9e46981930b3b332b1b5c36b9288ff5c9a12fccd57400fe14434d33ae4",
+        "sourcePath": "captures/pcosina-plan.webp",
+        "transform": "none"
+      },
+      {
+        "bytes": 5657,
+        "encoding": "utf8-lf",
+        "portfolioPath": "/evidence/pcosina-preview-verification.json",
+        "role": "verification",
+        "sha256": "7bcdb76e37fcf5ae4e9fc4df9b7f81b448f55de5a301aad45c4af9ca2f33c49b",
+        "sourcePath": "evidence/verification.json",
+        "transform": "none"
+      },
+      {
+        "bytes": 12180,
+        "encoding": "utf8-lf",
+        "portfolioPath": "/demos/pcosina/media/metadata.json",
+        "role": "metadata",
+        "sha256": "4d595a2069bd89e5b1aa29c592fe2b8f19c570f773eede4880064bfcaf3bc044",
+        "sourcePath": "media/metadata.json",
+        "transform": "none"
+      },
+      {
+        "bytes": 459,
+        "encoding": "utf8-lf",
+        "portfolioPath": "/demos/pcosina/media/overview.css",
+        "role": "stylesheet",
+        "sha256": "f10148d103a947648e8fde09f9617168c87fbd11637290d6332028b9d64a06f3",
+        "sourcePath": "media/overview.css",
+        "transform": "none"
+      },
+      {
+        "bytes": 22880746,
+        "encoding": "binary",
+        "portfolioPath": "/demos/pcosina/media/pcosina-avp.mp4",
+        "role": "avp",
+        "sha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3",
+        "sourcePath": "media/pcosina-avp.mp4",
+        "transform": "none"
+      },
+      {
+        "bytes": 170708,
+        "encoding": "binary",
+        "portfolioPath": "/demos/pcosina/media/poster.jpg",
+        "role": "poster",
+        "sha256": "481d96b59aef83587b94ae8116d9ec08ab35ad0d2d96ec7450754caf1b6ea86a",
+        "sourcePath": "media/poster.jpg",
+        "transform": "none"
+      },
+      {
+        "bytes": 3697,
+        "encoding": "utf8-lf",
+        "portfolioPath": "/demos/pcosina/media/walkthrough.vtt",
+        "role": "captions",
+        "sha256": "bc09bb0c849fa84903c79cfbe3952146a11925862758e1d2d939fadc59eb371a",
+        "sourcePath": "media/walkthrough.vtt",
+        "transform": "none"
+      },
+      {
+        "bytes": 6477,
+        "encoding": "utf8-lf",
+        "portfolioPath": "/demos/pcosina/transcript.html",
+        "role": "transcript",
+        "sha256": "d1861145a57b7dfa8506544f93615587712c50d4cf5c939be51e9498c4ea66a5",
+        "sourcePath": "transcript.html",
+        "transform": "none"
+      }
+    ],
+    "gates": {
+      "FocusLoop-WebKit-transcript": "DOCUMENTED LIMITATION / PRESERVED: Windows WebKit link Tab traversal unverified; programmatic focus/Enter is separate evidence",
+      "P5-L01": "DEFERRED / DOCUMENTED LIMITATION / PRESERVED",
+      "P7-LINK": "OPEN / UNVERIFIED / RELEASE-BLOCKING",
+      "P7-LINUX": "OPEN / UNVERIFIED / RELEASE-BLOCKING"
+    },
+    "metadata": {
+      "bytes": 12180,
+      "sha256": "4d595a2069bd89e5b1aa29c592fe2b8f19c570f773eede4880064bfcaf3bc044",
+      "sourcePath": "media/metadata.json"
+    },
+    "packageSource": {
+      "baselineRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+      "changesSha256": "7e47ae2bf8ddd6e68b1037ba8d019cc22d072f272e784db0695da753bf020c2e",
+      "publishedSourceCommitVerified": false,
+      "sourceInputs": [
+        {
+          "bytes": 1866,
+          "path": ".gitattributes",
+          "sha256": "2f876a893886b0598ae157b4baed7d8bc12b0557e84fccca744c5e9ab8aa2306"
+        },
+        {
+          "bytes": 19418,
+          "path": "app/build.gradle.kts",
+          "sha256": "9f4c8436fc7bb852473b6c5f8bad88c62dca6ff70b01cb270efd08249c987a89"
+        },
+        {
+          "bytes": 29,
+          "path": "backend/domain/__init__.py",
+          "sha256": "0e91de92c35b2bec6805dacebf9b3a1b92624cf3ad1da4ffdfc46800a665e457"
+        },
+        {
+          "bytes": 4642,
+          "path": "backend/domain/ingredient_safety.py",
+          "sha256": "ed10350ebd90c95f3d99b098c14454c89e1c82bf14a995164fc213afa35e5402"
+        },
+        {
+          "bytes": 12930,
+          "path": "backend/domain/models.py",
+          "sha256": "2e3e152e7bce060f8ef05a47afec7f3f666937dc5ec98b8fbf0ade1d99997e75"
+        },
+        {
+          "bytes": 274766,
+          "path": "backend/main.py",
+          "sha256": "840a523fa647772116060b1a951a531d6278529c501c4c5619e30b6964debcff"
+        },
+        {
+          "bytes": 29,
+          "path": "backend/services/__init__.py",
+          "sha256": "74469d0f4d164bd38612c933de6afa5175e86164d6d6c7a4991698fb7cc6a558"
+        },
+        {
+          "bytes": 3669,
+          "path": "backend/services/admin_session_ops_service.py",
+          "sha256": "50865f706d75520ba2e2b74d122973b0cb862f520a7cf9fdeca409a7118a8950"
+        },
+        {
+          "bytes": 26587,
+          "path": "backend/services/grocery_aggregator.py",
+          "sha256": "9014b94c1c27cbe24a0e0e28feb5616bd382cf2e4c8bb464c7f9640f83c59c07"
+        },
+        {
+          "bytes": 190581,
+          "path": "backend/services/meal_planner.py",
+          "sha256": "2bb8f60bd7e5d764eb706c3dede796aa851c6a72059770b1d08aaf074ae0d848"
+        },
+        {
+          "bytes": 4250,
+          "path": "backend/services/ml_features.py",
+          "sha256": "3fb3e45b042ee6fbf8057111fac6864e96997662c5d6574a4ccc73ae71121cc4"
+        },
+        {
+          "bytes": 7120,
+          "path": "backend/services/ml_ranker.py",
+          "sha256": "273dc6890a79b2d90850f20f5cc1240b20c2cc390c7cb65718035a6fe4cf65ef"
+        },
+        {
+          "bytes": 2537,
+          "path": "backend/services/operator_access_override_service.py",
+          "sha256": "d1856ba9722736b5ac58cdd560b008d38ff4fb1b901f6aa901cde27c15a22ec6"
+        },
+        {
+          "bytes": 1071,
+          "path": "backend/services/operator_access_service.py",
+          "sha256": "ce5b07307c2f539b0e153395246989b4a15c18e5027ddd3ed82fac16c8b2eea2"
+        },
+        {
+          "bytes": 5280,
+          "path": "backend/services/plan_job_ops_service.py",
+          "sha256": "52e39d910801d28bfd03190af42f2dff325da4cc3bca693ff37ffd5a42c43fa0"
+        },
+        {
+          "bytes": 11503,
+          "path": "backend/services/plan_response_builder.py",
+          "sha256": "47dd983d7c23b2c7fa0c1c5c9d0e8f41736bce4373b8a9c3bf403a83900e0955"
+        },
+        {
+          "bytes": 6442,
+          "path": "backend/services/reason_normalizer.py",
+          "sha256": "7a0c369a535233fece216f5634fb8bdb471b45a92a25c03faff4425ddf4600c8"
+        },
+        {
+          "bytes": 6218,
+          "path": "backend/services/support_case_service.py",
+          "sha256": "79cd84c212f2eb2b381bd08c86508255c88354e2ca15a264988a7862f110f20a"
+        },
+        {
+          "bytes": 6536,
+          "path": "backend/services/sync_recovery.py",
+          "sha256": "047b63eb93ae7c858c1b22a2c085957dbde335f5836b2c99e791dcf84963b5e4"
+        },
+        {
+          "bytes": 9930,
+          "path": "backend/tests/test_app_check_enforcement.py",
+          "sha256": "43d229dc318ca7f7f058d6ba21a23f81f4d3cfa57b0a24ffe7433310c70d835b"
+        },
+        {
+          "bytes": 125424,
+          "path": "backend/tests/test_meal_planner.py",
+          "sha256": "1ed03406162eb92dedcb6b9ad65b7d502364883e4c950f933577bef18014bd08"
+        },
+        {
+          "bytes": 23353,
+          "path": "backend/tests/test_no_safe_plan_contract.py",
+          "sha256": "4b045e9e6110a13798953ad6bd97fb15162298ce338354cf47565c0bfe3c469b"
+        },
+        {
+          "bytes": 2414,
+          "path": "backend/tests/test_planner_response_contract.py",
+          "sha256": "52209c8022e2cfe6e17546c2db14a1996c69e14ebea08a31ab117be00e9e745d"
+        },
+        {
+          "bytes": 9898,
+          "path": "backend/tests/test_portfolio_swap.py",
+          "sha256": "cfa3e699d1eaea427b21acf7402f58201151f9f06e7e99f7c48304527aa6ee5e"
+        },
+        {
+          "bytes": 4430,
+          "path": "design-system/screen-parity.json",
+          "sha256": "763eac50eddf595c4fcc21b838b0862990d8ad69d56b96d84f52fbc8651df7f2"
+        },
+        {
+          "bytes": 26444,
+          "path": "scripts/pcosina_showcase.py",
+          "sha256": "b6ae30ffb5272e4d6b2fc675db7eba29c2caa0bb984d373e057d6803c7e47545"
+        },
+        {
+          "bytes": 2946,
+          "path": "scripts/prepare_portfolio_hosting.py",
+          "sha256": "7f4c172109892395e9b3aa7f01c2c6bda05960f28abefa04e35dcac6448328c3"
+        },
+        {
+          "bytes": 14920,
+          "path": "scripts/test_pcosina_showcase.py",
+          "sha256": "5dc03bdefb7d0d0a2924599b85d03bda03db2326c15a6b6ffa8537ec1552cc8e"
+        },
+        {
+          "bytes": 4527,
+          "path": "scripts/test_prepare_portfolio_hosting.py",
+          "sha256": "df4a4516dcf44a1240634c676078af461b9759b26986f8f6c02037064ef6340b"
+        },
+        {
+          "bytes": 107414,
+          "path": "showcase/inputs/captures/pcosina-grocery.webp",
+          "sha256": "0f0f2ec8c5c5abe7c3f9db77d717dd1d649e239f1694a3ac7ff3eedd1c1575fd"
+        },
+        {
+          "bytes": 105886,
+          "path": "showcase/inputs/captures/pcosina-plan.webp",
+          "sha256": "f8dfbf9e46981930b3b332b1b5c36b9288ff5c9a12fccd57400fe14434d33ae4"
+        },
+        {
+          "bytes": 3480,
+          "path": "showcase/inputs/historical/media-manifest.json",
+          "sha256": "f0d92203e4c06b7893c2bf95c0f60a0826fdcf224d2f336807f6ee7aab8044ca"
+        },
+        {
+          "bytes": 2760,
+          "path": "showcase/inputs/historical/overview.html",
+          "sha256": "a7feacf10724e93fae417f7eb27054b5b1629a9939f2b078acb6386205c72903"
+        },
+        {
+          "bytes": 3820,
+          "path": "showcase/inputs/historical/preview-verification.json",
+          "sha256": "1719cf5090a84e14812a225d1b30e662ea8af4764ca3ce3f106d58be771f4c28"
+        },
+        {
+          "bytes": 22880746,
+          "path": "showcase/inputs/media/pcosina-avp.mp4",
+          "sha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3"
+        },
+        {
+          "bytes": 170708,
+          "path": "showcase/inputs/media/poster.jpg",
+          "sha256": "481d96b59aef83587b94ae8116d9ec08ab35ad0d2d96ec7450754caf1b6ea86a"
+        },
+        {
+          "bytes": 5909,
+          "path": "showcase/inputs/narration.json",
+          "sha256": "b387962ce0d8b919471792d2b1c7296561e80e261094e655cab4433b4be2f9e2"
+        },
+        {
+          "bytes": 773,
+          "path": "showcase/inputs/retained-assets.json",
+          "sha256": "49a07e97210311d51adbcf316bbd74d761102a85bdbe917bac84dc4cbbc99646"
+        },
+        {
+          "bytes": 5324,
+          "path": "showcase/inputs/verification.json",
+          "sha256": "35fd880f4236c895ca8833d32f2cf34c4bf5ec1ec116c357a135f6ffb9072b4c"
+        },
+        {
+          "bytes": 1635,
+          "path": "web/.env.example",
+          "sha256": "164de466143f2c109bd6cfaef58f41cf8eca02e2a89fcbfbfd803021c1846742"
+        },
+        {
+          "bytes": 100,
+          "path": "web/.gitignore",
+          "sha256": "e730ef6f4e6f0cfb1d9d3e7ddaf03f68f12febae864ff640f1d034fafcdd9e98"
+        },
+        {
+          "bytes": 691,
+          "path": "web/index.html",
+          "sha256": "eefa6bf3a6d3bcfa43aad158e73191d34127308d3f3e167810cca6f1e78afa5e"
+        },
+        {
+          "bytes": 142149,
+          "path": "web/package-lock.json",
+          "sha256": "9777c8970dcdd0c00a69cf3e347b1835186a19c69a2eefffb314685252561986"
+        },
+        {
+          "bytes": 850,
+          "path": "web/package.json",
+          "sha256": "154621f241d8eca2fef42b1931734c5c7d30f2d1edf8cf21b741ba4701f9e856"
+        },
+        {
+          "bytes": 282,
+          "path": "web/public/_headers",
+          "sha256": "e2d3896411d2146f1bd66f8b1ef17619e75900bcc929dcc3834737ad3b30f9e8"
+        },
+        {
+          "bytes": 46708,
+          "path": "web/public/images/auth-snacks-background.png",
+          "sha256": "731253d1ca256339e2e34402bd2333d5e76d3ff2930090395c9998f34a9feac7"
+        },
+        {
+          "bytes": 23281,
+          "path": "web/public/images/avatar-cat.png",
+          "sha256": "74eda99a72291161b7ee6ad6ad2e2f605e52fe87f7fc5d714a2bb9d88bfa4c35"
+        },
+        {
+          "bytes": 22103,
+          "path": "web/public/images/avatar-chick.png",
+          "sha256": "3a83903b36469836dc3788e7667cb9c7cf7c1c751fbc1277db50b605f029d369"
+        },
+        {
+          "bytes": 22387,
+          "path": "web/public/images/avatar-doctor-dog.png",
+          "sha256": "c8981178628693539e5265271538e3dc0c7bf2ad80141f2fd674c99493522908"
+        },
+        {
+          "bytes": 18739,
+          "path": "web/public/images/avatar-frog.png",
+          "sha256": "a44d6ff51a7b4e440dbc4d4d7ee5e323994c5c7eda42f501ea7f9bd2fd4f6c99"
+        },
+        {
+          "bytes": 25324,
+          "path": "web/public/images/avatar-koala.png",
+          "sha256": "e1923d6aecb575764c4620064662737eea69a4c6917fb3e9f2e7cb18ab099ff9"
+        },
+        {
+          "bytes": 24211,
+          "path": "web/public/images/avatar-pug.png",
+          "sha256": "b38e2af7de658dc084da4ff474d7e561e4d2cf3d00b6b109ebf0f11864c172bb"
+        },
+        {
+          "bytes": 280552,
+          "path": "web/public/images/grocery-kitchen-hub.png",
+          "sha256": "2075231c4110ca21f11b5845cc122f68c447cc6ef9521ed7604e5aa1a6721280"
+        },
+        {
+          "bytes": 798358,
+          "path": "web/public/images/login-heart-hands.png",
+          "sha256": "af6dfaa56a0a45c0e33cd86bdb67551a4723b76ff947171c3be8a2f76fe0023a"
+        },
+        {
+          "bytes": 105230,
+          "path": "web/public/images/login-ownership-watermark.png",
+          "sha256": "e2c1c8f3baf4e0b6da6a7227b5bc5feab5afcada49b2b1132332a4aeb72469ba"
+        },
+        {
+          "bytes": 148136,
+          "path": "web/public/images/meal-breakfast.png",
+          "sha256": "6e04c176b28c4ace1533c7d9099a9135973fd4c58aff074be1595a85ea64addc"
+        },
+        {
+          "bytes": 93535,
+          "path": "web/public/images/meal-dinner.png",
+          "sha256": "2ff197e49afcea539873f00109d4727c8b6391ec4f54dc8653f26614b981a7a2"
+        },
+        {
+          "bytes": 93667,
+          "path": "web/public/images/meal-lunch.png",
+          "sha256": "445d2a2f1c2c7f68f2f53fc26bd96f4dffea327cf02c411e76692a3bffb50193"
+        },
+        {
+          "bytes": 3713,
+          "path": "web/public/images/pcosina-activity.png",
+          "sha256": "aa7fdf95dcf49fd0f3edcdaf61499c5be2e9418fd9ca809ced0e9cae42cc6659"
+        },
+        {
+          "bytes": 7400,
+          "path": "web/public/images/pcosina-average-daily-macros.png",
+          "sha256": "2722189e0d8c7dffd42243b7be01e23a187fc837189487aef4f1bc82a068b7a4"
+        },
+        {
+          "bytes": 2049,
+          "path": "web/public/images/pcosina-book.png",
+          "sha256": "b943ac7df7ba0832382d106c12b14966b368e09602b9f4880f6cbeafc79552ca"
+        },
+        {
+          "bytes": 6240,
+          "path": "web/public/images/pcosina-budgeting-disliked.png",
+          "sha256": "aa93eec0e0fd505679fad7aeefeb2c81100cc259a66f7ccfba8f6c0f56181788"
+        },
+        {
+          "bytes": 7212,
+          "path": "web/public/images/pcosina-budgeting-like.png",
+          "sha256": "1213b0ada086592649a0036be2ded0475ecaae5b67b896cc8e1396194b8bd2bd"
+        },
+        {
+          "bytes": 27724,
+          "path": "web/public/images/pcosina-calendar.png",
+          "sha256": "9c001bdaa85f736111218a3e81e740874ba16d28253776d0750bac970b214303"
+        },
+        {
+          "bytes": 3385,
+          "path": "web/public/images/pcosina-cart.png",
+          "sha256": "bdf05b632dd2d39c6d5589d6352ce779ee7ae937f0489bcc854cbf4046f20982"
+        },
+        {
+          "bytes": 2294,
+          "path": "web/public/images/pcosina-check.png",
+          "sha256": "c34918ebf82daeeaf760aa9a72675c5f249074362f3680ad0ce2f580c704a18a"
+        },
+        {
+          "bytes": 27812,
+          "path": "web/public/images/pcosina-clipboard-home.png",
+          "sha256": "39280ca5a3635865b6cabf5d39ebffe85ca8251f898ac50d062a15636be982a2"
+        },
+        {
+          "bytes": 27812,
+          "path": "web/public/images/pcosina-clipboard.png",
+          "sha256": "39280ca5a3635865b6cabf5d39ebffe85ca8251f898ac50d062a15636be982a2"
+        },
+        {
+          "bytes": 15633,
+          "path": "web/public/images/pcosina-corn.png",
+          "sha256": "5fc0390fe3c5f5179b99f6f8aeb39a1e8a5423bebeb3febc9cc207695ffcff69"
+        },
+        {
+          "bytes": 2422,
+          "path": "web/public/images/pcosina-email.png",
+          "sha256": "f45957f3e555591d7dbfd04de7d2c720a88b708d8a70a228bb16d38c8ce22e16"
+        },
+        {
+          "bytes": 5410,
+          "path": "web/public/images/pcosina-goal.png",
+          "sha256": "1fb134429dca0f854d9e4bc5d92fbd97ec41f356a7080fa01162e451586d8131"
+        },
+        {
+          "bytes": 327220,
+          "path": "web/public/images/pcosina-grocery-budget.png",
+          "sha256": "4fe2c945f674267ae8bbea76273aebfd5a9667907eccaaf292fc0be5fd7bd3f1"
+        },
+        {
+          "bytes": 12411,
+          "path": "web/public/images/pcosina-grocery-progress-background.png",
+          "sha256": "4979cd36c7a93a999a87ecadd59820415c147c4e0ab6ed8919b403e99088ccdc"
+        },
+        {
+          "bytes": 158675,
+          "path": "web/public/images/pcosina-header-notification.png",
+          "sha256": "9681f2eb7cc5ea94a3c416bfe14539840c3ca90bc64b787d78f809f3ffba0678"
+        },
+        {
+          "bytes": 156720,
+          "path": "web/public/images/pcosina-header-settings.png",
+          "sha256": "3d7dcc80125359b6033fe86d1e4929193614673b49612876ab6003de2a427216"
+        },
+        {
+          "bytes": 71624,
+          "path": "web/public/images/pcosina-logo.png",
+          "sha256": "51c39bdeb826ec57aff2c228b7cdb0508e69a298fc26f323ca6feb5b7697bd1f"
+        },
+        {
+          "bytes": 6479,
+          "path": "web/public/images/pcosina-meal-icon.png",
+          "sha256": "b38837d8fa8ef5a976acc4d6cfdfadd05d6218a9ab9deb968d76a620756ea171"
+        },
+        {
+          "bytes": 74887,
+          "path": "web/public/images/pcosina-nav-grocery.png",
+          "sha256": "e1b629420454caca4a963c46426152cdc0c5b9e7f2121fd28928a78744aac6d7"
+        },
+        {
+          "bytes": 43004,
+          "path": "web/public/images/pcosina-nav-home.png",
+          "sha256": "90c293f308ff9d398dc2beb36ce9a1dd3ad88563f6e1d845e67d86b628985626"
+        },
+        {
+          "bytes": 187099,
+          "path": "web/public/images/pcosina-nav-plan.png",
+          "sha256": "8d0e39a4dc252445ddbe0d8b8035a944428b60d2c0909143dccd3c486287cc40"
+        },
+        {
+          "bytes": 3713,
+          "path": "web/public/images/pcosina-nav-progress.png",
+          "sha256": "aa7fdf95dcf49fd0f3edcdaf61499c5be2e9418fd9ca809ced0e9cae42cc6659"
+        },
+        {
+          "bytes": 143701,
+          "path": "web/public/images/pcosina-nav-support.png",
+          "sha256": "63dff0ba0c00aaafd05cc5f0ca63fe3e98f92945682c7713da65663d52e7bc2a"
+        },
+        {
+          "bytes": 6479,
+          "path": "web/public/images/pcosina-next-meal.png",
+          "sha256": "b38837d8fa8ef5a976acc4d6cfdfadd05d6218a9ab9deb968d76a620756ea171"
+        },
+        {
+          "bytes": 13861,
+          "path": "web/public/images/pcosina-ready-to-shop.png",
+          "sha256": "5148cf94f6aff162830f67a73062cc3fafcb3ad3d6098bedf73a288c61f92bbb"
+        },
+        {
+          "bytes": 3178,
+          "path": "web/public/images/pcosina-send.png",
+          "sha256": "23923b857f1d5c21a6e0db36337d151e949d9b6ec02b28b3758b1c4e72c3853f"
+        },
+        {
+          "bytes": 93181,
+          "path": "web/public/images/pcosina-settings-gear.png",
+          "sha256": "baa51b8b085bff813a3c6afb43a7845bfdc1fb8a98292c14daac9e37dd729233"
+        },
+        {
+          "bytes": 35049,
+          "path": "web/public/images/pcosina-settings-profile-band.png",
+          "sha256": "159a05ea999c15ddead9bc52dc62cec8de35b0c63d53ee564c7e12dc03c905b3"
+        },
+        {
+          "bytes": 4592,
+          "path": "web/public/images/pcosina-tip.png",
+          "sha256": "7221aa4db9f2053f3fc5f5467a0de9280da281c661bb372df3f65543b8a91384"
+        },
+        {
+          "bytes": 6885,
+          "path": "web/public/images/pcosina-weekly-adherence.png",
+          "sha256": "76eff2aee765c073f2d0fef6b12bd1c28fc924bcd782015703deb7afe7232911"
+        },
+        {
+          "bytes": 38648,
+          "path": "web/public/images/pcosina-weekly-highlight.png",
+          "sha256": "f7da7692b6e6d90f93ebdf483053def0dd2ff582d458d4d9118afb033906af8a"
+        },
+        {
+          "bytes": 77125,
+          "path": "web/public/images/pcosina-weekly-progress-lock.png",
+          "sha256": "327fe12623ab95553b8cd11f018ac01599a348da0b24158346bbef39cc320b3b"
+        },
+        {
+          "bytes": 580,
+          "path": "web/public/manifest.webmanifest",
+          "sha256": "9b746a9534040691be4febf93dc40afb40cf65eab1fb5330374b90cb39699cf5"
+        },
+        {
+          "bytes": 3036,
+          "path": "web/public/service-worker.js",
+          "sha256": "450c9a45fd0599e3f68e3ed0a65aeaaa5d672b64f4c0c5d1885f0968c0a0bbc7"
+        },
+        {
+          "bytes": 144949,
+          "path": "web/src/App.tsx",
+          "sha256": "3a30826b389205c4742cf384851ed8873534f3e9076c218f25db4149cf18fa12"
+        },
+        {
+          "bytes": 2090,
+          "path": "web/src/PortfolioDemo.tsx",
+          "sha256": "3af18b360005f8c07e336d01cb932008038dc5f9966270ad613b9cd8e0d8bbd9"
+        },
+        {
+          "bytes": 22762,
+          "path": "web/src/domain/demo-recipes.json",
+          "sha256": "02a8ef7887b68ab3b667ab6e3107c8f1b039721ed733cbd042123406c61e6894"
+        },
+        {
+          "bytes": 37681,
+          "path": "web/src/domain/demo-verified-plan.json",
+          "sha256": "3c13d0b2b8949b7abca6f604d5b182c70098cbc542a20752dea663c881a826df"
+        },
+        {
+          "bytes": 1653,
+          "path": "web/src/domain/demo.ts",
+          "sha256": "c3f3782afb7295006f95b611abfba2371743582b56e9ca800bde0e014210c485"
+        },
+        {
+          "bytes": 1030,
+          "path": "web/src/domain/demoMode.test.ts",
+          "sha256": "e73194c3d9a97b154919ca50f5d01e18c9a16e9a3ef50126ac52da7dbc34db65"
+        },
+        {
+          "bytes": 427,
+          "path": "web/src/domain/demoMode.ts",
+          "sha256": "34312c5759ec02314cc7adbbaaa479d6c6a66a467ac4b4e38d5a093740831852"
+        },
+        {
+          "bytes": 1477,
+          "path": "web/src/domain/demoStorage.test.tsx",
+          "sha256": "308504b826256c6e580a37b7e16cc74f1fdcf608b88ee6701b74c238a480c7cf"
+        },
+        {
+          "bytes": 3198,
+          "path": "web/src/domain/demoStorage.ts",
+          "sha256": "33e0027643efbdba4b0410f67a7e31e30a889f842fd7cc739046e5f8da5e1c4f"
+        },
+        {
+          "bytes": 2226,
+          "path": "web/src/domain/grocery.ts",
+          "sha256": "ce014694d4a13aa47b373cd5c6abc84c51bc731665c751f50466524ec3ff5fd8"
+        },
+        {
+          "bytes": 1632,
+          "path": "web/src/domain/localFallback.test.ts",
+          "sha256": "5d2d22ddffdbf34c3057f88f9dbbf6e7bc7d89f989a69150beea8ad5a5978811"
+        },
+        {
+          "bytes": 1208,
+          "path": "web/src/domain/localFallback.ts",
+          "sha256": "552da8546656396742cdaac1e72696cd63e54f448e5fe0155bff25146d0af241"
+        },
+        {
+          "bytes": 2332,
+          "path": "web/src/domain/mealLogging.test.ts",
+          "sha256": "3b2b950cc7e06875d60d76f48b588584c36e9bc86921988a164282ba03d9f510"
+        },
+        {
+          "bytes": 1083,
+          "path": "web/src/domain/mealLogging.ts",
+          "sha256": "91b3c2ac3fc6a64ab8ec681bd99e7fc39c693ad51238c03ee1b49b7894946283"
+        },
+        {
+          "bytes": 2814,
+          "path": "web/src/domain/profile.ts",
+          "sha256": "9faa85a71c8c9f4c84a12cf37666399b33df258d3d5e6556725178639a85a522"
+        },
+        {
+          "bytes": 609,
+          "path": "web/src/env.d.ts",
+          "sha256": "ce3bbfb3d40a04119948884c82bfc52b7c7a046c56d754b7e47ac26ad43c95ce"
+        },
+        {
+          "bytes": 3720,
+          "path": "web/src/generated/design-tokens.css",
+          "sha256": "1220c55c792aeec26996a439b74156c1d901d3ded7bc78b6833c6c3f42f41356"
+        },
+        {
+          "bytes": 4271,
+          "path": "web/src/home-view.test.tsx",
+          "sha256": "3755cd240e50c9805df0caa89d113d99ddb27e8d4a65f8e739c81c321f304d6b"
+        },
+        {
+          "bytes": 1743,
+          "path": "web/src/main.tsx",
+          "sha256": "8857019cf20a6c256d742071209d3fa1d531346adeee955803f9056e1ed3bdd9"
+        },
+        {
+          "bytes": 10529,
+          "path": "web/src/plan-view.test.tsx",
+          "sha256": "8235e319188f16c34251da3c261d3b03354f0bcaf500d161eba0d468ccb37f91"
+        },
+        {
+          "bytes": 7920,
+          "path": "web/src/portfolio-demo.test.tsx",
+          "sha256": "d40be73b257a29910e7eaa29c459664d65619c484a295925131e796e06d05ec0"
+        },
+        {
+          "bytes": 1400,
+          "path": "web/src/portfolio-disclosures.test.tsx",
+          "sha256": "2202cd5d038c3fee98c1885b6b09c8b95c72fd64af0d9538cda1e683d7473cb9"
+        },
+        {
+          "bytes": 4251,
+          "path": "web/src/progress-view.test.tsx",
+          "sha256": "71651f314f32649386e9a16b3b7a7824aa9cc50d6d08d7abd28700d6c260ffe5"
+        },
+        {
+          "bytes": 5050,
+          "path": "web/src/recipe-details.test.tsx",
+          "sha256": "64b417ba8e08032bf18e8de81fb33afe2ffc9ae6afa3f8a9e8c05c2825021196"
+        },
+        {
+          "bytes": 6096,
+          "path": "web/src/service-worker.test.ts",
+          "sha256": "958f71ec1dc5c656bd13a80699475a20d69420efb7550d3318973ce31d1b75a1"
+        },
+        {
+          "bytes": 9789,
+          "path": "web/src/services/api.test.ts",
+          "sha256": "dfa6be161a424389ed58fae721154538ce534305d869caec35b587b1807fafb6"
+        },
+        {
+          "bytes": 6054,
+          "path": "web/src/services/api.ts",
+          "sha256": "c2712776255b12dfce89bddfae75afd8b288a8cc21555418ef87370bf8f7c5bf"
+        },
+        {
+          "bytes": 938,
+          "path": "web/src/services/cloudSync.test.ts",
+          "sha256": "3264d891b81b3613088bd8997076a4aad33c84189e080f4d057955d30f2c9f38"
+        },
+        {
+          "bytes": 12588,
+          "path": "web/src/services/cloudSync.ts",
+          "sha256": "8879cc48088280bffd303a94f779ff4267683a0fe6396a7b5fd30911c2a67586"
+        },
+        {
+          "bytes": 2180,
+          "path": "web/src/services/demoConnection.test.ts",
+          "sha256": "a5f1dd46959a9213e8368fab5e97b38e18b64d2f40bd0b79d6443d8fa8624aa3"
+        },
+        {
+          "bytes": 954,
+          "path": "web/src/services/demoConnection.ts",
+          "sha256": "111ca9a9559c643e82eb454e1a7a14f89a2792da18dd307a06c18c26c9ade6c4"
+        },
+        {
+          "bytes": 7167,
+          "path": "web/src/services/firebase.ts",
+          "sha256": "80a82abcbeaf14c4408e1b3ec654cf1c939630062baf284c36dbbd05d6754db5"
+        },
+        {
+          "bytes": 4906,
+          "path": "web/src/settings-view.test.tsx",
+          "sha256": "40360e99ba8059152dfe43829faaf5c161f3ee594b53316af638f43e3deb66d5"
+        },
+        {
+          "bytes": 1949,
+          "path": "web/src/storage/db.test.ts",
+          "sha256": "2da2689f9f9a3e6e68280dfc5bc7dc11ac74155ee491083cdbfe3fd00e1076f4"
+        },
+        {
+          "bytes": 13735,
+          "path": "web/src/storage/db.ts",
+          "sha256": "222a2358f7c1fa3d408226998c91ad68fff8d0632dbd5635cc20091e1998d944"
+        },
+        {
+          "bytes": 93443,
+          "path": "web/src/styles.css",
+          "sha256": "6e597d1d9afe2d4ad5be04626018d169cc4c9aefad3232e4f756b041c1028311"
+        },
+        {
+          "bytes": 30,
+          "path": "web/src/test/setup.ts",
+          "sha256": "063a1b601fd84ac4cdcc40a81a22b3c87d7d91875f8780d646500e4233bcf8cf"
+        },
+        {
+          "bytes": 5595,
+          "path": "web/src/types.ts",
+          "sha256": "b43fcadd398947d022598ce67f348a817592da5474b0c8bf769b7c24950be01d"
+        },
+        {
+          "bytes": 507,
+          "path": "web/tsconfig.json",
+          "sha256": "ccfb0d2c7b4c35a224762935ef838bec71bcd61b6a7c4bc3ef140f7a8b178701"
+        },
+        {
+          "bytes": 253,
+          "path": "web/tsconfig.node.json",
+          "sha256": "a6e1b3ff42f44dbb7de23d5deeacbad11db2c9d698c3a84d931b7a6615b813d3"
+        },
+        {
+          "bytes": 776,
+          "path": "web/vercel.json",
+          "sha256": "5fb9a5613db26b7a24151eb042f169391c3a34a3201f0421680819c7c8391e3d"
+        },
+        {
+          "bytes": 705,
+          "path": "web/vite.config.ts",
+          "sha256": "20bd1b874edf1f74c08787af08a8f16a323dc901565284e96c838e226f87981f"
+        }
+      ],
+      "workingTree": "clean"
+    },
+    "projectSlug": "pcosina",
+    "schemaVersion": 1,
+    "sourcePublic": true
+  },
+  "files": [
+    {
+      "role": "screenshot-grocery",
+      "sourcePath": "captures/pcosina-grocery.webp",
+      "targetPath": "public/images/pcosina-grocery.webp",
+      "portfolioUrl": "/images/pcosina-grocery.webp",
+      "bytes": 107414,
+      "sha256": "0f0f2ec8c5c5abe7c3f9db77d717dd1d649e239f1694a3ac7ff3eedd1c1575fd",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "screenshot-plan",
+      "sourcePath": "captures/pcosina-plan.webp",
+      "targetPath": "public/images/pcosina-plan.webp",
+      "portfolioUrl": "/images/pcosina-plan.webp",
+      "bytes": 105886,
+      "sha256": "f8dfbf9e46981930b3b332b1b5c36b9288ff5c9a12fccd57400fe14434d33ae4",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "verification",
+      "sourcePath": "evidence/verification.json",
+      "targetPath": "public/evidence/pcosina-preview-verification.json",
+      "portfolioUrl": "/evidence/pcosina-preview-verification.json",
+      "bytes": 5657,
+      "sha256": "7bcdb76e37fcf5ae4e9fc4df9b7f81b448f55de5a301aad45c4af9ca2f33c49b",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "metadata",
+      "sourcePath": "media/metadata.json",
+      "targetPath": "public/demos/pcosina/media/metadata.json",
+      "portfolioUrl": "/demos/pcosina/media/metadata.json",
+      "bytes": 12180,
+      "sha256": "4d595a2069bd89e5b1aa29c592fe2b8f19c570f773eede4880064bfcaf3bc044",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "stylesheet",
+      "sourcePath": "media/overview.css",
+      "targetPath": "public/demos/pcosina/media/overview.css",
+      "portfolioUrl": "/demos/pcosina/media/overview.css",
+      "bytes": 459,
+      "sha256": "f10148d103a947648e8fde09f9617168c87fbd11637290d6332028b9d64a06f3",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "avp",
+      "sourcePath": "media/pcosina-avp.mp4",
+      "targetPath": "public/demos/pcosina/media/pcosina-avp.mp4",
+      "portfolioUrl": "/demos/pcosina/media/pcosina-avp.mp4",
+      "bytes": 22880746,
+      "sha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "poster",
+      "sourcePath": "media/poster.jpg",
+      "targetPath": "public/demos/pcosina/media/poster.jpg",
+      "portfolioUrl": "/demos/pcosina/media/poster.jpg",
+      "bytes": 170708,
+      "sha256": "481d96b59aef83587b94ae8116d9ec08ab35ad0d2d96ec7450754caf1b6ea86a",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "captions",
+      "sourcePath": "media/walkthrough.vtt",
+      "targetPath": "public/demos/pcosina/media/walkthrough.vtt",
+      "portfolioUrl": "/demos/pcosina/media/walkthrough.vtt",
+      "bytes": 3697,
+      "sha256": "bc09bb0c849fa84903c79cfbe3952146a11925862758e1d2d939fadc59eb371a",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "transcript",
+      "sourcePath": "transcript.html",
+      "targetPath": "public/demos/pcosina/transcript.html",
+      "portfolioUrl": "/demos/pcosina/transcript.html",
+      "bytes": 6477,
+      "sha256": "d1861145a57b7dfa8506544f93615587712c50d4cf5c939be51e9498c4ea66a5",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    }
+  ],
+  "generatedOutputs": [
+    "src/content/generated/pcosina-showcase.json",
+    "docs/pcosina-package-import.json"
+  ]
+}

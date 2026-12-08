@@ -7,7 +7,10 @@
       await page.goto('http://127.0.0.1:4173/projects/' + slug)
       await page.locator('html[data-enhanced]').waitFor()
       const ownership = await page
-        .getByRole('heading', { name: 'Sole developer', exact: true })
+        .getByRole('heading', {
+          name: slug === 'pcosina' ? 'Development work' : 'Sole developer',
+          exact: true,
+        })
         .boundingBox()
       const opening = await page.locator('.case-opening-media').boundingBox()
       if (
@@ -31,12 +34,21 @@
         'http://127.0.0.1:4173/evidence/' + slug + '-verification.json',
       )
       const evidence = await record.json()
-      const expectedDate = slug === 'barion' ? '2026-12-06' : '2026-11-15'
-      if (record.status() !== 200 || evidence.executedOn !== expectedDate)
+      if (
+        record.status() !== 200 ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(evidence.executedOn)
+      )
         throw new Error('Verification unavailable')
+      if (slug === 'pcosina' && evidence.executedOn !== '2026-11-15')
+        throw new Error('PCOSina verification date mismatch')
+      if (slug === 'barion' && !words.includes(evidence.baseCommit.slice(0, 7)))
+        throw new Error(
+          'Barion case study revision disagrees with verification record',
+        )
       for (const hash of Object.values(evidence.sha256))
         if (!/^[a-f\d]{64}$/i.test(hash))
           throw new Error('Invalid evidence hash')
+      await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
       if ((await page.locator('.system-branch').count()) !== 2)
         throw new Error('Data boundaries missing')
       await page.screenshot({
@@ -67,6 +79,7 @@
         throw new Error('Scenario deep link stayed closed')
       if (slug === 'barion') {
         await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+        await page.getByRole('tab', { name: 'Experience', exact: true }).click()
         await page.locator('.recording-disclosure > summary').click()
         const video = page.locator('video')
         if (
@@ -118,9 +131,14 @@
       fullPage: true,
     })
     if (
-      (await page.locator('.portfolio-sidebar .sidebar-links a').count()) !== 6
+      (await page.locator('.portfolio-sidebar .sidebar-links a').count()) !==
+        7 ||
+      (await page.locator('.portfolio-sidebar .sidebar-group').count()) !== 2 ||
+      (await page
+        .locator('.portfolio-sidebar .sidebar-bottom a[href="/contact"]')
+        .count()) !== 1
     )
-      throw new Error('Primary navigation regression')
+      throw new Error('Grouped navigation regression')
     for (const href of ['/achievements', '/certifications']) {
       if ((await page.locator(`footer a[href="${href}"]`).count()) !== 1)
         throw new Error('Background route lost')

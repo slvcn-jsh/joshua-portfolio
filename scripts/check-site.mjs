@@ -3,9 +3,15 @@ import { resolve, relative, extname } from 'node:path'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { checkFocusLoopShowcase } from './check-focusloop-showcase.mjs'
+import { checkPcosinaShowcase } from './check-pcosina-showcase.mjs'
 import { checkProcuraShowcase } from './check-procura-showcase.mjs'
+import { checkResolveOpsShowcase } from './check-resolveops-showcase.mjs'
 import { checkFreshKeepShowcase } from './check-freshkeep-showcase.mjs'
 import { checkBarionShowcase } from './check-barion-showcase.mjs'
+import {
+  validateProductionRecognition,
+  validateStructuredRecognition,
+} from './lib/recognition-gate.mjs'
 import { spawnSync } from 'node:child_process'
 
 const root = resolve('dist')
@@ -25,17 +31,22 @@ const demoRoot = resolve(root, 'demos/focusloop')
 const demoPages = [
   resolve(demoRoot, 'index.html'),
   resolve(demoRoot, 'demo.html'),
+  resolve(demoRoot, 'media/transcript.html'),
   ...['index.html', 'demo.html', 'transcript.html'].map((name) =>
     resolve(root, 'demos/freshkeep', name),
   ),
   resolve(root, 'demos/pcosina/transcript.html'),
+  resolve(root, 'demos/resolveops/transcript.html'),
+  resolve(root, 'demos/procura/transcript.html'),
   resolve(root, 'demos/barion/transcript.html'),
 ]
 const htmlFiles = files.filter(
   (f) => f.endsWith('.html') && !demoPages.includes(f),
 )
 await checkFocusLoopShowcase(root)
+await checkPcosinaShowcase(root)
 await checkProcuraShowcase(root)
+await checkResolveOpsShowcase(root)
 await checkFreshKeepShowcase()
 await checkBarionShowcase(root)
 const androidShowcases = spawnSync(
@@ -49,6 +60,17 @@ assert.equal(
   androidShowcases.stderr || androidShowcases.stdout,
 )
 process.stdout.write(androidShowcases.stdout)
+const contractCheck = spawnSync(
+  process.execPath,
+  ['node_modules/tsx/dist/cli.mjs', 'scripts/check-showcase-contract.ts', root],
+  { encoding: 'utf8', env: process.env },
+)
+assert.equal(
+  contractCheck.status,
+  0,
+  contractCheck.stderr || contractCheck.stdout,
+)
+process.stdout.write(contractCheck.stdout)
 const titles = new Set()
 let checked = 0
 for (const file of htmlFiles) {
@@ -143,6 +165,25 @@ assert(
   !files.includes(resolve(root, 'images/resume-preview.webp')),
   'The former readable resume image must not be shipped',
 )
+for (const retired of [
+  'videos/barion-review.webm',
+  'images/barion-current-review.webp',
+  'images/barion-home.webp',
+  'images/barion-review.webp',
+  'images/projects/resolveops-queue.webp',
+  'images/previews/resolveops-queue-480.webp',
+  'images/previews/resolveops-queue-960.webp',
+  'images/projects/procura-approval.webp',
+  'images/projects/procura-mobile.webp',
+  'images/previews/procura-approval-480.webp',
+  'images/previews/procura-approval-960.webp',
+  'images/previews/procura-mobile-390.webp',
+]) {
+  assert(
+    !files.includes(resolve(root, retired)),
+    `Retired obsolete Barion asset must not be shipped: ${retired}`,
+  )
+}
 const expansionMedia = JSON.parse(
   await readFile('docs/project-expansion-media.json', 'utf8'),
 )
@@ -209,10 +250,156 @@ for (const file of files) {
     'Dependencies must not be copied to dist',
   )
 }
+const positiveFixtures = [
+  {
+    name: 'Legitimate 960w responsive srcset',
+    source: 'fixture-positive-960w.html',
+    text: '<img src="/images/captures/barion-dashboard-960.webp" srcset="/images/captures/barion-dashboard-960.webp 960w, /images/captures/barion-dashboard-1440.webp 1440w" alt="Barion" />',
+  },
+  {
+    name: 'Unrelated technical prose outside recognition scope',
+    source: 'fixture-positive-engineering.html',
+    text: '<section aria-label="Engineering">Alerts from 96 participants were processed in a synthetic benchmark. Top 5% latency placeholder.</section>',
+  },
+  {
+    name: 'Approved FEU Design Thinking recognition entry',
+    source: 'fixture-positive-feu.html',
+    text: '<section aria-label="Selected recognition">FEU Tech Design Thinking Summit and ITAM Design Jam — Champion · March 22, 2025</section>',
+  },
+]
+for (const fixture of positiveFixtures) {
+  const result = validateProductionRecognition([fixture])
+  assert.equal(
+    result.length,
+    0,
+    `Positive recognition fixture failed (${fixture.name}): ${JSON.stringify(result)}`,
+  )
+}
+
+const negativeFixtures = [
+  {
+    name: 'Unpublished CS Expo identifier',
+    source: 'fixture-negative-cs-expo.html',
+    text: '<article>CS Expo 2026: NEOSTALGIA</article>',
+    expectedCode: 'UNPUBLISHED_CS_EXPO',
+  },
+  {
+    name: 'Unsupported competition denominator',
+    source: 'fixture-negative-denominator.html',
+    text: '<section aria-label="Selected recognition">Champion among 96 teams</section>',
+    expectedCode: 'UNSUPPORTED_COMPETITION_DENOMINATOR',
+  },
+  {
+    name: 'Unsupported percentile followed by prose and closing tags',
+    source: 'fixture-negative-percentile.html',
+    text: '<section aria-label="Selected recognition">Top 5% in the competition. <span>Top 2.5%</span></section>',
+    expectedCode: 'UNSUPPORTED_COMPETITION_PERCENTILE',
+  },
+  {
+    name: 'Unapproved poster/recognition placeholder',
+    source: 'fixture-negative-placeholder.html',
+    text: '<section aria-label="Selected recognition">Research poster placeholder</section>',
+    expectedCode: 'UNAPPROVED_RECOGNITION_PLACEHOLDER',
+  },
+]
+for (const fixture of negativeFixtures) {
+  const result = validateProductionRecognition([fixture])
+  assert(
+    result.some((v) => v.code === fixture.expectedCode),
+    `Negative recognition fixture failed (${fixture.name}, expected ${fixture.expectedCode}): ${JSON.stringify(result)}`,
+  )
+}
+
+const structuredLeakCheck = validateStructuredRecognition(
+  [
+    {
+      id: 'pending-demo',
+      title: 'Unpublished Expo Finalist',
+      published: false,
+    },
+  ],
+  [
+    {
+      source: 'index.html',
+      text: '<main><p>Unpublished Expo Finalist</p></main>',
+    },
+  ],
+)
+assert(
+  structuredLeakCheck.some((v) => v.code === 'UNPUBLISHED_RECOGNITION_LEAKED'),
+  'Structured published:false leak fixture did not trigger',
+)
+const structuredHiddenCheck = validateStructuredRecognition(
+  [
+    {
+      id: 'pending-demo',
+      title: 'Unpublished Expo Finalist',
+      published: false,
+    },
+  ],
+  [
+    {
+      source: 'index.html',
+      text: '<main><p>Approved Portfolio Content</p></main>',
+    },
+  ],
+)
+assert.equal(
+  structuredHiddenCheck.length,
+  0,
+  'Structured unpublished entry flagged despite absence from rendered HTML',
+)
+
+const builtJsFiles = files.filter(
+  (f) => f.endsWith('.js') && relative(root, f).startsWith('assets'),
+)
+const builtRecognitionSurfaces = await Promise.all(
+  [...htmlFiles, ...builtJsFiles].map(async (file) => ({
+    source: relative(root, file),
+    text: await readFile(file, 'utf8'),
+  })),
+)
+const recognitionViolations = validateProductionRecognition(
+  builtRecognitionSurfaces,
+)
+assert.equal(
+  recognitionViolations.length,
+  0,
+  `CS Expo publication gate violation in built output: ${JSON.stringify(recognitionViolations)}`,
+)
+const ledgerCheck = spawnSync(
+  process.execPath,
+  [
+    'node_modules/tsx/dist/cli.mjs',
+    'scripts/check-recognition-ledger.ts',
+    root,
+  ],
+  { encoding: 'utf8', env: process.env },
+)
+assert.equal(ledgerCheck.status, 0, ledgerCheck.stderr || ledgerCheck.stdout)
+process.stdout.write(ledgerCheck.stdout)
+const homeHtml = await readFile(resolve(root, 'index.html'), 'utf8')
+for (const slug of [
+  'pcosina',
+  'barion',
+  'procura',
+  'focusloop',
+  'freshkeep',
+  'resolveops',
+]) {
+  assert(
+    homeHtml.includes(`id="showcase-${slug}"`),
+    `Home showcase missing static entry: ${slug}`,
+  )
+}
+assert(
+  !homeHtml.includes('data-rotating'),
+  'Retired carousel rotation attribute must not appear on Home',
+)
 const total = (await Promise.all(files.map((f) => stat(f)))).reduce(
   (n, s) => n + s.size,
   0,
 )
 console.log(
-  `PASS: ${htmlFiles.length} pages, ${checked} local references, headings, metadata, image attributes, PDF signature and public-file allowlist. ${(total / 1024).toFixed(0)} KB total output.`,
+  `PASS: ${htmlFiles.length} pages, ${checked} local references, headings, metadata, image attributes, PDF signature, CS Expo publication gate (with 960w fixture) and public-file allowlist. ${(total / 1024).toFixed(0)} KB total output.`,
 )

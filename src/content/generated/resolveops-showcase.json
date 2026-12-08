@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "resolveops",
+  "manifestSha256": "98d196657a2cb4b16a2e9ff6afccacb46e7f3d9007f5081c9bd68093c1f84aa0",
+  "sourcePublic": false,
+  "demoUrl": "https://resolveops-2vpc.onrender.com",
+  "packageSource": {
+    "baselineRevision": "894ab63d6fdcc22f210b22499b3b1397fee574bb",
+    "workingTree": "clean",
+    "changesSha256": null
+  },
+  "revisions": {
+    "testedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+    "testedDate": "2026-12-06",
+    "mediaRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+    "mediaDate": "2026-12-08",
+    "observedDeployedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+    "observedDeployedAt": "2026-12-06T06:43:39.951Z",
+    "deploymentStatusNote": "a52efee was observed deployed on the hosted service on 2026-12-06 (hosted browser acceptance showed Build a52efee). The package is not evidence of the current endpoint; re-observe /api/v1/releases/current before stating a current revision.",
+    "attributionNote": "Tested revision a52efee is CI-verified. Packaging baseline 23e28a7 adds documentation only. Media were captured locally on 2026-12-08, not from the deployed service."
+  },
+  "demo": {
+    "resetSupported": true,
+    "resetNote": "Reset demo replaces the visitor's own temporary workspace; previous session and tickets stop resolving.",
+    "signupRequired": false,
+    "visitorIsolation": "Each visitor receives an independent temporary fictional organization with Secure/HttpOnly host cookies; cross-visitor ticket reads return 404.",
+    "workspaceHours": 2,
+    "uploadsEnabled": false,
+    "integrationsEnabled": false,
+    "coldWakeNote": "The free host sleeps when idle; the first request can take about 40-60 seconds to wake.",
+    "rateLimitNote": "The edge applies an intentional per-visitor request budget (120 requests/minute, burst 40); unthrottled automation receives HTTP 503."
+  },
+  "avp": {
+    "src": "/demos/resolveops/media/resolveops-avp.mp4",
+    "poster": "/demos/resolveops/media/poster.jpg",
+    "vttSrc": "/demos/resolveops/media/walkthrough.vtt",
+    "transcriptHref": "/demos/resolveops/transcript.html",
+    "durationSeconds": 81.9,
+    "durationLabel": "82 seconds",
+    "resolution": "1280×720",
+    "fileSizeLabel": "2.7 MB",
+    "downloadLabel": "Download recording (MP4, 2.7 MB)",
+    "captureMethod": "narrated-local-disposable-instance-capture-sequence",
+    "narrationKind": "synthetic-speech",
+    "voice": "Microsoft Zira Desktop",
+    "captureObservedOn": "2026-12-08",
+    "sourceAttribution": "local-disposable-instance; tested-revision-a52efee",
+    "captionsMode": "webvtt",
+    "isVerbatimTranscript": true,
+    "chapters": [
+      {
+        "key": "overview",
+        "title": "One request, followed from report to resolution.",
+        "clipSeconds": 10.97
+      },
+      {
+        "key": "requester",
+        "title": "Each requester sees only their own work.",
+        "clipSeconds": 10.58
+      },
+      {
+        "key": "report",
+        "title": "Report an incident to a support team.",
+        "clipSeconds": 9.89
+      },
+      {
+        "key": "agent",
+        "title": "Switch roles inside the same workspace.",
+        "clipSeconds": 9.76
+      },
+      {
+        "key": "handling",
+        "title": "Every change is saved with an activity record.",
+        "clipSeconds": 11.38
+      },
+      {
+        "key": "closure",
+        "title": "Confirmation closes the ticket.",
+        "clipSeconds": 8.11
+      },
+      {
+        "key": "governance",
+        "title": "Permissions are enforced by the server.",
+        "clipSeconds": 11.77
+      },
+      {
+        "key": "boundaries",
+        "title": "Start again whenever you like.",
+        "clipSeconds": 12.59
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "role": "workspace",
+      "portfolioUrl": "/images/resolveops-current-workspace.webp",
+      "width": 1440,
+      "height": 900,
+      "captureObservedOn": "2026-12-08",
+      "sourceRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "historical": false,
+      "attributionNote": "Captured 2026-12-08 from a local disposable demo instance of the workspace layout; application code matches tested a52efee (later history is documentation-only). Not a capture of the public deployment."
+    },
+    {
+      "role": "mobile",
+      "portfolioUrl": "/images/resolveops-current-mobile.webp",
+      "width": 390,
+      "height": 844,
+      "captureObservedOn": "2026-12-08",
+      "sourceRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "historical": false,
+      "attributionNote": "Captured 2026-12-08 from a local disposable demo instance of the mobile layout; application code matches tested a52efee (later history is documentation-only). Not a capture of the public deployment."
+    }
+  ],
+  "evidenceSummary": {
+    "url": "/evidence/resolveops-showcase-verification.json",
+    "historicalUrl": "/evidence/resolveops-verification.json",
+    "testedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+    "testedDate": "2026-12-06",
+    "hostedObservedOn": "2026-12-06",
+    "mediaCapturedOn": "2026-12-08",
+    "privateSource": true
+  }
+}

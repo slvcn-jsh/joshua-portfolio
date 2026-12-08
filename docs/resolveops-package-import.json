@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "resolveops",
+  "manifestSha256": "98d196657a2cb4b16a2e9ff6afccacb46e7f3d9007f5081c9bd68093c1f84aa0",
+  "packageSource": {
+    "baselineRevision": "894ab63d6fdcc22f210b22499b3b1397fee574bb",
+    "workingTree": "clean",
+    "changesSha256": null
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "projectSlug": "resolveops",
+    "repositoryUrl": "private",
+    "packageSource": {
+      "baselineRevision": "894ab63d6fdcc22f210b22499b3b1397fee574bb",
+      "workingTree": "clean",
+      "changesSha256": null
+    },
+    "revisions": {
+      "testedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "testedDate": "2026-12-06",
+      "mediaRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "mediaDate": "2026-12-08",
+      "observedDeployedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "observedDeployedAt": "2026-12-06T06:43:39.951Z",
+      "deploymentStatusNote": "a52efee was observed deployed on the hosted service on 2026-12-06 (hosted browser acceptance showed Build a52efee). The package is not evidence of the current endpoint; re-observe /api/v1/releases/current before stating a current revision.",
+      "attributionNote": "Tested revision a52efee is CI-verified. Packaging baseline 23e28a7 adds documentation only. Media were captured locally on 2026-12-08, not from the deployed service."
+    },
+    "demo": {
+      "kind": "external-launch",
+      "url": "https://resolveops-2vpc.onrender.com",
+      "resetSupported": true,
+      "resetNote": "Reset demo replaces the visitor's own temporary workspace; previous session and tickets stop resolving.",
+      "signupRequired": false,
+      "visitorIsolation": "Each visitor receives an independent temporary fictional organization with Secure/HttpOnly host cookies; cross-visitor ticket reads return 404.",
+      "workspaceHours": 2,
+      "uploadsEnabled": false,
+      "integrationsEnabled": false,
+      "sourceVisibility": "private",
+      "coldWakeNote": "The free host sleeps when idle; the first request can take about 40-60 seconds to wake.",
+      "rateLimitNote": "The edge applies an intentional per-visitor request budget (120 requests/minute, burst 40); unthrottled automation receives HTTP 503."
+    },
+    "avp": {
+      "status": "approved",
+      "durationSeconds": 81.9,
+      "width": 1280,
+      "height": 720,
+      "captureMethod": "narrated-local-disposable-instance-capture-sequence",
+      "narrationKind": "synthetic-speech",
+      "voice": "Microsoft Zira Desktop",
+      "captureObservedOn": "2026-12-08",
+      "sourceAttribution": "local-disposable-instance; tested-revision-a52efee",
+      "captionsMode": "webvtt",
+      "isVerbatimTranscript": true,
+      "chapters": [
+        {
+          "key": "overview",
+          "title": "One request, followed from report to resolution.",
+          "screenshot": "01-entry.png",
+          "clipSeconds": 10.97
+        },
+        {
+          "key": "requester",
+          "title": "Each requester sees only their own work.",
+          "screenshot": "02-requester-dashboard.png",
+          "clipSeconds": 10.58
+        },
+        {
+          "key": "report",
+          "title": "Report an incident to a support team.",
+          "screenshot": "03-create-ticket.png",
+          "clipSeconds": 9.89
+        },
+        {
+          "key": "agent",
+          "title": "Switch roles inside the same workspace.",
+          "screenshot": "04-agent-queue.png",
+          "clipSeconds": 9.76
+        },
+        {
+          "key": "handling",
+          "title": "Every change is saved with an activity record.",
+          "screenshot": "05-agent-handling.png",
+          "clipSeconds": 11.38
+        },
+        {
+          "key": "closure",
+          "title": "Confirmation closes the ticket.",
+          "screenshot": "06-requester-closure.png",
+          "clipSeconds": 8.11
+        },
+        {
+          "key": "governance",
+          "title": "Permissions are enforced by the server.",
+          "screenshot": "07-admin-governance.png",
+          "clipSeconds": 11.77
+        },
+        {
+          "key": "boundaries",
+          "title": "Start again whenever you like.",
+          "screenshot": "08-reset-and-boundaries.png",
+          "clipSeconds": 12.59
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "role": "workspace",
+        "file": "captures/resolveops-workspace.webp",
+        "width": 1440,
+        "height": 900,
+        "captureObservedOn": "2026-12-08",
+        "sourceRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+        "historical": false,
+        "attributionNote": "Captured 2026-12-08 from a local disposable demo instance of the workspace layout; application code matches tested a52efee (later history is documentation-only). Not a capture of the public deployment."
+      },
+      {
+        "role": "mobile",
+        "file": "captures/resolveops-mobile.webp",
+        "width": 390,
+        "height": 844,
+        "captureObservedOn": "2026-12-08",
+        "sourceRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+        "historical": false,
+        "attributionNote": "Captured 2026-12-08 from a local disposable demo instance of the mobile layout; application code matches tested a52efee (later history is documentation-only). Not a capture of the public deployment."
+      }
+    ],
+    "evidence": {
+      "file": "evidence/verification.json",
+      "kind": "sanitized-producer-verification",
+      "contentEncoding": "utf8-lf"
+    },
+    "files": [
+      {
+        "role": "screenshot-mobile",
+        "sourcePath": "captures/resolveops-mobile.webp",
+        "portfolioPath": "/images/resolveops-current-mobile.webp",
+        "bytes": 35522,
+        "sha256": "7d4bcabf64dd6b94e2cd79eca55d512711f2a61bf2f98f7fc9e48a31212f2a87",
+        "encoding": "binary"
+      },
+      {
+        "role": "screenshot-workspace",
+        "sourcePath": "captures/resolveops-workspace.webp",
+        "portfolioPath": "/images/resolveops-current-workspace.webp",
+        "bytes": 76990,
+        "sha256": "ff9ce157407d42d6d5d81dc3cf05a7452438df86fae2b70d074f1d07dd5b9d9e",
+        "encoding": "binary"
+      },
+      {
+        "role": "verification",
+        "sourcePath": "evidence/verification.json",
+        "portfolioPath": "/evidence/resolveops-showcase-verification.json",
+        "bytes": 2368,
+        "sha256": "f937f25628f7b576371ab832bbf17678421a2a8b94469b16ce166a33e5f18163",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "metadata",
+        "sourcePath": "media/metadata.json",
+        "portfolioPath": "/demos/resolveops/media/metadata.json",
+        "bytes": 2510,
+        "sha256": "7a81d54d96a1656b82ed81999e78588c92a3daf3fae72a8b134d6034c8080c6d",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "stylesheet",
+        "sourcePath": "media/overview.css",
+        "portfolioPath": "/demos/resolveops/media/overview.css",
+        "bytes": 1853,
+        "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "poster",
+        "sourcePath": "media/poster.jpg",
+        "portfolioPath": "/demos/resolveops/media/poster.jpg",
+        "bytes": 118276,
+        "sha256": "516778e0493028ae77e9305a7a3bdba0b1296838eb07f7b666fa183da4f01a5c",
+        "encoding": "binary"
+      },
+      {
+        "role": "avp",
+        "sourcePath": "media/resolveops-avp.mp4",
+        "portfolioPath": "/demos/resolveops/media/resolveops-avp.mp4",
+        "bytes": 2789530,
+        "sha256": "d803f0bee64f2bc479219ea51f14d5f390a65d817229e25a3d5ad4f5e22711b7",
+        "encoding": "binary"
+      },
+      {
+        "role": "captions",
+        "sourcePath": "media/walkthrough.vtt",
+        "portfolioPath": "/demos/resolveops/media/walkthrough.vtt",
+        "bytes": 1975,
+        "sha256": "430f6a9e812b1590029ad834ed0e69cefde9b9755c9491984426b1764dc99e45",
+        "encoding": "utf8-lf"
+      },
+      {
+        "role": "transcript",
+        "sourcePath": "transcript.html",
+        "portfolioPath": "/demos/resolveops/transcript.html",
+        "bytes": 5671,
+        "sha256": "141c027faa42f37bada31329b1c1503ca48e50c9af5461fcde09a6510e82d502",
+        "encoding": "utf8-lf"
+      }
+    ]
+  },
+  "files": [
+    {
+      "role": "screenshot-mobile",
+      "sourcePath": "captures/resolveops-mobile.webp",
+      "targetPath": "public/images/resolveops-current-mobile.webp",
+      "portfolioUrl": "/images/resolveops-current-mobile.webp",
+      "bytes": 35522,
+      "sha256": "7d4bcabf64dd6b94e2cd79eca55d512711f2a61bf2f98f7fc9e48a31212f2a87",
+      "encoding": "binary"
+    },
+    {
+      "role": "screenshot-workspace",
+      "sourcePath": "captures/resolveops-workspace.webp",
+      "targetPath": "public/images/resolveops-current-workspace.webp",
+      "portfolioUrl": "/images/resolveops-current-workspace.webp",
+      "bytes": 76990,
+      "sha256": "ff9ce157407d42d6d5d81dc3cf05a7452438df86fae2b70d074f1d07dd5b9d9e",
+      "encoding": "binary"
+    },
+    {
+      "role": "verification",
+      "sourcePath": "evidence/verification.json",
+      "targetPath": "public/evidence/resolveops-showcase-verification.json",
+      "portfolioUrl": "/evidence/resolveops-showcase-verification.json",
+      "bytes": 2368,
+      "sha256": "f937f25628f7b576371ab832bbf17678421a2a8b94469b16ce166a33e5f18163",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "metadata",
+      "sourcePath": "media/metadata.json",
+      "targetPath": "public/demos/resolveops/media/metadata.json",
+      "portfolioUrl": "/demos/resolveops/media/metadata.json",
+      "bytes": 2510,
+      "sha256": "7a81d54d96a1656b82ed81999e78588c92a3daf3fae72a8b134d6034c8080c6d",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "stylesheet",
+      "sourcePath": "media/overview.css",
+      "targetPath": "public/demos/resolveops/media/overview.css",
+      "portfolioUrl": "/demos/resolveops/media/overview.css",
+      "bytes": 1853,
+      "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "poster",
+      "sourcePath": "media/poster.jpg",
+      "targetPath": "public/demos/resolveops/media/poster.jpg",
+      "portfolioUrl": "/demos/resolveops/media/poster.jpg",
+      "bytes": 118276,
+      "sha256": "516778e0493028ae77e9305a7a3bdba0b1296838eb07f7b666fa183da4f01a5c",
+      "encoding": "binary"
+    },
+    {
+      "role": "avp",
+      "sourcePath": "media/resolveops-avp.mp4",
+      "targetPath": "public/demos/resolveops/media/resolveops-avp.mp4",
+      "portfolioUrl": "/demos/resolveops/media/resolveops-avp.mp4",
+      "bytes": 2789530,
+      "sha256": "d803f0bee64f2bc479219ea51f14d5f390a65d817229e25a3d5ad4f5e22711b7",
+      "encoding": "binary"
+    },
+    {
+      "role": "captions",
+      "sourcePath": "media/walkthrough.vtt",
+      "targetPath": "public/demos/resolveops/media/walkthrough.vtt",
+      "portfolioUrl": "/demos/resolveops/media/walkthrough.vtt",
+      "bytes": 1975,
+      "sha256": "430f6a9e812b1590029ad834ed0e69cefde9b9755c9491984426b1764dc99e45",
+      "encoding": "utf8-lf"
+    },
+    {
+      "role": "transcript",
+      "sourcePath": "transcript.html",
+      "targetPath": "public/demos/resolveops/transcript.html",
+      "portfolioUrl": "/demos/resolveops/transcript.html",
+      "bytes": 5671,
+      "sha256": "141c027faa42f37bada31329b1c1503ca48e50c9af5461fcde09a6510e82d502",
+      "encoding": "utf8-lf"
+    }
+  ],
+  "generatedOutputs": [
+    "src/content/generated/resolveops-showcase.json"
+  ]
+}

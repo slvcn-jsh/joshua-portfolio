@@ -9,20 +9,38 @@ const sections = [
   ['learnings', 'Lessons & next steps'],
 ]
 
-export function CaseContents() {
+export function CaseContents({
+  activeDestination,
+  onNavigateSection,
+}: {
+  activeDestination?: 'overview' | 'experience' | 'engineering'
+  onNavigateSection?: (sectionId: string) => void
+}) {
   const [active, setActive] = useState<string | null>(null)
   useEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
       const threshold = Math.min(window.innerHeight * 0.25, 180)
-      let current = sections[0][0]
-      for (const [id] of sections) {
-        if (
-          (document.getElementById(id)?.getBoundingClientRect().top ??
-            Infinity) <= threshold
-        )
-          current = id
+      const visible = sections.filter(([id]) => {
+        const el = document.getElementById(id)
+        return Boolean(el && el.offsetParent !== null)
+      })
+      let current = (visible[0] ?? sections[0])[0]
+      for (const [id] of visible) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= threshold) current = id
+      }
+      const hashId = window.location.hash.replace(/^#/, '')
+      if (
+        hashId &&
+        visible.some(([id]) => id === hashId) &&
+        current === (visible[0] ?? sections[0])[0]
+      ) {
+        const hashEl = document.getElementById(hashId)
+        if (hashEl && hashEl.getBoundingClientRect().top < window.innerHeight) {
+          current = hashId
+        }
       }
       setActive(current)
     }
@@ -32,12 +50,14 @@ export function CaseContents() {
     schedule()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    window.addEventListener('hashchange', schedule)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      window.removeEventListener('hashchange', schedule)
     }
-  }, [])
+  }, [activeDestination])
   const links = (
     <>
       {sections.map(([id, label], index) => (
@@ -54,16 +74,9 @@ export function CaseContents() {
               event.altKey
             )
               return
-            const section = document.getElementById(id)
-            const heading = section?.querySelector('h2')
-            if (heading) {
-              event.preventDefault()
-              if (window.location.hash !== `#${id}`)
-                window.history.pushState(null, '', `#${id}`)
-              section?.scrollIntoView({ block: 'start', behavior: 'instant' })
-              heading.tabIndex = -1
-              heading.focus({ preventScroll: true })
-            }
+            event.preventDefault()
+            onNavigateSection?.(id)
+            setActive(id)
           }}
         >
           <span>0{index + 1}</span>

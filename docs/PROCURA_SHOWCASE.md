@@ -1,45 +1,51 @@
-# Procura live demo in the existing portfolio
+# Procura live demo and canonical showcase package
 
-Implemented on December 6, 2026. The owner authorized updating and publishing the Procura integration in the existing `joshuasalvacion.dev` portfolio.
+The Procura case study presents the live procurement demonstration at
+`https://procura-mauve.vercel.app` alongside its canonical 9-payload Phase 6
+showcase package (`docs/procura-package-import.json`,
+`src/content/generated/procura-showcase.json`).
 
-## Visitor paths
+## Visitor paths and boundaries
 
-- The Procura home-carousel slide and project collection card expose the existing live application.
-- `/projects/procura` includes a live-demo action and a prominent **Try the procurement workflow** introduction under **Inside the application**.
-- **Try live demo** opens `https://procura-mauve.vercel.app` in a new tab with `noopener noreferrer`. Visitors choose **Start guided demo** or **Explore read-only** without signup or manual credential entry.
-- Content describes the persisted request → decision → order → receiving → inventory → audit/reporting workflow and identifies shared fictional data, protected demo administration and separate company records.
+- The Procura home-carousel slide, project collection card, case-study header,
+  and **Try the procurement workflow** showcase link to
+  `https://procura-mauve.vercel.app` in a new tab with `noopener noreferrer`
+  (no signup or manual password entry).
+- **Watch the Procura AVP** mounts an opt-in `72 seconds` (`1280×720`)
+  walkthrough recorded locally on a temporary PostgreSQL 17 cluster
+  (`DEMO_MODE=1`, synthetic speech via Microsoft Zira Desktop, 16 English
+  WebVTT cues, and verbatim script-free transcript at
+  `/demos/procura/transcript.html`).
+- Content describes the persisted request → decision → order → receiving →
+  inventory → audit/reporting workflow and explicitly preserves private-source
+  restrictions (`publishedSourceCommitVerified: false` over unpublished dirty
+  working tree on baseline `9e83d7c`), shared fictional database boundaries
+  (visitors share one workspace, `resetSupported: false`), and read-only account
+  administration.
 
-The existing portfolio site and Procura application are reused. No domain, iframe permission, public source link, identity bypass or new hosting service is required. Demo access continues through the application's server authentication.
+## Captures, evidence, and retired legacy assets
 
-## Reviewed captures and evidence
-
-Two real application captures replace the older request-only presentation:
-
-| Asset                      | Dimensions  | Scope                                                                                           |
-| -------------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `procura-workspace.webp`   | 1440 × 1100 | Authenticated inventory balances and reconciliation using a controlled local synthetic database |
-| `procura-demo-mobile.webp` | 390 × 844   | First viewport of the mobile demo entry; additional role cards continue below                   |
-
-`procura-media-manifest.json` records original PNG hashes, published WebP hashes, sizes and dimensions. Conversion uses WebP compression and metadata stripping only. Three responsive derivatives are appended to `preview-asset-manifest.json`; existing media, resume and certification files remain unchanged. No business records were changed for capture.
-
-`public/evidence/procura-verification.json` is a sanitized summary of the application's December 5 results: 168 API/PostgreSQL tests, 245 ordinary browser assertions and 27 live checks, with the remaining client/tooling counts and limits distinguished. Publishing the portfolio does not rerun those application suites. It includes no credentials, connection strings, private repository URLs, raw logs or company records.
+- **Preserved December 6 captures (`docs/procura-media-manifest.json`):**
+  `public/images/projects/procura-workspace.webp` (`1440×1100`, `94,626` B) and
+  `public/images/projects/procura-demo-mobile.webp` (`390×844`, `25,400` B)
+  plus their three preview derivatives remain preserved byte-for-byte.
+- **Preserved & canonical evidence:** Historical Dec 5/6 summary
+  `public/evidence/procura-verification.json` (`3,148` B, SHA-256
+  `5fda007d5079fdebbe4042d7ee11e5d8280c59747a8d9e138ab4f17cc66efcfb`) remains
+  untouched, keeping local PG16 verification (`168` API/PG, `24` client, `6`
+  helper, `245` ordinary browser, `24` portfolio browser), Dec 5 hosted PG18
+  verification (`27` live checks on `dpl_C5TKBgoRVGe6JQYehepkrixcoKTr`), and
+  5-seed DSR comparisons separate from the `2026-12-08` PG17 local AVP
+  documented in `/evidence/procura-showcase-verification.json`.
+- **Retired unused assets:** `public/images/projects/procura-approval.webp`,
+  `public/images/projects/procura-mobile.webp`, and their three preview
+  derivatives (`procura-approval-480.webp`, `procura-approval-960.webp`,
+  `procura-mobile-390.webp`) have zero active consumers and have been removed
+  and blocked by `scripts/check-site.mjs`.
 
 ## Verification
 
-`npm run check` verifies lint, types, build/prerender, existing assets and routes, new live links, public evidence and capture hashes/dimensions. The focused portfolio workflow runs with:
-
-```text
-npm run test:browser -- --suite=procura
-npm run test:browser -- --suite=procura --engine=firefox
-npm run test:browser -- --suite=procura --engine=webkit
-```
-
-The suite covers the case study at 320/390/768/1440 pixels, homepage and collection CTAs, new-tab safety, keyboard access, image viewing, evidence attribution and resource/runtime/CSP errors. Local popup checks use a controlled response so CI does not depend on the separately hosted application. `--suite=procura --live` checks the actual public portfolio without response interception or application login.
-
-The ordinary site gate has passed with all 15 primary pages, 761 internal references, both reviewed Procura captures and the existing FocusLoop asset hashes. A full audit reports zero known vulnerabilities. The initial whole-repository formatting command exposed pre-existing Windows checkout/style warnings; only changed files are formatted for this task. Publication, hosted CI and actual live verification are recorded separately in `RELEASE_STATUS.md` after completion.
-
-Concurrent ResolveOps integration is coordinated through Orca and remains truthful about its pending public application access. The combined release must also preserve the latest FreshKeep work from `origin/main` before promotion.
-
-## Published result
-
-Published to the existing portfolio on December 6. Runtime revision `e3c2cf6` includes the latest FreshKeep work and passed hosted CI on both feature and main branches. All18 Chromium suites and Firefox/WebKit compatibility passed. Actual public Procura checks passed51 assertions at320/390/768/1440px; ResolveOps pending access, FocusLoop interaction and FreshKeep interaction were also verified online. See `PROCURA_PORTFOLIO_RELEASE_VERIFICATION.json` and `RELEASE_STATUS.md` for exact deployment IDs, reports and retained limitations.
+- `npm run test:procura-importer`
+- `npm run check`
+- `node scripts/browser-smoke.mjs --suite=procura`
+- `node scripts/browser-smoke.mjs --suite=optimization`

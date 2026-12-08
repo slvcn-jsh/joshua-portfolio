@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "pcosina",
+  "sourcePublic": true,
+  "repositoryUrl": "https://github.com/slvcn-jsh/PCOSina",
+  "publicBaselineRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+  "workingTree": "clean",
+  "publishedSourceCommitVerified": false,
+  "revisions": {
+    "testedRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+    "testedDate": "2026-12-08",
+    "historicalHostingCorrection": "3209c5be657b8e3b161fbb25f4eb18a18dd0e912",
+    "mediaRevision": null,
+    "mediaDate": "2026-12-06",
+    "observedDeployedRevision": null,
+    "observedDeployedAt": null,
+    "captureRevision": null
+  },
+  "avp": {
+    "status": "approved-retained",
+    "src": "/demos/pcosina/media/pcosina-avp.mp4",
+    "poster": "/demos/pcosina/media/poster.jpg",
+    "vttSrc": "/demos/pcosina/media/walkthrough.vtt",
+    "transcriptHref": "/demos/pcosina/transcript.html",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 160,
+    "durationLabel": "160 seconds",
+    "resolution": "1920×1080",
+    "fileSizeLabel": "21.8 MB",
+    "kind": "historical-edited-project-presentation",
+    "masterFilename": "PCOSINA_AVP_FINAL_MASTER_4K_CAPTIONED.mp4",
+    "preparedOn": "2026-12-06",
+    "isVerbatimTranscript": true,
+    "independentListeningReviewed": false,
+    "fullSoundAuditCompleted": false,
+    "utteranceCount": 41,
+    "rightsNote": "Owner supplied/approved film retained; independent component-level voice/music/footage/screenshot redistribution clearance is not established."
+  },
+  "demo": {
+    "kind": "separately-hosted-genuine-browser-companion",
+    "configurationVariable": "PCOSINA_PREVIEW_URL",
+    "query": "?demo=1&embed=1",
+    "persistence": "visitor-local IndexedDB and prefixed localStorage",
+    "resetSupported": true,
+    "resetNote": "Clears demo browser state; does not delete Firebase anonymous accounts or backend request/job records.",
+    "acceptanceScope": "saved-plan exploration and local automated behavior; hosted live planning unverified",
+    "limits": [
+      "Browser is separate from Kotlin/Compose and native persistence.",
+      "Background reminders and support-message delivery are unavailable in the browser.",
+      "A health response does not prove authenticated generation or swaps.",
+      "Starting week is historical captured solver output; capture-time planner/catalog/profile lineage is incomplete.",
+      "Dates/IDs are rebased for display; no fictional meal history is seeded."
+    ],
+    "liveRequirements": [
+      "Available backend and current response schema",
+      "Firebase anonymous authentication",
+      "reCAPTCHA Enterprise App Check",
+      "Exact authorized origins/domains and separate-origin hosting"
+    ],
+    "unconfiguredFallback": "Companion unavailable; explore the saved media and historical captures."
+  },
+  "screenshots": [
+    {
+      "role": "plan",
+      "portfolioUrl": "/images/pcosina-plan.webp",
+      "width": 784,
+      "height": 1745,
+      "originalsRecovered": false
+    },
+    {
+      "role": "grocery",
+      "portfolioUrl": "/images/pcosina-grocery.webp",
+      "width": 784,
+      "height": 1745,
+      "originalsRecovered": false
+    }
+  ],
+  "ownership": {
+    "soleDeveloperClaim": false,
+    "projectCredit": "Developed by Quadrant (retained film closing credit)",
+    "researchTeam": "Quadrant",
+    "researchAuthors": [
+      "Larraine Carmelite R. Geronimo",
+      "Janelle P. Facto",
+      "Hanna P. Libut",
+      "Joshua E. Salvacion"
+    ],
+    "individual": "Joshua E. Salvacion is a research coauthor; exact individual software responsibilities await owner confirmation.",
+    "recognition": "pending approved evidence; no public award claim"
+  },
+  "evidenceSummary": {
+    "url": "/evidence/pcosina-preview-verification.json",
+    "executedOn": "2026-12-08",
+    "baselineRevision": "39ba03e96ace06f27c20642e99b0aaa430057b1d",
+    "webTestFiles": 16,
+    "webTestsPassed": 92,
+    "backendTestsPassed": 159,
+    "hostedLivePlanningVerified": false,
+    "androidDeviceVerified": false
+  }
+}

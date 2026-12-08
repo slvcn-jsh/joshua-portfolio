@@ -1,6 +1,9 @@
 import {
+  Bot,
   BrainCircuit,
+  Cloud,
   CodeXml,
+  Cpu,
   Database,
   FileSearch,
   GitPullRequest,
@@ -8,8 +11,10 @@ import {
   MonitorCheck,
   Network,
   Plug,
+  Terminal,
   TestTubeDiagonal,
   Workflow,
+  Wrench,
 } from 'lucide-react'
 
 const brands: Record<string, string> = {
@@ -22,6 +27,7 @@ const brands: Record<string, string> = {
   React: 'react.svg',
   FastAPI: 'fastapi.svg',
   Firebase: 'firebase.svg',
+  Supabase: 'supabase.svg',
   'Supabase integration': 'supabase.svg',
   SQLite: 'sqlite.svg',
   'Expo SQLite': 'sqlite.svg',
@@ -30,6 +36,7 @@ const brands: Record<string, string> = {
   GitHub: 'github.svg',
   'Android Studio': 'androidstudio.svg',
   Vite: 'vite.svg',
+  Render: 'render.svg',
   'Render configuration': 'render.svg',
   Gmail: 'gmail.svg',
   LinkedIn: 'linkedin.png',
@@ -44,6 +51,12 @@ const brands: Record<string, string> = {
 const concepts = {
   SQL: Database,
   Room: Database,
+  Neon: Database,
+  Vercel: Cloud,
+  'Android SDK & Gradle': Wrench,
+  Orca: Terminal,
+  Codex: Bot,
+  Antigravity: Cpu,
   'Kotlin coroutines': Workflow,
   Playwright: MonitorCheck,
   'Jetpack DataStore': HardDrive,

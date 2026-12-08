@@ -53,7 +53,7 @@
   const noOverflow = () =>
     page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)
 
-  async function verifyLink(link, label) {
+  async function verifyLink(link, label, namePattern = /demo/i) {
     await link.waitFor({ state: 'visible' })
     const attributes = await link.evaluate((element) => ({
       href: element.getAttribute('href'),
@@ -66,7 +66,7 @@
         attributes.target === '_blank' &&
         attributes.rel.includes('noopener') &&
         attributes.rel.includes('noreferrer') &&
-        /demo/i.test(attributes.name),
+        namePattern.test(attributes.name ?? ''),
       label,
     )
   }
@@ -86,6 +86,9 @@
       await axePage.goto(`${origin}/projects/barion`)
       await axePage.locator('html[data-enhanced]').waitFor()
       if (dark) await axePage.locator('html[data-theme="dark"]').waitFor()
+      await axePage
+        .getByRole('tab', { name: 'Experience', exact: true })
+        .click()
       await axePage.locator('.recording-disclosure > summary').click()
       await axePage.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
       const violations = await axePage.evaluate(async () =>
@@ -119,6 +122,7 @@
       page.locator(`.case-actions a[href="${demo}"]`),
       `Hero live demo link valid at ${width}px`,
     )
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
       .getByRole('heading', {
         name: 'Try Barion in your browser',
@@ -195,7 +199,6 @@
 
   phase = 'index-and-collection'
   await page.goto(`${origin}/`)
-  await page.getByRole('button', { name: 'Barion', exact: true }).click()
   await verifyLink(
     page.locator(`#showcase-barion a[href="${demo}"]`),
     'Homepage showcase links to live Barion demo',
@@ -205,6 +208,97 @@
     page.locator(`.collection-card.barion a[href="${demo}"]`),
     'Projects collection links to live Barion demo',
   )
+
+  phase = 'quick-explore'
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`${origin}/projects`)
+  await page.locator('html[data-enhanced]').waitFor()
+  const qeTrigger = page
+    .locator('.collection-card.barion')
+    .getByRole('button', { name: /Quick explore Barion/i })
+  await qeTrigger.click()
+  const qeDialog = page.locator('dialog.quick-explore-dialog[open]')
+  await qeDialog.waitFor()
+  await qeDialog.locator('.qe-provenance').waitFor()
+  const qeOverviewText = await qeDialog.innerText()
+  check(
+    qeOverviewText.includes('0a86e2c') &&
+      qeOverviewText.includes('Unavailable / not separately verified') &&
+      qeOverviewText.includes('Historical local'),
+    'Barion Quick Explore Overview displays truthful revision & historical still attribution',
+  )
+  await qeDialog.getByRole('tab', { name: 'Watch', exact: true }).click()
+  const qeVideo = qeDialog.locator('video')
+  await qeVideo.waitFor({ state: 'visible' })
+  check(
+    (await qeVideo.getAttribute('preload')) === 'metadata' &&
+      (await qeDialog
+        .locator('a[href="/demos/barion/transcript.html"]')
+        .count()) === 1,
+    'Barion Quick Explore Watch mounts lazy AVP and transcript link',
+  )
+  await qeDialog.getByRole('tab', { name: 'Try', exact: true }).click()
+  await verifyLink(
+    qeDialog.locator(`a[href="${demo}"]`),
+    'Barion Quick Explore Try links externally with noopener noreferrer',
+    /Open live Barion app/i,
+  )
+  check(
+    (await qeDialog.locator('iframe').count()) === 0 &&
+      (await qeDialog.innerText()).includes('OPFS SQLite'),
+    'Barion Quick Explore Try preserves external non-iframe OPFS boundary',
+  )
+  await page.keyboard.press('Escape')
+  await qeDialog.waitFor({ state: 'detached' })
+  check(
+    await qeTrigger.evaluate((el) => el === document.activeElement),
+    'Barion Quick Explore restores exact trigger focus on Escape',
+  )
+
+  phase = 'quick-explore-caption-recovery'
+  const capCtx = await page
+    .context()
+    .browser()
+    .newContext({ viewport: { width: 390, height: 844 } })
+  try {
+    const capPage = await capCtx.newPage()
+    let failVtt = true
+    await capPage.route('**/demos/barion/media/walkthrough.vtt', (route) => {
+      if (failVtt) return route.fulfill({ status: 500, body: 'VTT fault' })
+      return route.continue()
+    })
+    await capPage.goto(`${origin}/`)
+    await capPage.locator('html[data-enhanced]').waitFor()
+    await capPage
+      .locator('#showcase-barion')
+      .getByRole('button', { name: /Quick explore/i })
+      .click()
+    const dlg = capPage.locator('dialog.quick-explore-dialog[open]')
+    await dlg.waitFor()
+    await dlg.getByRole('tab', { name: 'Watch', exact: true }).click()
+    await dlg.locator('video').evaluate((el) => {
+      el.muted = true
+      el.play().catch(() => {})
+    })
+    await dlg
+      .getByRole('button', { name: /Retry captions/i })
+      .waitFor({ state: 'visible' })
+    failVtt = false
+    await dlg.getByRole('button', { name: /Retry captions/i }).click()
+    await capPage.waitForFunction(() => {
+      const v = document.querySelector(
+        'dialog.quick-explore-dialog[open] video',
+      )
+      const track = v?.textTracks?.[0]
+      return Boolean(track?.cues && track.cues.length === 13)
+    })
+    check(
+      true,
+      'Barion Quick Explore Watch recovers 13 WebVTT caption cues on retry',
+    )
+  } finally {
+    await capCtx.close()
+  }
 
   check(errors.length === 0, `Page errors: ${JSON.stringify(errors)}`)
   check(failures.length === 0, `HTTP failures: ${JSON.stringify(failures)}`)

@@ -1,15 +1,15 @@
-import preview from '../../public/demos/freshkeep/showcase.json'
+import { freshkeepMeta } from '../content/freshkeep-metadata'
 import { AndroidProjectShowcase } from './AndroidProjectShowcase'
 
-const base = '/demos/freshkeep'
-
 /** The browser prototype is isolated from the portfolio and native Room storage. */
-export function FreshKeepShowcase() {
+export function FreshKeepShowcase({ active = true }: { active?: boolean }) {
   return (
     <AndroidProjectShowcase
       id="freshkeep"
       name="FreshKeep"
       theme="freshkeep"
+      active={active}
+      resetSupported={freshkeepMeta.demo.resetSupported}
       eyebrow="In development · Android inventory"
       title="Know what you have. Use what you need."
       description="A calmer way to keep track of food, quantities, storage and recorded dates. Try a small part of FreshKeep without installing an APK."
@@ -20,36 +20,36 @@ export function FreshKeepShowcase() {
             'Open Eggs to see separate batches with different dates.',
         },
         {
-          title: 'Make it your pantry.',
-          description: 'Add food, search for it and adjust a batch quantity.',
+          title: 'Test a batch update.',
+          description:
+            'Add Demo eggs (6 pcs), consume 2 pcs, verify consuming 5 pcs is rejected, and search inventory.',
         },
         {
           title: 'See what changed.',
           description:
-            'Open Settings → Inventory history. Reset whenever you like.',
+            'Check Settings -> Inventory history, then use Reset samples or Reset preview anytime.',
         },
       ]}
-      note="Browser prototype with fictional data. Changes clear on reset or reload. The real Android app stores inventory locally with Room."
+      note="Browser prototype with fictional data in temporary memory only. Changes clear on reset or reload. The real Android app stores inventory locally with Room."
       fullView={{
-        href: `${base}/demo.html`,
+        href: freshkeepMeta.demo.fullViewUrl,
         label: 'Open preview in full view',
       }}
-      version={`${preview.showcaseVersion} · Android ${preview.android.version} / ${preview.android.sourceCommit} · Updated ${preview.updated}`}
+      version={`${freshkeepMeta.showcaseVersion} · Android ${freshkeepMeta.androidVersion} (baseline ${freshkeepMeta.baselineShort}) · Updated ${freshkeepMeta.previewUpdated}`}
       embed={{
-        src: `${base}/demo.html`,
-        title:
-          'FreshKeep interactive browser prototype with temporary sample inventory',
-        height: 800,
+        src: freshkeepMeta.demo.embedUrl,
+        title: freshkeepMeta.demo.embedTitle,
+        height: freshkeepMeta.demo.embedHeight,
       }}
       video={{
         title: 'See the native screens.',
-        description: `A ${preview.walkthrough.durationSeconds}-second silent screen-state tour, assembled from independent native screenshots with synthetic sample data. This is not a continuous interaction recording.`,
+        description: `A ${freshkeepMeta.avp.durationSeconds}-second silent screen-state tour, assembled from independent native screenshots with synthetic sample data. This is not a continuous interaction recording.`,
         label: 'FreshKeep native screen-state walkthrough',
-        src: `${base}/media/freshkeep-walkthrough.mp4`,
-        poster: `${base}/media/poster.jpg`,
-        captionsSrc: `${base}/media/walkthrough.vtt`,
+        src: freshkeepMeta.avp.src,
+        poster: freshkeepMeta.avp.poster,
+        captionsSrc: freshkeepMeta.avp.vttSrc,
         note: 'Silent with on-screen explanations · Optional English captions',
-        transcriptHref: `${base}/transcript.html`,
+        transcriptHref: freshkeepMeta.avp.transcriptHref,
       }}
     />
   )

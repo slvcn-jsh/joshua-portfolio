@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Menu, ArrowRight } from 'lucide-react'
-import { identity } from '../content/site'
+import { availability, identity } from '../content/site'
 import { BrandIcon } from './BrandIcon'
 import { MotionEnhancements } from './MotionEnhancements'
 import { ThemeControl } from './ThemeControl'
@@ -92,10 +92,33 @@ export function Layout({
               }}
             />
             <div className="sidebar-drawer">
-              <p className="sidebar-caption">Your next stop</p>
               <SidebarLinks path={path} mobile />
-              <div className="drawer-theme">
-                <ThemeControl />
+              <div className="drawer-footer">
+                <div className="drawer-socials">
+                  <a
+                    href={identity.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <BrandIcon name="GitHub" /> GitHub
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a
+                    href={identity.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <BrandIcon name="LinkedIn" /> LinkedIn
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+                <div className="drawer-theme">
+                  <ThemeControl />
+                </div>
+                <p className="drawer-availability">
+                  <span aria-hidden="true" />
+                  <span>{availability.label}</span>
+                </p>
               </div>
             </div>
           </details>
@@ -143,10 +166,12 @@ export function Layout({
               <a href="/resume">
                 Resume <ArrowRight size={15} aria-hidden="true" />
               </a>
+              <div className="footer-feedback-slot">
+                <Feedback />
+              </div>
             </div>
           </div>
         </footer>
-        <Feedback />
       </div>
     </>
   )

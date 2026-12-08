@@ -1,6 +1,8 @@
 import { resolveopsDemoUrl } from './resolveops-demo'
 
 // Shared card metadata. Full engineering narratives load only on case-study pages.
+// Barion and FreshKeep card fields here are checked projections enforced at build time
+// by scripts/check-showcase-contract.ts rather than eager imports of full generated JSON.
 export type ProjectSummary = {
   slug: string
   name: string
@@ -71,33 +73,21 @@ export const projectIndex = {
     screenshots: [
       {
         src: '/images/barion-current-home.webp',
-        alt: 'Current Barion web dashboard showing a sample deck and a Study now action.',
+        alt: 'Historical Barion local web dashboard showing a sample deck and a Study now action.',
         caption:
-          'Local web preview, 16 November 2026 — built-in sample deck, not real learner activity.',
+          'Historical local web preview captured 15 November 2026 (prior display date 16 November 2026; modified tree on commit 7e83b70) — built-in sample deck, not current deployed UI.',
         width: 1366,
         height: 900,
       },
       {
         src: '/images/barion-current-source.webp',
-        alt: 'Barion review answer with expanded sample-source provenance and Again, Hard, Good and Easy rating controls.',
+        alt: 'Historical Barion mobile review answer with expanded sample-source provenance and Again, Hard, Good and Easy rating controls.',
         caption:
-          'Current local web preview at mobile width. Built-in sample content is not medical advice.',
+          'Historical local mobile preview captured 15 November 2026 (prior display date 16 November 2026; modified tree on commit 7e83b70) — built-in sample content, not medical advice.',
         width: 390,
         height: 844,
       },
     ],
-    video: {
-      src: '/demos/barion/media/barion-avp.mp4',
-      poster: '/demos/barion/media/poster.jpg',
-      caption:
-        'Narrated live web walkthrough · 6 December 2026 · Built-in curated sample deck on barion-lemon.vercel.app. Study aid only, not medical advice.',
-      steps: [
-        'Open Study now on the built-in curated sample deck.',
-        'Attempt active recall, then reveal the card.',
-        'Expand Source to inspect linked text and TS-FSRS intervals.',
-        'Rate recall, undo if needed, or inspect Bari Tutor and local backups.',
-      ],
-    },
   },
   focusloop: {
     slug: 'focusloop',
@@ -135,8 +125,7 @@ export const projectIndex = {
     platform: 'Web',
     category: 'Web · IT service desk',
     headline: 'Service requests with an accountable history.',
-    previewLabel:
-      'Earlier fictional UI preview · Current system described below',
+    previewLabel: 'Local demo captures · Fictional workspaces',
     status: 'Live portfolio demo',
     summary:
       'A service desk with scoped ticket workflows, recoverable notifications, SLA reporting and catalog approvals—with an isolated no-signup live demo.',
@@ -144,12 +133,20 @@ export const projectIndex = {
     stack: ['TypeScript', 'React', 'NestJS', 'Prisma', 'PostgreSQL'],
     screenshots: [
       {
-        src: '/images/projects/resolveops-queue.webp',
+        src: '/images/resolveops-current-workspace.webp',
         width: 1440,
         height: 900,
-        alt: 'ResolveOps team queue explicitly labeled fictional demonstration data and UI preview.',
+        alt: 'ResolveOps requester dashboard captured from a local disposable instance with fictional workspace guidance.',
         caption:
-          'Historical React preview with fictional tickets and illustrative SLA values. This capture is not the current interactive workspace; the implemented workflows and their verification are described below.',
+          'Local disposable demo instance capture (8 December 2026) matching tested revision a52efee — isolated fictional workspace, not a capture of the public deployment.',
+      },
+      {
+        src: '/images/resolveops-current-mobile.webp',
+        width: 390,
+        height: 844,
+        alt: 'ResolveOps mobile demo layout captured from a local disposable instance with role switcher and fictional workspace guidance.',
+        caption:
+          'Mobile layout capture (8 December 2026) from a local disposable instance matching tested revision a52efee — not a capture of the public deployment.',
       },
     ],
   },
@@ -202,7 +199,7 @@ export const projectIndex = {
         height: 1600,
         alt: 'FreshKeep native inventory with storage filters and synthetic food items.',
         caption:
-          'Native Compose capture, 17 November 2026, using isolated synthetic inventory. No household records are included.',
+          'Native Compose capture using isolated synthetic inventory (exact capture timestamp unavailable; reviewed against retained native baseline). No household records are included.',
       },
       {
         src: '/images/projects/freshkeep-batches.webp',

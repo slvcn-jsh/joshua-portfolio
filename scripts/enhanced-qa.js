@@ -32,6 +32,7 @@ async (page) => {
       await page.goto(`http://127.0.0.1:4173/projects/${slug}`)
       await page.locator('html[data-enhanced]').waitFor()
       await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+      await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
       await page.locator('.scenario-disclosure > summary').click()
       const failure =
         slug === 'pcosina' ? 'Connection lost' : 'AI service unavailable'
@@ -78,6 +79,7 @@ async (page) => {
       )
         throw new Error('Scenario reset failed')
 
+      await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       if (slug === 'pcosina') {
         const panel = page.locator('.pcosina-preview')
         if ((await panel.locator('.android-showcase-tasks li').count()) !== 3)
@@ -116,7 +118,7 @@ async (page) => {
         )
           throw new Error('PCOSina video must be labeled and manually started')
         const overview = panel.getByRole('link', {
-          name: 'Read the written overview',
+          name: 'Read the narration transcript',
           exact: true,
         })
         await overview.focus()
@@ -124,10 +126,10 @@ async (page) => {
         await page.waitForURL('**/demos/pcosina/transcript.html')
         if (
           !(await page.locator('main').innerText()).includes(
-            'Written overview, not a verbatim transcript.',
+            'PCOSina project AVP: narration transcript',
           )
         )
-          throw new Error('PCOSina written alternative is missing or mislabeled')
+          throw new Error('PCOSina narration transcript is missing or mislabeled')
         await page.getByRole('link', { name: 'Back to PCOSina', exact: true }).focus()
         await page.keyboard.press('Enter')
         await page.waitForURL('**/projects/pcosina#product')

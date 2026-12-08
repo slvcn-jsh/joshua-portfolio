@@ -1,3 +1,8 @@
+import {
+  barionMeta,
+  formatBarionHistoricalCaptureClause,
+} from './barion-metadata'
+
 export type Walkthrough = {
   number: string
   title: string
@@ -42,7 +47,7 @@ export const walkthroughs: Record<string, Walkthrough> = {
       'With no connection, previously saved plans and groceries remain accessible; new generation is unavailable. An empty device has no saved week to show.',
     evidence: {
       label: 'Inspect the Android repository',
-      url: 'https://github.com/slvcn-jsh/PCOSina/blob/1840999/app/src/main/java/com/pcosina/app/data/repository/MealPlanRepository.kt',
+      url: 'https://github.com/slvcn-jsh/PCOSina/blob/16750e8/app/src/main/java/com/pcosina/app/data/repository/MealPlanRepository.kt',
     },
   },
   barion: {
@@ -119,9 +124,9 @@ export const annotations: Record<
     ],
   },
   barion: {
-    image: '/images/barion-current-source.webp',
+    image: barionMeta.sourceScreenshot.portfolioUrl,
     title: 'A card with a way back to its source.',
-    note: 'Current local web preview, captured 16 November 2026 at mobile width. Built-in sample data; not a native release or medical advice.',
+    note: `Historical local mobile preview ${formatBarionHistoricalCaptureClause(barionMeta.sourceScreenshot)}. Built-in sample data; not current deployed UI or medical advice.`,
     items: [
       {
         label: 'What the user does',

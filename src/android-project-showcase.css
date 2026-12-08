@@ -94,10 +94,55 @@
   gap: 8px 20px;
   align-items: center;
 }
-.android-showcase-device {
+.android-showcase-device-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   width: 100%;
   max-width: 390px;
   margin-inline: auto;
+}
+.android-showcase-embed-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--android-showcase-line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+html[data-enhanced] .android-showcase-embed-bar {
+  display: flex;
+}
+.android-showcase-embed-status {
+  font-size: 12px;
+  color: var(--android-showcase-muted);
+}
+.android-showcase-embed-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.android-showcase-embed-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--android-showcase-line);
+  border-radius: 6px;
+  background: var(--android-showcase-surface);
+  color: var(--android-showcase-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.android-showcase-embed-controls button:hover {
+  border-color: var(--android-showcase-accent);
+}
+.android-showcase-device {
+  width: 100%;
   border: 6px solid var(--android-showcase-ink);
   border-radius: 30px;
   overflow: hidden;

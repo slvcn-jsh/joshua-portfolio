@@ -1,3 +1,5 @@
+import { filterPublishedRecognition, recognitionEntries } from './recognition'
+
 export const identity = {
   name: 'Joshua Escalicas Salvacion',
   shortName: 'Joshua Salvacion',
@@ -6,6 +8,50 @@ export const identity = {
   github: 'https://github.com/slvcn-jsh',
   linkedin: 'https://www.linkedin.com/in/joshua-salvacion/',
   resume: '/Joshua-Salvacion-Resume.pdf',
+}
+
+export const availability = {
+  open: true,
+  label: 'Open to opportunities',
+  detail: 'Seeking a software engineering internship.',
+} as const
+
+export type NavItem = {
+  href: string
+  label: string
+}
+
+export type NavigationGroup = {
+  id: 'portfolio' | 'credentials'
+  label: string
+  items: readonly NavItem[]
+}
+
+export const navigationGroups: readonly NavigationGroup[] = [
+  {
+    id: 'portfolio',
+    label: 'Portfolio',
+    items: [
+      { href: '/', label: 'Home' },
+      { href: '/projects', label: 'Projects' },
+      { href: '/skills', label: 'Skills' },
+      { href: '/about', label: 'About' },
+    ],
+  },
+  {
+    id: 'credentials',
+    label: 'Credentials',
+    items: [
+      { href: '/achievements', label: 'Achievements' },
+      { href: '/certifications', label: 'Certifications' },
+      { href: '/resume', label: 'Resume' },
+    ],
+  },
+]
+
+export const contactNavigation: NavItem = {
+  href: '/contact',
+  label: 'Contact',
 }
 
 export const navigation = [
@@ -95,128 +141,16 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     },
   }
 
-export const skills = [
-  {
-    name: 'Programming languages',
-    used: ['Kotlin', 'Python', 'TypeScript', 'SQL'],
-    context:
-      'Android application code, Python services, cross-platform UI and database queries.',
-    studied: ['Java — additional language listed in my resume'],
-  },
-  {
-    name: 'Mobile & application development',
-    used: ['Jetpack Compose', 'React Native', 'Expo', 'React'],
-    context:
-      'Native Compose in PCOSina, FocusLoop and FreshKeep; React Native/Expo in Barion; React web interfaces in ResolveOps, Procura and this portfolio.',
-  },
-  {
-    name: 'Backend development',
-    used: [
-      'FastAPI',
-      'NestJS',
-      'Express',
-      'REST APIs',
-      'Zod',
-      'Firebase',
-      'Supabase integration',
-    ],
-    context:
-      'FastAPI planning/generation services; NestJS ticket and identity modules in ResolveOps; Express request policies and Zod validation in Procura. Firebase and Supabase are project integrations, not standalone backend implementations.',
-  },
-  {
-    name: 'Databases & persistence',
-    used: [
-      'SQLite',
-      'Expo SQLite',
-      'PostgreSQL',
-      'Room',
-      'Prisma',
-      'Jetpack DataStore',
-    ],
-    context:
-      'SQLite for Barion; Room transactions for FocusLoop/FreshKeep; Prisma with PostgreSQL for ResolveOps/Procura. Room and Prisma are data-access tools; DataStore holds Android preferences.',
-  },
-  {
-    name: 'AI, ML & optimization',
-    used: [
-      'LightGBM integration',
-      'OR-Tools CP-SAT',
-      'Source-grounded generation',
-      'BM25 retrieval',
-    ],
-    context:
-      'Assistive ranking and constraint optimization in PCOSina; source-grounded retrieval and generation with fallback paths in Barion.',
-  },
-  {
-    name: 'Tools & platforms',
-    used: [
-      'Git',
-      'GitHub',
-      'Android Studio',
-      'VS Code',
-      'Vite',
-      'Docker',
-      'Render configuration',
-    ],
-    context:
-      'Version control, Android/web builds and Docker Compose for local PostgreSQL in the web projects. This portfolio is hosted on Vercel; application deployment is not implied.',
-  },
-  {
-    name: 'Engineering practices',
-    used: [
-      'Unit testing',
-      'Integration testing',
-      'Browser testing',
-      'CI checks',
-      'Local-first design',
-      'Kotlin coroutines',
-      'Jest',
-      'Vitest',
-      'Playwright',
-    ],
-    context:
-      'pytest and Jest in PCOSina/Barion; JUnit and device/Compose tests in FocusLoop/FreshKeep; Jest/PostgreSQL checks in ResolveOps and Vitest/Supertest in Procura. Work includes version conflicts, transaction rollback, permission boundaries and schema migrations.',
-  },
-]
-
-export const achievements = [
-  {
-    type: 'Champion',
-    title: 'FEU Tech Design Thinking Summit and ITAM Design Jam',
-    date: 'March 22, 2025',
-    description:
-      'Championship recognition at FEU Institute of Technology’s design thinking event.',
-    icon: 'award',
-    photo: 'design-thinking-champion',
-    photoWidth: 1600,
-    photoHeight: 1200,
-    photoAlt:
-      'Group photo at the FEU Tech Design Thinking Summit and ITAM Design Jam championship event.',
-  },
-  {
-    type: 'Participation',
-    title: 'HACKathon 2025 — Tech Summit, UP Manila',
-    date: 'May 10, 2025',
-    description:
-      'Student hackathon focused on solutions aligned with selected United Nations Sustainable Development Goals.',
-    icon: 'code',
-    photo: 'up-computer-science-hackathon',
-    photoWidth: 1200,
-    photoHeight: 1600,
-    photoAlt:
-      'Participants together at computer workstations during the UP Computer Science hackathon.',
-  },
-  {
-    type: 'Participation',
-    title: 'BASE BUILD Global Buildathon 2025 — Adamson University',
-    date: 'May 2, 2025',
-    description:
-      'Buildathon and hands-on workshop covering Base, Solidity, smart contracts and decentralized applications.',
-    icon: 'code',
-    photo: 'base-build-adamson',
-    photoWidth: 1600,
-    photoHeight: 1200,
-    photoAlt:
-      'Group photo in a classroom at the BASE BUILD Global Buildathon at Adamson University.',
-  },
-]
+export const achievements = filterPublishedRecognition(recognitionEntries).map(
+  (entry) => ({
+    type: entry.type,
+    title: entry.title,
+    date: entry.date,
+    description: entry.summary,
+    icon: entry.category === 'award' ? 'award' : 'code',
+    photo: entry.photo,
+    photoWidth: entry.photoWidth,
+    photoHeight: entry.photoHeight,
+    photoAlt: entry.photoAlt,
+  }),
+)

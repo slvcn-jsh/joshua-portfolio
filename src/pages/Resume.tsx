@@ -1,5 +1,5 @@
 import { ArrowRight, Download, FileText, LockKeyhole } from 'lucide-react'
-import { identity } from '../content/site'
+import { availability, identity } from '../content/site'
 import { PageIntro } from '../components/Layout'
 
 export function Resume() {
@@ -7,8 +7,9 @@ export function Resume() {
     <div className="container page-bottom">
       <PageIntro title="Resume">
         <p>
-          Education, technical skills, selected projects and activities.
-          Download the one-page PDF to read the full document.
+          One-page PDF summarizing education, technical skills, selected
+          projects and campus activities. Download directly below — no request
+          form or gate required.
         </p>
       </PageIntro>
       <div className="resume-layout">
@@ -42,14 +43,42 @@ export function Resume() {
           <div className="file-icon">
             <FileText size={28} aria-hidden="true" />
           </div>
-          <h2>Joshua Escalicas Salvacion</h2>
-          <p>Software Engineering Student</p>
-          <p className="small muted">PDF document · 1 page · 62 KB</p>
+          <h2>{identity.name}</h2>
+          <p>{identity.role}</p>
+          <p className="small muted">{availability.detail}</p>
+          <dl className="resume-facts">
+            <div>
+              <dt>Format</dt>
+              <dd>PDF document · 1 page · 62 KB</dd>
+            </div>
+            <div>
+              <dt>Access</dt>
+              <dd>Direct download without authentication or approval gates</dd>
+            </div>
+            <div>
+              <dt>Preview style</dt>
+              <dd>
+                Obscured silhouette is an intentional presentation choice rather
+                than a restriction.
+              </dd>
+            </div>
+          </dl>
           <div className="panel-rule" />
-          <p>Looking for more context on the projects?</p>
-          <a className="text-link" href="/projects">
-            Read the case studies <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          <p className="small muted">
+            Looking for implementation evidence or credential details?
+          </p>
+          <div className="resume-links">
+            <a className="text-link" href="/projects">
+              Read the case studies <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="text-link" href="/skills">
+              Technical skills <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="text-link" href="/contact">
+              Contact &amp; availability{' '}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

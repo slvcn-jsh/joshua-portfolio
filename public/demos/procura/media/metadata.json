@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-08T05:38:46.378349+00:00",
+  "liveUrl": "https://procura-mauve.vercel.app",
+  "sourceCommit": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+  "resolution": "1280x720",
+  "durationSeconds": 71.73,
+  "narration": "Microsoft Zira Desktop",
+  "chapters": [
+    {
+      "key": "overview",
+      "title": "One purchase, followed from request to audit.",
+      "screenshot": "01-entry.png",
+      "clipSeconds": 10.3
+    },
+    {
+      "key": "guide",
+      "title": "Roles come from the server.",
+      "screenshot": "02-employee-guide.png",
+      "clipSeconds": 10.57
+    },
+    {
+      "key": "request",
+      "title": "Describe the need, then submit it.",
+      "screenshot": "03-create-request.png",
+      "clipSeconds": 9.74
+    },
+    {
+      "key": "decision",
+      "title": "A manager decides, never on their own request.",
+      "screenshot": "04-manager-decision.png",
+      "clipSeconds": 8.1
+    },
+    {
+      "key": "purchasing",
+      "title": "Approved requests become supplier orders.",
+      "screenshot": "05-purchasing.png",
+      "clipSeconds": 7.63
+    },
+    {
+      "key": "receiving",
+      "title": "Receipts update stock and the audit trail together.",
+      "screenshot": "06-receiving.png",
+      "clipSeconds": 9.09
+    },
+    {
+      "key": "audit",
+      "title": "Follow who changed what.",
+      "screenshot": "07-audit-trail.png",
+      "clipSeconds": 7.22
+    },
+    {
+      "key": "boundaries",
+      "title": "Shared, fictional and read only.",
+      "screenshot": "08-admin-read-only.png",
+      "clipSeconds": 12.22
+    }
+  ],
+  "assets": [
+    {
+      "path": "/demos/procura/media/procura-avp.mp4",
+      "bytes": 2365375,
+      "sha256": "9a2649032c81af2dccd671cf7831bd003655f6828784a48d9966fd53450ccc8d"
+    },
+    {
+      "path": "/demos/procura/media/poster.jpg",
+      "bytes": 95212,
+      "sha256": "10ee988f253da8db952f3588b51bd705df9a7ab3f836ed451fc3d81d97ff3989"
+    },
+    {
+      "path": "/demos/procura/media/walkthrough.vtt",
+      "bytes": 1785,
+      "sha256": "168911b2985c70e5c04317fe103339396a9758e02565a7d821696dcc04591658"
+    },
+    {
+      "path": "/demos/procura/media/overview.css",
+      "bytes": 1853,
+      "sha256": "cb69dca8ab7078b0b4b74007d557acf5e1ddff6980b2f446be97dde9071c1ec5"
+    },
+    {
+      "path": "/demos/procura/transcript.html",
+      "bytes": 5373,
+      "sha256": "e3e391878294ffe53c503e504fbf6a11bfc34883ccffcc865f2edb2ac79b6ab0"
+    }
+  ]
+}

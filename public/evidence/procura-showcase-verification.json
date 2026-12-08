@@ -1,0 +1,41 @@
+{
+  "projectSlug": "procura",
+  "recordType": "Sanitized producer verification record for the Procura showcase package",
+  "packagingBaseline": "2bf660d15dcc762e10405f1e05ccc75da0d6b720",
+  "publishedSourceCommitVerified": false,
+  "sourceIdentity": "Unpublished dirty working tree on the packaging baseline; identified by packageSource.applicationDirtyInputsSha256.",
+  "localVerification": {
+    "verifiedOn": "2026-12-05",
+    "scope": "Local PostgreSQL 16 and disposable procura_test* databases; results recorded in docs/DEVELOPMENT_PLAN.md for the 5 December 2026 portfolio release.",
+    "apiUnitPostgres": "168 passed, 0 skipped, 24 files",
+    "clientAndTooling": "24 client contracts and 6 verification-helper tests passed",
+    "ordinaryBrowser": "245 assertions passed with zero cleanup errors",
+    "portfolioBrowser": "24 assertions passed with zero cleanup errors",
+    "dependencyAudit": "0 vulnerabilities in the full dependency audit"
+  },
+  "hostedVerification": {
+    "observedOn": "2026-12-05",
+    "scope": "Public Vercel deployment and its dedicated Neon demo database (PostgreSQL 18); read-only checks plus authentication-only browser smoke. Counts are separate from local test counts.",
+    "liveSmoke": "27 checks passed: 24 browser assertions and 3 account-administration API denials (HTTP 403 DEMO_ADMIN_READ_ONLY)",
+    "deploymentId": "dpl_C5TKBgoRVGe6JQYehepkrixcoKTr",
+    "buildSourceSha256": "bf0a53a4878fa40ed7ea6fb763685f93ac73af1b867bbd0caffcec1c65bf1d9c",
+    "publicDemoDatabase": "six demo accounts, six requests, 31 audit events, four inventory movements, 13 migrations (read-only observation)"
+  },
+  "researchScope": "Design Science Research comparisons (5-seed local harness comparing competent baseline B with integrated design C; no claim of novelty or proven superiority) are bounded local evidence separate from the hosted portfolio demo.",
+  "sourceParity": "All 116 files of the 5 December build/runtime source inventory (output/playwright/demo-dec05-release-source.json) were rehashed on 2026-12-08 and match; this does not prove that unrelated working-tree files are unchanged since the release.",
+  "mediaCapture": {
+    "capturedOn": "2026-12-08",
+    "source": "Local disposable Procura instance: temporary PostgreSQL 17 cluster on a private loopback port holding procura_test_browser_showcase, application demo seed, compiled API with DEMO_MODE=1. The public deployment and its shared database were not recorded or mutated.",
+    "method": "Playwright Chromium captures at 1280x800 composed into a 1280x720 film with FFmpeg.",
+    "narration": "Synthetic speech (Windows System.Speech); not human narration.",
+    "data": "Fictional seeded demo data only; no company records, credentials or visitor addresses."
+  },
+  "limitations": [
+    "The film was captured locally on a temporary PostgreSQL 17 cluster; the project and its tests target PostgreSQL 16 and the hosted database reports PostgreSQL 18. The film illustrates behavior and is not hosted-behavior evidence.",
+    "The two screenshots are the accepted 6 December captures, preserved byte-for-byte; their exact source revision is unknown because the source was never published as a commit.",
+    "Headless Chromium only; no Safari, VoiceOver, native-device or Canva pixel certification.",
+    "The public demo is one shared fictional database, not a private tenant per visitor; it has no reset button and account administration is read only.",
+    "Linux packaging parity (P7-LINUX) and symlink rejection on this host (P7-LINK) remain open release gates."
+  ],
+  "privateSource": true
+}

@@ -1,0 +1,32 @@
+{
+  "projectSlug": "resolveops",
+  "recordType": "Sanitized producer verification record for the ResolveOps showcase package",
+  "testedRevision": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+  "testedDate": "2026-12-06",
+  "packagingBaseline": "Git history after a52efee contains documentation-only changes (6 documentation files); application code is unchanged from the tested revision.",
+  "verifiedEvidenceReferences": {
+    "exactRevisionCi": "foundation-checks 47615196672, portfolio-demo push 47615196666 and portfolio-demo workflow_run 47615633719 passed on a52efee (recorded in docs/STATUS.md).",
+    "applicationTests": "117 unit, 129 PostgreSQL integration and 4 demo Chromium tests plus check/build, as recorded in docs/STATUS.md.",
+    "hostedAcceptance": {
+      "observedOn": "2026-12-06",
+      "deployedRevisionObserved": "a52efeeeca1b394b8b8652450480e7579e73ee4f",
+      "trustedIngress": "Read-only bucket checks passed: loopback and forged-forwarding buckets unchanged; both probes billed to the canonical visitor bucket. One operator network was probed live.",
+      "hostedChromium": "Headless Chromium passed at 1440x900, 768x1024 and 390x844 with zero page errors and zero unexpected 4xx/5xx responses."
+    }
+  },
+  "mediaCapture": {
+    "capturedOn": "2026-12-08",
+    "source": "Local disposable ResolveOps demo instance on an isolated temporary PostgreSQL cluster; the public deployment was not recorded or stress-tested.",
+    "method": "Playwright Chromium captures at 1280x720 (film) plus 1440x900 and 390x844 stills, composed with FFmpeg.",
+    "narration": "Synthetic speech (Windows System.Speech); not human narration.",
+    "data": "Fictional seeded demo data only; no company records, credentials or visitor addresses."
+  },
+  "limitations": [
+    "The film and stills were captured locally, not from the public service; they illustrate tested behavior and are not hosted-behavior evidence.",
+    "Headless Chromium only; no Safari, VoiceOver, native-device or Canva pixel certification.",
+    "Cold wake on the free host can take about 40-60 seconds; the demo applies request rate limits.",
+    "Optional cleanup of a benign requester-view 403 on assignment decisions remains deferred.",
+    "Linux packaging parity (P7-LINUX) and symlink rejection on this host (P7-LINK) remain open release gates."
+  ],
+  "privateSource": true
+}

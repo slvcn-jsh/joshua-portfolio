@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "freshkeep",
+  "sourcePublic": false,
+  "manifestSha256": "545cd19f7a17d777e1cd489d7743acb07247ca22b39ea73895136537da8f1db3",
+  "packageSource": {
+    "baselineRevision": "ab9043ff24be18aabdfa28f3a12c1cc58181897b",
+    "workingTree": "clean",
+    "sourceInputs": [
+      ".gitattributes",
+      "docs/TEST_RESULTS.md",
+      "docs/screenshots/README.md",
+      "docs/screenshots/S03-home-populated.png",
+      "docs/screenshots/S04-inventory.png",
+      "docs/screenshots/S08-add-details.png",
+      "docs/screenshots/S12-multiple-batches.png",
+      "docs/screenshots/S15-quantity-updated.png",
+      "docs/screenshots/S16-dates.png",
+      "docs/screenshots/S22-settings.png",
+      "docs/screenshots/S24-history.png",
+      "docs/screenshots/manifest.json",
+      "docs/verification/mvp-results.json",
+      "scripts/package_showcase.py",
+      "scripts/showcase_manifest.py",
+      "scripts/test_showcase_delivery.py",
+      "scripts/verify_showcase.py",
+      "showcase/captures/freshkeep-batches.webp",
+      "showcase/captures/freshkeep-inventory.webp",
+      "showcase/demo.css",
+      "showcase/demo.html",
+      "showcase/demo.mjs",
+      "showcase/index.html",
+      "showcase/media/freshkeep-walkthrough.mp4",
+      "showcase/media/metadata.json",
+      "showcase/media/poster.jpg",
+      "showcase/media/walkthrough.vtt",
+      "showcase/model.mjs",
+      "showcase/release.mjs",
+      "showcase/showcase.css",
+      "showcase/showcase.json",
+      "showcase/showcase.mjs",
+      "showcase/transcript.html"
+    ],
+    "changesSha256": null
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "projectSlug": "freshkeep",
+    "sourcePublic": false,
+    "packageSource": {
+      "baselineRevision": "ab9043ff24be18aabdfa28f3a12c1cc58181897b",
+      "workingTree": "clean",
+      "sourceInputs": [
+        ".gitattributes",
+        "docs/TEST_RESULTS.md",
+        "docs/screenshots/README.md",
+        "docs/screenshots/S03-home-populated.png",
+        "docs/screenshots/S04-inventory.png",
+        "docs/screenshots/S08-add-details.png",
+        "docs/screenshots/S12-multiple-batches.png",
+        "docs/screenshots/S15-quantity-updated.png",
+        "docs/screenshots/S16-dates.png",
+        "docs/screenshots/S22-settings.png",
+        "docs/screenshots/S24-history.png",
+        "docs/screenshots/manifest.json",
+        "docs/verification/mvp-results.json",
+        "scripts/package_showcase.py",
+        "scripts/showcase_manifest.py",
+        "scripts/test_showcase_delivery.py",
+        "scripts/verify_showcase.py",
+        "showcase/captures/freshkeep-batches.webp",
+        "showcase/captures/freshkeep-inventory.webp",
+        "showcase/demo.css",
+        "showcase/demo.html",
+        "showcase/demo.mjs",
+        "showcase/index.html",
+        "showcase/media/freshkeep-walkthrough.mp4",
+        "showcase/media/metadata.json",
+        "showcase/media/poster.jpg",
+        "showcase/media/walkthrough.vtt",
+        "showcase/model.mjs",
+        "showcase/release.mjs",
+        "showcase/showcase.css",
+        "showcase/showcase.json",
+        "showcase/showcase.mjs",
+        "showcase/transcript.html"
+      ],
+      "changesSha256": null
+    },
+    "android": {
+      "version": "0.1.0",
+      "sourceCommit": "4677d1da414b8207a48ca219a2029ba5051e1184"
+    },
+    "preview": {
+      "showcaseVersion": "preview-0.1.0",
+      "updated": "2026-12-05"
+    },
+    "revisions": {
+      "testedRevision": null,
+      "testedDate": "2026-11-18",
+      "mediaRevision": "4677d1da414b8207a48ca219a2029ba5051e1184",
+      "mediaDate": "2026-12-05",
+      "observedDeployedRevision": null,
+      "observedDeployedAt": null,
+      "deploymentStatusNote": "No observed deployed revision is asserted by this producer package; the browser prototype is intended for same-origin portfolio hosting. Native Android is unpublished.",
+      "attributionNote": "Native test record is dated November 18, 2026 and lacks a blanket tested SHA. Native/capture content is present in ancestor 42a14cc and unchanged at inspected baseline 4677d1d. Media assembly is independent of screenshot capture time and package acceptance."
+    },
+    "demo": {
+      "kind": "embedded-preview",
+      "previewType": "browser-prototype",
+      "embedUrl": "/demos/freshkeep/demo.html",
+      "fullViewUrl": "/demos/freshkeep/demo.html",
+      "embedTitle": "FreshKeep interactive browser prototype with temporary sample inventory",
+      "persistence": "memory-only",
+      "resetSupported": true,
+      "embedHeight": 800,
+      "resetNote": "Reset/reload restores fictional samples. In-preview reset confirms first; parent reset remounts the frame. No native inventory is touched.",
+      "persistenceLabel": "Temporary browser state only. Room and DataStore persistence run in native Android, not this prototype."
+    },
+    "avp": {
+      "status": "approved",
+      "src": "/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+      "poster": "/demos/freshkeep/media/poster.jpg",
+      "durationSeconds": 72,
+      "width": 1280,
+      "height": 720,
+      "provenanceKind": "native-screen-state-sequence",
+      "narrationKind": "silent-onscreen-text",
+      "generatedAt": "2026-12-05T15:26:15+00:00",
+      "capturedAt": null,
+      "captions": {
+        "mode": "webvtt",
+        "vttSrc": "/demos/freshkeep/media/walkthrough.vtt",
+        "transcriptHref": "/demos/freshkeep/transcript.html",
+        "isVerbatimTranscript": true
+      },
+      "chapters": [
+        {
+          "id": "overview",
+          "title": "Know what you have.",
+          "caption": "FreshKeep is a native Android food inventory app in development. This walkthrough shows individual screens using fictional sample data.",
+          "startSeconds": 0,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S03-home-populated.png",
+          "sourceSha256": "2112b3cfd05174907f28178b5ef312b3e4990ec94babd4d886461a2b4016a432"
+        },
+        {
+          "id": "inventory",
+          "title": "Your kitchen, in view.",
+          "caption": "Browse your food, check quantities and search by name. Storage filters help you find items where you keep them.",
+          "startSeconds": 9,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S04-inventory.png",
+          "sourceSha256": "a69a95c1d06507a2da811f5331dcae735f07e79944de6a6bf0a10b7b95545460"
+        },
+        {
+          "id": "entry",
+          "title": "A place for the details.",
+          "caption": "Record a food name, quantity and unit. Add storage and a recorded date when known. An omitted date stays unknown.",
+          "startSeconds": 18,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S08-add-details.png",
+          "sourceSha256": "9dca58407ab3deb60cce12433a5a052d8b9e39f1c6653e4f8d84dd0cfc160e9b"
+        },
+        {
+          "id": "batches",
+          "title": "Same food. Separate batches.",
+          "caption": "Keep batches with different dates or locations distinct. Different units stay separate: pieces and packs are never silently combined.",
+          "startSeconds": 27,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S12-multiple-batches.png",
+          "sourceSha256": "07a7b469077baa2947c5def6ce81f27039a1a71fb2e0a340ab249b43f41a4ac4"
+        },
+        {
+          "id": "quantities",
+          "title": "Keep stock current.",
+          "caption": "Use food, add stock or correct a batch quantity. The native app rejects an amount that would consume more than the available stock.",
+          "startSeconds": 36,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S15-quantity-updated.png",
+          "sourceSha256": "814f572a2ef3bb1de8f010d7db4309fe7330c57326114c29c20a4fe9c52a71c1"
+        },
+        {
+          "id": "dates",
+          "title": "Review recorded dates.",
+          "caption": "See upcoming, reached or passed, and unknown dates. Best-before and use-by labels stay distinct. A date is not a food-safety verdict.",
+          "startSeconds": 45,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S16-dates.png",
+          "sourceSha256": "95d9548d06765bceaabdb04c97fddc9f1b6e991f3af3310ba1e1a14b030b71ab"
+        },
+        {
+          "id": "history",
+          "title": "See what changed.",
+          "caption": "Review a timeline of recorded inventory changes. These example states illustrate the interface; the video is not persistence test evidence.",
+          "startSeconds": 54,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S24-history.png",
+          "sourceSha256": "95078a6f2c3416b24c50bc8134e1ca542b0f6e59fc058698fc57e2a14cc55b79"
+        },
+        {
+          "id": "next",
+          "title": "Follow the build.",
+          "caption": "The Android app stores inventory locally without an account. Explore the separate browser preview, and return for milestone updates.",
+          "startSeconds": 63,
+          "durationSeconds": 9,
+          "source": "docs/screenshots/S22-settings.png",
+          "sourceSha256": "f7befebeda905fdc5a3df39576ae5bf63af9945238c0aa99ea7e264c060a5a3f"
+        }
+      ],
+      "caveat": "Silent, captioned presentation of independent native Android screen captures with synthetic fixture data. Not a continuous interaction recording or persistence proof."
+    },
+    "screenshots": [
+      {
+        "role": "inventory",
+        "file": "captures/freshkeep-inventory.webp",
+        "width": 720,
+        "height": 1600,
+        "captureMethod": "synthetic-native-capture",
+        "capturedAt": null,
+        "source": "docs/screenshots/S04-inventory.png",
+        "sourceSha256": null,
+        "reviewedSourceSha256": "a69a95c1d06507a2da811f5331dcae735f07e79944de6a6bf0a10b7b95545460",
+        "sourceBaseRevision": null,
+        "sourceWorkingTree": null,
+        "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+        "origin": "retained-portfolio-webp",
+        "attributionNote": "Exact approved WebP bootstrapped read-only from the existing portfolio. Its media import record names the native PNG but records no input PNG hash at encoding. reviewedSourceSha256 identifies the retained current PNG, not a proven encoding input. Precise capture time, capture revision and working-tree state are unavailable; the ancestor is a content association only."
+      },
+      {
+        "role": "batches",
+        "file": "captures/freshkeep-batches.webp",
+        "width": 720,
+        "height": 1600,
+        "captureMethod": "synthetic-native-capture",
+        "capturedAt": null,
+        "source": "docs/screenshots/S12-multiple-batches.png",
+        "sourceSha256": null,
+        "reviewedSourceSha256": "07a7b469077baa2947c5def6ce81f27039a1a71fb2e0a340ab249b43f41a4ac4",
+        "sourceBaseRevision": null,
+        "sourceWorkingTree": null,
+        "contentCompatibleAncestor": "42a14cc330b304160a5db8c29f705a0a319a2f23",
+        "origin": "retained-portfolio-webp",
+        "attributionNote": "Exact approved WebP bootstrapped read-only from the existing portfolio. Its media import record names the native PNG but records no input PNG hash at encoding. reviewedSourceSha256 identifies the retained current PNG, not a proven encoding input. Precise capture time, capture revision and working-tree state are unavailable; the ancestor is a content association only."
+      }
+    ],
+    "evidence": {
+      "file": "evidence/verification.json",
+      "kind": "historical-native-verification",
+      "contentEncoding": "utf8-lf",
+      "source": {
+        "path": "docs/verification/mvp-results.json",
+        "bytes": 5157,
+        "sha256": "cfb0db2f0fd8cbdddc597594d5b912d9df5e9097423d952ff55c3710d04b7617"
+      },
+      "summary": {
+        "executedOn": "2026-11-18",
+        "testedRevision": null,
+        "jvmTestsPassed": 4,
+        "deviceTestsPassed": 16
+      }
+    },
+    "files": [
+      {
+        "role": "screenshot-batches",
+        "sourcePath": "captures/freshkeep-batches.webp",
+        "portfolioPath": "/images/projects/freshkeep-batches.webp",
+        "bytes": 51252,
+        "sha256": "74dd28342506a1b3b58a8adb9f75c0f1d94cbe40dc740def8b5998d90fedf4c5",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "screenshot-inventory",
+        "sourcePath": "captures/freshkeep-inventory.webp",
+        "portfolioPath": "/images/projects/freshkeep-inventory.webp",
+        "bytes": 39372,
+        "sha256": "95e7985054dc15c8a60ee3d45501324b1bfd08366ff5d0042b054c1be06159bd",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "demo-stylesheet",
+        "sourcePath": "demo.css",
+        "portfolioPath": "/demos/freshkeep/demo.css",
+        "bytes": 7287,
+        "sha256": "5ece622a0580f8a8edd645511bbf68693fbe20b3a627a663e8ca164464c753cd",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "demo",
+        "sourcePath": "demo.html",
+        "portfolioPath": "/demos/freshkeep/demo.html",
+        "bytes": 1276,
+        "sha256": "f99d7ff1a895606de71fb334d354793847080d1b615b029a77681b1b6814bc9d",
+        "encoding": "utf8-lf",
+        "transform": "freshkeep-html-mount-v1"
+      },
+      {
+        "role": "demo-module",
+        "sourcePath": "demo.mjs",
+        "portfolioPath": "/demos/freshkeep/demo.mjs",
+        "bytes": 18602,
+        "sha256": "7fef4487c3e3130c1c52f91004f7887098ffbf5a7411087f3eeb50766dd4c037",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "verification",
+        "sourcePath": "evidence/verification.json",
+        "portfolioPath": "/evidence/freshkeep-verification.json",
+        "bytes": 5137,
+        "sha256": "514f230b843da11b43cf69d888636d7c9eacce86fb1dd411034ca4fbd727fa63",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "page",
+        "sourcePath": "index.html",
+        "portfolioPath": "/demos/freshkeep/index.html",
+        "bytes": 5378,
+        "sha256": "69c3cb009333bec92c16971a3f2b18ddbb4348d6e3bc0ba279c627c880262020",
+        "encoding": "utf8-lf",
+        "transform": "freshkeep-html-mount-v1"
+      },
+      {
+        "role": "avp",
+        "sourcePath": "media/freshkeep-walkthrough.mp4",
+        "portfolioPath": "/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+        "bytes": 617416,
+        "sha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "metadata",
+        "sourcePath": "media/metadata.json",
+        "portfolioPath": "/demos/freshkeep/media/metadata.json",
+        "bytes": 4128,
+        "sha256": "8c1eeb9bb78262133cf715b9d5589e8af2bc1c7eae6161c39f7c14aea0327e8f",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "poster",
+        "sourcePath": "media/poster.jpg",
+        "portfolioPath": "/demos/freshkeep/media/poster.jpg",
+        "bytes": 103011,
+        "sha256": "1c57fe238a7baa8d51801a589381650f0e3d74ef067c2d5d5bd9bd87348f9116",
+        "encoding": "binary",
+        "transform": "none"
+      },
+      {
+        "role": "captions",
+        "sourcePath": "media/walkthrough.vtt",
+        "portfolioPath": "/demos/freshkeep/media/walkthrough.vtt",
+        "bytes": 1529,
+        "sha256": "760beb86e029ae1e2294a9e9cd56d5cddb9316e21d5b9de27340ce4dc8826286",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "model-module",
+        "sourcePath": "model.mjs",
+        "portfolioPath": "/demos/freshkeep/model.mjs",
+        "bytes": 7110,
+        "sha256": "9bcb14aee18857313543cc53ddbe739274a6227c368b870bf98ccf17a99e6ee8",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "release-module",
+        "sourcePath": "release.mjs",
+        "portfolioPath": "/demos/freshkeep/release.mjs",
+        "bytes": 282,
+        "sha256": "60ae24d1b145e40074b718fb9ec54914b6e13f5face3d897902556bab5031edc",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "showcase-stylesheet",
+        "sourcePath": "showcase.css",
+        "portfolioPath": "/demos/freshkeep/showcase.css",
+        "bytes": 5722,
+        "sha256": "835bc3a59058a3fd2dfd79a7f3be897d194808702609a2c07bb8702b9cadc3cb",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "compatibility",
+        "sourcePath": "showcase.json",
+        "portfolioPath": "/demos/freshkeep/showcase.json",
+        "bytes": 898,
+        "sha256": "4662f7956393f1a547467621b134a0c4dc6f65fddc200b4ce45a7b006102deb2",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "showcase-module",
+        "sourcePath": "showcase.mjs",
+        "portfolioPath": "/demos/freshkeep/showcase.mjs",
+        "bytes": 324,
+        "sha256": "f6f1d3e5d9f16a9f79f8acd3d2a257003480763c5571ed41a9e01d373f5bf4bf",
+        "encoding": "utf8-lf",
+        "transform": "none"
+      },
+      {
+        "role": "transcript",
+        "sourcePath": "transcript.html",
+        "portfolioPath": "/demos/freshkeep/transcript.html",
+        "bytes": 3327,
+        "sha256": "044f8ee7c23693e90194b2d2b1b0eb2f1a760204a75c9da4431d291ae4f6f02e",
+        "encoding": "utf8-lf",
+        "transform": "freshkeep-html-mount-v1"
+      }
+    ],
+    "migration": {
+      "kind": "scoped-lf-export-v1",
+      "textFiles": [
+        {
+          "sourcePath": "media/metadata.json",
+          "sourceBytes": 4219,
+          "sourceSha256": "cebd80468de71623234a86043941f3c350d8939d410d4e24c7506393666955f0",
+          "sourceCrlfPairs": 91,
+          "exportBytes": 4128,
+          "exportSha256": "8c1eeb9bb78262133cf715b9d5589e8af2bc1c7eae6161c39f7c14aea0327e8f",
+          "reason": "LF derivative; original retained"
+        },
+        {
+          "sourcePath": "media/walkthrough.vtt",
+          "sourceBytes": 1570,
+          "sourceSha256": "23af30909050b1624a04a3ad648b36276bf1c22629bc52897087cb6e4323b592",
+          "sourceCrlfPairs": 41,
+          "exportBytes": 1529,
+          "exportSha256": "760beb86e029ae1e2294a9e9cd56d5cddb9316e21d5b9de27340ce4dc8826286",
+          "reason": "LF derivative; original retained"
+        },
+        {
+          "sourcePath": "showcase.json",
+          "sourceBytes": 931,
+          "sourceSha256": "9c71572591abd90418ed0096dee49635d6c3adb3888bdc1818b008e4af096b87",
+          "sourceCrlfPairs": 33,
+          "exportBytes": 898,
+          "exportSha256": "4662f7956393f1a547467621b134a0c4dc6f65fddc200b4ce45a7b006102deb2",
+          "reason": "LF derivative; original retained; embedHeight 850 to 800 separately approved"
+        },
+        {
+          "sourcePath": "transcript.html",
+          "sourceBytes": 3389,
+          "sourceSha256": "babb1cf76b0d85011fa489da48f3c435766dc938ec9f042e409e746caec487ec",
+          "sourceCrlfPairs": 62,
+          "exportBytes": 3327,
+          "exportSha256": "044f8ee7c23693e90194b2d2b1b0eb2f1a760204a75c9da4431d291ae4f6f02e",
+          "reason": "LF derivative; original retained"
+        }
+      ],
+      "semanticChanges": [
+        {
+          "sourcePath": "showcase.json",
+          "field": "demo.embedHeight",
+          "from": 850,
+          "to": 800,
+          "reason": "Owner-approved canonical embed baseline"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "role": "screenshot-batches",
+      "sourcePath": "captures/freshkeep-batches.webp",
+      "targetPath": "public/images/projects/freshkeep-batches.webp",
+      "portfolioUrl": "/images/projects/freshkeep-batches.webp",
+      "sourceBytes": 51252,
+      "sourceSha256": "74dd28342506a1b3b58a8adb9f75c0f1d94cbe40dc740def8b5998d90fedf4c5",
+      "bytes": 51252,
+      "sha256": "74dd28342506a1b3b58a8adb9f75c0f1d94cbe40dc740def8b5998d90fedf4c5",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "screenshot-inventory",
+      "sourcePath": "captures/freshkeep-inventory.webp",
+      "targetPath": "public/images/projects/freshkeep-inventory.webp",
+      "portfolioUrl": "/images/projects/freshkeep-inventory.webp",
+      "sourceBytes": 39372,
+      "sourceSha256": "95e7985054dc15c8a60ee3d45501324b1bfd08366ff5d0042b054c1be06159bd",
+      "bytes": 39372,
+      "sha256": "95e7985054dc15c8a60ee3d45501324b1bfd08366ff5d0042b054c1be06159bd",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "demo-stylesheet",
+      "sourcePath": "demo.css",
+      "targetPath": "public/demos/freshkeep/demo.css",
+      "portfolioUrl": "/demos/freshkeep/demo.css",
+      "sourceBytes": 7287,
+      "sourceSha256": "5ece622a0580f8a8edd645511bbf68693fbe20b3a627a663e8ca164464c753cd",
+      "bytes": 7287,
+      "sha256": "5ece622a0580f8a8edd645511bbf68693fbe20b3a627a663e8ca164464c753cd",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "demo",
+      "sourcePath": "demo.html",
+      "targetPath": "public/demos/freshkeep/demo.html",
+      "portfolioUrl": "/demos/freshkeep/demo.html",
+      "sourceBytes": 1276,
+      "sourceSha256": "f99d7ff1a895606de71fb334d354793847080d1b615b029a77681b1b6814bc9d",
+      "bytes": 1310,
+      "sha256": "b9d4200feb091a81627a72958d5b7ddf755ac3f4ed47f007bb5f42e097c905c8",
+      "encoding": "utf8-lf",
+      "transform": "freshkeep-html-mount-v1"
+    },
+    {
+      "role": "demo-module",
+      "sourcePath": "demo.mjs",
+      "targetPath": "public/demos/freshkeep/demo.mjs",
+      "portfolioUrl": "/demos/freshkeep/demo.mjs",
+      "sourceBytes": 18602,
+      "sourceSha256": "7fef4487c3e3130c1c52f91004f7887098ffbf5a7411087f3eeb50766dd4c037",
+      "bytes": 18602,
+      "sha256": "7fef4487c3e3130c1c52f91004f7887098ffbf5a7411087f3eeb50766dd4c037",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "verification",
+      "sourcePath": "evidence/verification.json",
+      "targetPath": "public/evidence/freshkeep-verification.json",
+      "portfolioUrl": "/evidence/freshkeep-verification.json",
+      "sourceBytes": 5137,
+      "sourceSha256": "514f230b843da11b43cf69d888636d7c9eacce86fb1dd411034ca4fbd727fa63",
+      "bytes": 5137,
+      "sha256": "514f230b843da11b43cf69d888636d7c9eacce86fb1dd411034ca4fbd727fa63",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "page",
+      "sourcePath": "index.html",
+      "targetPath": "public/demos/freshkeep/index.html",
+      "portfolioUrl": "/demos/freshkeep/index.html",
+      "sourceBytes": 5378,
+      "sourceSha256": "69c3cb009333bec92c16971a3f2b18ddbb4348d6e3bc0ba279c627c880262020",
+      "bytes": 5548,
+      "sha256": "a52323fbb386917244f5e31d65edb5c98d8a4e69b6395c373fb12407aaf422cf",
+      "encoding": "utf8-lf",
+      "transform": "freshkeep-html-mount-v1"
+    },
+    {
+      "role": "avp",
+      "sourcePath": "media/freshkeep-walkthrough.mp4",
+      "targetPath": "public/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+      "portfolioUrl": "/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+      "sourceBytes": 617416,
+      "sourceSha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+      "bytes": 617416,
+      "sha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "metadata",
+      "sourcePath": "media/metadata.json",
+      "targetPath": "public/demos/freshkeep/media/metadata.json",
+      "portfolioUrl": "/demos/freshkeep/media/metadata.json",
+      "sourceBytes": 4128,
+      "sourceSha256": "8c1eeb9bb78262133cf715b9d5589e8af2bc1c7eae6161c39f7c14aea0327e8f",
+      "bytes": 4128,
+      "sha256": "8c1eeb9bb78262133cf715b9d5589e8af2bc1c7eae6161c39f7c14aea0327e8f",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "poster",
+      "sourcePath": "media/poster.jpg",
+      "targetPath": "public/demos/freshkeep/media/poster.jpg",
+      "portfolioUrl": "/demos/freshkeep/media/poster.jpg",
+      "sourceBytes": 103011,
+      "sourceSha256": "1c57fe238a7baa8d51801a589381650f0e3d74ef067c2d5d5bd9bd87348f9116",
+      "bytes": 103011,
+      "sha256": "1c57fe238a7baa8d51801a589381650f0e3d74ef067c2d5d5bd9bd87348f9116",
+      "encoding": "binary",
+      "transform": "none"
+    },
+    {
+      "role": "captions",
+      "sourcePath": "media/walkthrough.vtt",
+      "targetPath": "public/demos/freshkeep/media/walkthrough.vtt",
+      "portfolioUrl": "/demos/freshkeep/media/walkthrough.vtt",
+      "sourceBytes": 1529,
+      "sourceSha256": "760beb86e029ae1e2294a9e9cd56d5cddb9316e21d5b9de27340ce4dc8826286",
+      "bytes": 1529,
+      "sha256": "760beb86e029ae1e2294a9e9cd56d5cddb9316e21d5b9de27340ce4dc8826286",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "model-module",
+      "sourcePath": "model.mjs",
+      "targetPath": "public/demos/freshkeep/model.mjs",
+      "portfolioUrl": "/demos/freshkeep/model.mjs",
+      "sourceBytes": 7110,
+      "sourceSha256": "9bcb14aee18857313543cc53ddbe739274a6227c368b870bf98ccf17a99e6ee8",
+      "bytes": 7110,
+      "sha256": "9bcb14aee18857313543cc53ddbe739274a6227c368b870bf98ccf17a99e6ee8",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "release-module",
+      "sourcePath": "release.mjs",
+      "targetPath": "public/demos/freshkeep/release.mjs",
+      "portfolioUrl": "/demos/freshkeep/release.mjs",
+      "sourceBytes": 282,
+      "sourceSha256": "60ae24d1b145e40074b718fb9ec54914b6e13f5face3d897902556bab5031edc",
+      "bytes": 282,
+      "sha256": "60ae24d1b145e40074b718fb9ec54914b6e13f5face3d897902556bab5031edc",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "showcase-stylesheet",
+      "sourcePath": "showcase.css",
+      "targetPath": "public/demos/freshkeep/showcase.css",
+      "portfolioUrl": "/demos/freshkeep/showcase.css",
+      "sourceBytes": 5722,
+      "sourceSha256": "835bc3a59058a3fd2dfd79a7f3be897d194808702609a2c07bb8702b9cadc3cb",
+      "bytes": 5722,
+      "sha256": "835bc3a59058a3fd2dfd79a7f3be897d194808702609a2c07bb8702b9cadc3cb",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "compatibility",
+      "sourcePath": "showcase.json",
+      "targetPath": "public/demos/freshkeep/showcase.json",
+      "portfolioUrl": "/demos/freshkeep/showcase.json",
+      "sourceBytes": 898,
+      "sourceSha256": "4662f7956393f1a547467621b134a0c4dc6f65fddc200b4ce45a7b006102deb2",
+      "bytes": 898,
+      "sha256": "4662f7956393f1a547467621b134a0c4dc6f65fddc200b4ce45a7b006102deb2",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "showcase-module",
+      "sourcePath": "showcase.mjs",
+      "targetPath": "public/demos/freshkeep/showcase.mjs",
+      "portfolioUrl": "/demos/freshkeep/showcase.mjs",
+      "sourceBytes": 324,
+      "sourceSha256": "f6f1d3e5d9f16a9f79f8acd3d2a257003480763c5571ed41a9e01d373f5bf4bf",
+      "bytes": 324,
+      "sha256": "f6f1d3e5d9f16a9f79f8acd3d2a257003480763c5571ed41a9e01d373f5bf4bf",
+      "encoding": "utf8-lf",
+      "transform": "none"
+    },
+    {
+      "role": "transcript",
+      "sourcePath": "transcript.html",
+      "targetPath": "public/demos/freshkeep/transcript.html",
+      "portfolioUrl": "/demos/freshkeep/transcript.html",
+      "sourceBytes": 3327,
+      "sourceSha256": "044f8ee7c23693e90194b2d2b1b0eb2f1a760204a75c9da4431d291ae4f6f02e",
+      "bytes": 3361,
+      "sha256": "5f18bafdfb868f988abaff4cc4ca5fb540e903a5022a7f782d4ee9cf104f8135",
+      "encoding": "utf8-lf",
+      "transform": "freshkeep-html-mount-v1"
+    }
+  ],
+  "generatedOutputs": [
+    "src/content/generated/freshkeep-showcase.json",
+    "docs/freshkeep-showcase-manifest.json"
+  ]
+}

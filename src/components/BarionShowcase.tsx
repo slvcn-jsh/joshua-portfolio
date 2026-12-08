@@ -1,51 +1,64 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { getShowcaseContract } from '../content/showcase-contract'
+import {
+  ShowcaseVideoPlayer,
+  type CaptionLoadStatus,
+} from './ShowcaseVideoPlayer'
 
-export function BarionShowcase({ href }: { href: string }) {
+export function BarionShowcase({
+  href,
+  active = true,
+}: {
+  href: string
+  active?: boolean
+}) {
   const [started, setStarted] = useState(false)
-  const player = useRef<HTMLVideoElement>(null)
+  const [disclosureOpen, setDisclosureOpen] = useState(false)
+  const [captionStatus, setCaptionStatus] = useState<CaptionLoadStatus>('idle')
+  const contract = getShowcaseContract('barion')
+  const avp = contract.avp
+  if (avp.status !== 'approved') return null
 
-  useEffect(() => {
-    const element = player.current
-    if (!element) return
-    const pauseWhenHidden = () => {
-      if (document.hidden) element.pause()
-    }
-    document.addEventListener('visibilitychange', pauseWhenHidden)
-    const observer =
-      typeof IntersectionObserver === 'undefined'
-        ? null
-        : new IntersectionObserver((entries) => {
-            if (entries.some((entry) => !entry.isIntersecting)) element.pause()
-          })
-    observer?.observe(element)
-    return () => {
-      document.removeEventListener('visibilitychange', pauseWhenHidden)
-      observer?.disconnect()
-      element.pause()
-    }
-  }, [started])
+  const {
+    src,
+    poster,
+    durationLabel,
+    resolution,
+    fileSizeLabel,
+    provenanceLabel,
+    caveat,
+    chapters,
+    captions: {
+      vttSrc,
+      transcriptHref = '/demos/barion/transcript.html',
+      transcriptLabel,
+    },
+    downloadHref = src,
+    downloadLabel = 'Download recording (MP4, 2.6 MB)',
+  } = avp
 
-  const media = (
+  const staticFallbackMedia = (
     <video
-      ref={player}
       controls
       playsInline
       preload="none"
       width="1280"
       height="720"
-      poster="/demos/barion/media/poster.jpg"
+      poster={poster}
       aria-label="Barion live web walkthrough with narration and English captions"
       aria-describedby="recording-context"
     >
-      <source src="/demos/barion/media/barion-avp.mp4" type="video/mp4" />
-      <track
-        kind="captions"
-        src="/demos/barion/media/walkthrough.vtt"
-        srcLang="en"
-        label="English"
-        default
-      />
+      <source src={src} type="video/mp4" />
+      {vttSrc && (
+        <track
+          kind="captions"
+          src={vttSrc}
+          srcLang="en"
+          label="English"
+          default
+        />
+      )}
       Your browser cannot play this walkthrough. Use the download link or read
       the transcript below.
     </video>
@@ -55,7 +68,8 @@ export function BarionShowcase({ href }: { href: string }) {
     <section className="barion-showcase" aria-labelledby="barion-demo-title">
       <div className="barion-demo-panel">
         <span className="status-label">
-          Live web application · Isolated browser storage
+          {contract.tryExperience.experienceTypeLabel} · Isolated browser
+          storage
         </span>
         <h3 id="barion-demo-title">Try Barion in your browser</h3>
         <p>
@@ -79,82 +93,78 @@ export function BarionShowcase({ href }: { href: string }) {
           </p>
         </div>
         <ol className="barion-showcase-tasks">
-          <li>
-            <strong>Start studying right away.</strong> Select{' '}
-            <em>Study now</em> on the sample deck, attempt recall, reveal the
-            answer, and expand <em>Source</em> to inspect the excerpt.
-          </li>
-          <li>
-            <strong>Test FSRS scheduling and undo.</strong> Rate a card with
-            Again, Hard, Good, or Easy, then try <em>Undo last rating</em> or
-            explore Study Modes and Match practice.
-          </li>
-          <li>
-            <strong>Import your own notes locally.</strong> Add text or a
-            selectable-text PDF in <em>Sources</em> to generate extractive cards
-            offline and review held drafts before studying.
-          </li>
+          {contract.guidedSteps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}.</strong> {step.instruction}
+            </li>
+          ))}
         </ol>
         <p className="small muted barion-demo-boundary">
           Local study, FSRS scheduling, backups, and extractive note import work
           without an account. Optional sign-in unlocks cloud AI study guides,
-          smart card generation, and Bari AI Tutor on the connected gateway.
-          Study aid only, not medical advice.
+          smart card generation, and Bari AI Tutor on the connected gateway.{' '}
+          {caveat}
         </p>
       </div>
 
       <details
         className="recording-disclosure barion-avp-disclosure"
         onToggle={(event) => {
-          if (event.currentTarget.open) setStarted(true)
-          else player.current?.pause()
+          const open = event.currentTarget.open
+          setDisclosureOpen(open)
+          if (open) setStarted(true)
         }}
       >
         <summary>
           Watch the Barion AVP{' '}
           <span className="small muted">
-            Narrated walkthrough · Captions included
+            {captionStatus === 'error'
+              ? 'Narrated walkthrough · Captions unavailable'
+              : 'Narrated walkthrough · Captions included'}
           </span>
         </summary>
         <div className="recording-layout barion-avp-layout">
-          {started ? media : <noscript>{media}</noscript>}
+          {started ? (
+            <ShowcaseVideoPlayer
+              src={src}
+              poster={poster}
+              preload="none"
+              width={1280}
+              height={720}
+              ariaLabel="Barion live web walkthrough with narration and English captions"
+              ariaDescribedBy="recording-context"
+              active={active && disclosureOpen}
+              sizeLabel={fileSizeLabel}
+              captionsSrc={vttSrc}
+              captionsDefault={Boolean(vttSrc)}
+              transcriptHref={transcriptHref}
+              transcriptLabel={transcriptLabel ?? 'Read the full transcript'}
+              downloadHref={downloadHref}
+              downloadLabel={downloadLabel}
+              fallbackText="Your browser cannot play this walkthrough. Use the download link or read the transcript below."
+              onCaptionStatusChange={setCaptionStatus}
+            />
+          ) : (
+            <noscript>{staticFallbackMedia}</noscript>
+          )}
           <div className="barion-avp-notes">
             <h4>What the walkthrough covers</h4>
             <ol>
-              <li>
-                Open the live dashboard and start active recall on the built-in
-                curated sample deck.
-              </li>
-              <li>
-                Reveal the answer, inspect linked source provenance, and rate
-                with TS-FSRS or instant undo.
-              </li>
-              <li>
-                Switch between long-term FSRS, cramming, sources, and held-draft
-                review gates.
-              </li>
-              <li>
-                Inspect Bari Tutor mode boundaries and local SQLite backup and
-                privacy controls.
-              </li>
+              {chapters.map((chapter) => (
+                <li key={chapter}>{chapter}</li>
+              ))}
             </ol>
             <p id="recording-context" className="small muted">
-              81-second narrated HD walkthrough (1280×720) built from live
-              captures of barion-lemon.vercel.app (commit 0a86e2c) using the
-              built-in sample deck. Local synthetic speech narration with
-              English WebVTT captions; study aid only, not medical or
-              native-release validation.
+              {durationLabel} ({resolution}) · {provenanceLabel}. Tested
+              revision: {contract.revisions.testedRevision} (
+              {contract.revisions.testedDate}).
             </p>
             <div className="barion-avp-links">
-              <a className="text-link" href="/demos/barion/transcript.html">
-                Read the full transcript
+              <a className="text-link" href={transcriptHref}>
+                {transcriptLabel ?? 'Read the full transcript'}
               </a>
-              <a
-                className="text-link"
-                href="/demos/barion/media/barion-avp.mp4"
-                download
-              >
-                Download recording (MP4, 2.6 MB)
+              <a className="text-link" href={downloadHref} download>
+                {downloadLabel}
               </a>
             </div>
           </div>

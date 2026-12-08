@@ -29,3 +29,189 @@ jobs:
           path: output/playwright/
           retention-days: 7
       - run: npm audit --audit-level=moderate
+
+  validate-packages-and-symlinks:
+    name: Producer parity & P7-LINK symlink suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce repository trust & credential boundary
+        env:
+          HAS_TOKEN: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN != '' }}
+          IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ "$IS_FORK_PR" = "true" ]; then
+            echo "::error::Fork PRs lack private producer access and must not count as release evidence."
+            exit 1
+          fi
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::error::Required secret SHOWCASE_PRODUCERS_READ_TOKEN is not configured."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          path: portfolio-v2
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/barion
+          ref: cf33507d173b16d376af07a0aefe0f9228ae6a71
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/barion
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/freshkeep
+          ref: ab9043ff24be18aabdfa28f3a12c1cc58181897b
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/freshkeep
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/FocusLoop
+          ref: 05a90d889416da55446511f21d86d458275ed482
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/focusloop
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/PCOSina
+          ref: 39ba03e96ace06f27c20642e99b0aaa430057b1d
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/pcosina
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/ResolveOps
+          ref: 88d2d44dd020cccabac165559f7ed19ff4966ee3
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/resolveops
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: slvcn-jsh/procura
+          ref: fb099a53af518709b469bcb29edb939c79363bfb
+          fetch-depth: 0
+          token: ${{ secrets.SHOWCASE_PRODUCERS_READ_TOKEN }}
+          path: producers/procura
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: portfolio-v2/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffprobe for producer AVP verification
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Verify & deterministically assemble all six producer packages on Linux
+        run: |
+          set -euo pipefail
+          (
+            cd producers/barion
+            node --test scripts/__tests__/showcase-package.test.cjs
+            node scripts/verify-showcase-package.mjs --source showcase
+            node scripts/package-barion-showcase.mjs --source showcase --out "${RUNNER_TEMP}/barion-r1"
+            node scripts/package-barion-showcase.mjs --source showcase --out "${RUNNER_TEMP}/barion-r2"
+            diff -qr "${RUNNER_TEMP}/barion-r1" "${RUNNER_TEMP}/barion-r2"
+          )
+          (
+            cd producers/freshkeep
+            python -B scripts/package_showcase.py --canonical --out output/freshkeep-canonical
+            python -B scripts/package_showcase.py --canonical --out output/freshkeep-canonical-r2
+            diff -qr output/freshkeep-canonical output/freshkeep-canonical-r2
+            rm -rf output/freshkeep-canonical-r2
+            python -B scripts/verify_showcase.py --canonical output/freshkeep-canonical --check-producer-inputs
+            python -B scripts/test_showcase_delivery.py
+            node --test showcase/model.test.mjs
+          )
+          (
+            cd producers/focusloop
+            node showcase/scripts/canonical-cli.mjs --canonical --out tmp/phase6/focusloop-canonical
+            node showcase/scripts/canonical-cli.mjs --canonical --out tmp/phase6/focusloop-canonical-r2
+            diff -qr tmp/phase6/focusloop-canonical tmp/phase6/focusloop-canonical-r2
+            rm -rf tmp/phase6/focusloop-canonical-r2
+            node showcase/scripts/canonical-cli.mjs --validate --package tmp/phase6/focusloop-canonical --check-producer-inputs
+            node --test showcase/tests/canonical-package.test.mjs
+          )
+          (
+            cd producers/pcosina
+            python -B scripts/pcosina_showcase.py export output/phase6/pcosina-canonical-public-v2
+            python -B scripts/pcosina_showcase.py export output/phase6/pcosina-r2
+            diff -qr output/phase6/pcosina-canonical-public-v2 output/phase6/pcosina-r2
+            rm -rf output/phase6/pcosina-r2
+            python -B scripts/pcosina_showcase.py verify output/phase6/pcosina-canonical-public-v2 --check-producer-inputs
+            python -B scripts/test_pcosina_showcase.py
+          )
+          (
+            cd producers/resolveops
+            node --test scripts/__tests__/showcase-package.test.cjs
+            node scripts/verify-showcase-package.mjs --source showcase
+          )
+          (
+            cd producers/procura
+            node --test scripts/showcase-package.test.mjs
+            node scripts/verify-showcase-package.mjs --source showcase
+          )
+
+      - name: Install portfolio dependencies & verify static/SEO/CRLFs
+        working-directory: portfolio-v2
+        run: |
+          npm ci
+          npm run check
+          npm run check:seo
+
+      - name: Run real six-package dry-run & clean-target repeatability parity
+        working-directory: portfolio-v2
+        run: |
+          set -euo pipefail
+          pairs=(
+            "barion scripts/import-barion-showcase.mjs ../producers/barion/showcase docs/barion-package-import.json"
+            "freshkeep scripts/import-freshkeep-showcase.mjs ../producers/freshkeep/output/freshkeep-canonical docs/freshkeep-package-import.json"
+            "focusloop scripts/import-focusloop-showcase.mjs ../producers/focusloop/tmp/phase6/focusloop-canonical docs/focusloop-package-import.json"
+            "pcosina scripts/import-pcosina-showcase.mjs ../producers/pcosina/output/phase6/pcosina-canonical-public-v2 docs/pcosina-package-import.json"
+            "resolveops scripts/import-resolveops-showcase.mjs ../producers/resolveops/showcase docs/resolveops-package-import.json"
+            "procura scripts/import-procura-showcase.mjs ../producers/procura/showcase docs/procura-package-import.json"
+          )
+          for row in "${pairs[@]}"; do
+            read -r slug script src receipt <<< "$row"
+            node "$script" --dry-run --source "$src"
+            tgt="${RUNNER_TEMP}/repeat-${slug}"
+            rm -rf "$tgt"
+            mkdir -p "$tgt/public/evidence" "$tgt/src/content/generated" "$tgt/docs"
+            if [ -f "public/evidence/${slug}-verification.json" ]; then
+              cp "public/evidence/${slug}-verification.json" "$tgt/public/evidence/"
+            fi
+            node "$script" --source "$src" --target "$tgt"
+            node "$script" --source "$src" --target "$tgt"
+            cmp -s "$receipt" "$tgt/$receipt"
+          done
+
+      - name: Run P7-LINK consumer importer & regular-file symlink suite (0 skips required)
+        working-directory: portfolio-v2
+        env:
+          RESOLVEOPS_SHOWCASE_PACKAGE_DIR: ${{ github.workspace }}/producers/resolveops/showcase
+          PROCURA_SHOWCASE_PACKAGE_DIR: ${{ github.workspace }}/producers/procura/showcase
+        run: |
+          set -euo pipefail
+          out="$(node --test --test-concurrency=1 scripts/barion-importer.test.mjs scripts/freshkeep-importer.test.mjs scripts/focusloop-importer.test.mjs scripts/pcosina-importer.test.mjs scripts/resolveops-importer.test.mjs scripts/procura-importer.test.mjs)"
+          printf '%s\n' "$out"
+          printf '%s\n' "$out" | grep -q '# pass 36'
+          printf '%s\n' "$out" | grep -q '# fail 0'
+          printf '%s\n' "$out" | grep -q '# skipped 0'

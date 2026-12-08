@@ -36,15 +36,6 @@
     if (msg.type() === 'error' && /hydration|React error/i.test(msg.text()))
       errors.push(msg.text())
   })
-  async function settled() {
-    await page.locator('.showcase-viewport').evaluate(async (el) => {
-      await Promise.all(
-        el
-          .getAnimations({ subtree: true })
-          .map((a) => a.finished.catch(() => {})),
-      )
-    })
-  }
   async function accessible(label) {
     await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
     const violations = await page.evaluate(async () =>
@@ -96,78 +87,34 @@
           ),
         theme,
       )
-      for (let i = 0; i < names.length; i++) {
-        const control = page.getByRole('button', {
-          name: names[i],
-          exact: true,
-        })
-        await control.focus()
-        await page.keyboard.press('Enter')
-        await settled()
-        const active = page.locator('.showcase-slide[data-position="active"]')
-        if ((await active.getAttribute('id')) !== 'showcase-' + slugs[i])
-          throw new Error('Wrong slide')
-        if ((await page.locator('.showcase-slide[inert]').count()) !== 5)
-          throw new Error('Inactive slides remain interactive')
-        if (!(await control.evaluate((el) => el === document.activeElement)))
-          throw new Error('Selector focus lost')
-        const view = await page.locator('.showcase-viewport').boundingBox()
-        const box = await active.boundingBox()
-        if (Math.abs(view.x - box.x) > 2 || box.width > view.width)
-          throw new Error('Slide alignment')
-        await active
-          .locator('.showcase-capture img')
-          .evaluate((img) => img.decode())
-        await accessible(theme + ' slide ' + slugs[i] + width)
-        if (width === 390 || width === 1440) {
-          await page.locator('.showcase').screenshot({
-            path: `output/playwright/showcase-${theme}-${slugs[i]}-${width}.png`,
-          })
-          const trigger = active.locator('.showcase-capture')
-          await trigger.focus()
-          await page.keyboard.press('Enter')
-          await page.locator('dialog[open] img').evaluate((img) => img.decode())
-          await accessible(theme + ' image dialog ' + slugs[i])
-          await page.keyboard.press('Escape')
-          if (!(await trigger.evaluate((el) => el === document.activeElement)))
-            throw new Error('Showcase image focus return')
-          dialogs++
+      for (const slug of slugs) {
+        const card = page.locator('#showcase-' + slug)
+        if (!(await card.isVisible()))
+          throw new Error('Static showcase card hidden: ' + slug)
+        const captures = card.locator('.showcase-capture img')
+        if ((await captures.count()) > 0) {
+          await captures.first().evaluate((img) => img.decode())
         }
         slides++
       }
-      await page.getByRole('button', { name: 'FreshKeep', exact: true }).focus()
-      await page.keyboard.press('Home')
-      if (
-        (await page
-          .getByRole('button', { name: 'PCOSina', exact: true })
-          .getAttribute('aria-pressed')) !== 'true'
-      )
-        throw new Error('Home key')
-      await page.keyboard.press('ArrowRight')
-      if (
-        (await page
-          .getByRole('button', { name: 'Barion', exact: true })
-          .getAttribute('aria-pressed')) !== 'true'
-      )
-        throw new Error('Arrow key')
-      await page.keyboard.press('End')
-      await page.keyboard.press('ArrowRight')
-      if (
-        (await page
-          .locator('.showcase-slide[data-position="active"]')
-          .getAttribute('id')) !== 'showcase-pcosina'
-      )
-        throw new Error('Forward loop boundary')
-      await page.keyboard.press('ArrowLeft')
-      if (
-        (await page
-          .locator('.showcase-slide[data-position="active"]')
-          .getAttribute('id')) !== 'showcase-freshkeep'
-      )
-        throw new Error('Reverse loop boundary')
+      await accessible(theme + ' static home ' + width)
       if (width === 390 || width === 1440) {
-        await page.getByRole('button', { name: 'PCOSina', exact: true }).click()
-        await settled()
+        await page.locator('.showcase').screenshot({
+          path: `output/playwright/showcase-${theme}-all-${width}.png`,
+        })
+        for (const slug of ['pcosina', 'barion']) {
+          const trigger = page
+            .locator('#showcase-' + slug + ' .showcase-capture')
+            .first()
+          await trigger.focus()
+          await page.keyboard.press('Enter')
+          await page.locator('dialog[open] img').evaluate((img) => img.decode())
+          await accessible(theme + ' image dialog ' + slug)
+          await page.keyboard.press('Escape')
+          if (!(await trigger.evaluate((el) => el === document.activeElement)))
+            throw new Error('Showcase image focus return: ' + slug)
+          dialogs++
+        }
         await page.screenshot({
           path: `output/playwright/home-${theme}-${width}.png`,
           fullPage: true,
@@ -175,60 +122,10 @@
       }
     }
   }
-  // Fast repeated selection must settle on the last choice without a queued animation.
-  await page.getByRole('button', { name: 'Barion', exact: true }).click()
-  await page.getByRole('button', { name: 'Procura', exact: true }).click()
-  await page.getByRole('button', { name: 'FocusLoop', exact: true }).click()
-  await settled()
-  if (
-    (await page
-      .locator('.showcase-slide[data-position="active"]')
-      .getAttribute('id')) !== 'showcase-focusloop'
-  )
-    throw new Error('Rapid selection race')
-  // Pointer gesture over the image itself must navigate, not open the image.
-  const capture = page.locator('#showcase-focusloop .showcase-capture')
-  await capture.dispatchEvent('pointerdown', {
-    pointerType: 'touch',
-    clientX: 250,
-    clientY: 200,
-  })
-  await capture.dispatchEvent('pointerup', {
-    pointerType: 'touch',
-    clientX: 100,
-    clientY: 205,
-  })
-  await capture.dispatchEvent('click')
-  if (await page.locator('dialog[open]').count())
-    throw new Error('Swipe opened image')
-  if (
-    (await page
-      .locator('.showcase-slide[data-position="active"]')
-      .getAttribute('id')) !== 'showcase-resolveops'
-  )
-    throw new Error('Swipe navigation')
-  const viewport = page.locator('.showcase-viewport')
-  await viewport.dispatchEvent('pointerdown', {
-    pointerType: 'touch',
-    clientX: 200,
-    clientY: 200,
-  })
-  await viewport.dispatchEvent('pointerup', {
-    pointerType: 'touch',
-    clientX: 210,
-    clientY: 350,
-  })
-  if (
-    (await page
-      .locator('.showcase-slide[data-position="active"]')
-      .getAttribute('id')) !== 'showcase-resolveops'
-  )
-    throw new Error('Vertical scroll changed project')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.getByRole('button', { name: 'FreshKeep', exact: true }).click()
   if (
     (await page
-      .locator('.showcase-slide')
+      .locator('.showcase-capture')
       .first()
       .evaluate((el) => getComputedStyle(el).transitionDuration)) !== '0s'
   )
@@ -264,7 +161,7 @@
     ['/certifications', '.certificate-image-link'],
     ['/achievements', '.event-image-link'],
     ['/projects/pcosina', '.case-opening-capture'],
-    ['/projects/procura', '.gallery-capture'],
+    ['/projects/procura#product', '.gallery-capture'],
   ]) {
     await page.goto(origin + route)
     await page.locator(selector).first().click()
@@ -280,47 +177,6 @@
       })
       .click()
     await accessible('dark interrupted scenario ' + slug)
-  }
-  // Browser-level touch input exercises actual gesture dispatch, beyond handler events.
-  const touchContext = await page
-    .context()
-    .browser()
-    .newContext({
-      hasTouch: true,
-      isMobile: true,
-      viewport: { width: 390, height: 844 },
-    })
-  try {
-    const p = await touchContext.newPage()
-    await p.goto(origin)
-    await p
-      .locator('#showcase-pcosina .showcase-capture')
-      .scrollIntoViewIfNeeded()
-    const box = await p
-      .locator('#showcase-pcosina .showcase-capture')
-      .boundingBox()
-    const cdp = await touchContext.newCDPSession(p)
-    const x = box.x + box.width * 0.8
-    const y = box.y + box.height * 0.5
-    await cdp.send('Input.dispatchTouchEvent', {
-      type: 'touchStart',
-      touchPoints: [{ x, y }],
-    })
-    for (let step = 1; step <= 8; step++) {
-      await cdp.send('Input.dispatchTouchEvent', {
-        type: 'touchMove',
-        touchPoints: [{ x: x - step * 12, y }],
-      })
-    }
-    await cdp.send('Input.dispatchTouchEvent', {
-      type: 'touchEnd',
-      touchPoints: [],
-    })
-    await p.locator('#showcase-barion[data-position="active"]').waitFor()
-    if (await p.locator('dialog[open]').count())
-      throw new Error('Native touch swipe opened dialog')
-  } finally {
-    await touchContext.close()
   }
   const blocked = await page
     .context()
@@ -411,9 +267,6 @@
     noStorage: 'pass',
     preHydrationTheme: 'pass',
     noJavaScript: 'pass',
-    rapidSelection: 'pass',
-    swipe: 'pass',
-    browserTouchGesture: 'pass',
     reducedMotion: 'pass',
     errors,
   }

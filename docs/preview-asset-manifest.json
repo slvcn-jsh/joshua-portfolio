@@ -135,55 +135,35 @@
       ]
     },
     {
-      "source": "/images/projects/resolveops-queue.webp",
-      "sourceSha256": "30e6313087c39631898f56a22e2a26e6537334e2aa1ecfb4dafd4f930c4ee4e6",
+      "source": "/images/resolveops-current-workspace.webp",
+      "sourceSha256": "ff9ce157407d42d6d5d81dc3cf05a7452438df86fae2b70d074f1d07dd5b9d9e",
       "variants": [
         {
-          "path": "/images/previews/resolveops-queue-480.webp",
+          "path": "/images/previews/resolveops-current-workspace-480.webp",
           "width": 480,
           "height": 300,
-          "bytes": 12236,
-          "sha256": "7459268c890cb4976309881d7fe843017948639a69fd42c008f3e3c53b5a73fb"
+          "bytes": 10984,
+          "sha256": "605a4b67b9ec4ee4a2b8dd5f84558c29fa49eeccbd4a55bd243ae51b8cd7a160"
         },
         {
-          "path": "/images/previews/resolveops-queue-960.webp",
+          "path": "/images/previews/resolveops-current-workspace-960.webp",
           "width": 960,
           "height": 600,
-          "bytes": 34570,
-          "sha256": "b5b89bb72f8f645b9eed33a9de3a3585691f6e2641bdd3b7bf1f2b54f0dcbde0"
+          "bytes": 31318,
+          "sha256": "05ee80e959e03cb930b5f48b516ed9f60b24d9c35d86d92efa748ad29573f887"
         }
       ]
     },
     {
-      "source": "/images/projects/procura-approval.webp",
-      "sourceSha256": "3532c60f6e8a4e648f297c2ecff1110b9cd858224c2520642565c98b93f0d1dd",
+      "source": "/images/resolveops-current-mobile.webp",
+      "sourceSha256": "7d4bcabf64dd6b94e2cd79eca55d512711f2a61bf2f98f7fc9e48a31212f2a87",
       "variants": [
         {
-          "path": "/images/previews/procura-approval-480.webp",
-          "width": 480,
-          "height": 530,
-          "bytes": 12302,
-          "sha256": "9dde3e46172205f7a4bffbff0ee05aa3c449ee53f5f4701c7bea7a50e06c85b0"
-        },
-        {
-          "path": "/images/previews/procura-approval-960.webp",
-          "width": 960,
-          "height": 1060,
-          "bytes": 36242,
-          "sha256": "e23e587a5e30b6d4a1b80317179ee480471e56dead69e350d6b5c4bc20b3c378"
-        }
-      ]
-    },
-    {
-      "source": "/images/projects/procura-mobile.webp",
-      "sourceSha256": "bcf296e61925570a0aaa64454ab75fad77b1cc70f922a9e3552ace83e7656cb8",
-      "variants": [
-        {
-          "path": "/images/previews/procura-mobile-390.webp",
+          "path": "/images/previews/resolveops-current-mobile-390.webp",
           "width": 390,
-          "height": 2222,
-          "bytes": 46792,
-          "sha256": "b52447480a271b4a5cdaa5e6ec31988343403e2a157790cb9bf6350591dfc55c"
+          "height": 844,
+          "bytes": 29834,
+          "sha256": "46f8668357d1c91389e1e61e558e9474aad817945fac61d8235863f856db86c6"
         }
       ]
     },

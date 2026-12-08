@@ -6,65 +6,43 @@
   const assert = (condition, message) => {
     if (!condition) throw new Error(message)
   }
-  const active = () =>
-    page.locator('.showcase-slide[data-position="active"]').getAttribute('id')
-  async function settled() {
-    await page.locator('.showcase-viewport').evaluate(async (el) => {
-      await Promise.all(
-        el
-          .getAnimations({ subtree: true })
-          .map((a) => a.finished.catch(() => {})),
-      )
-    })
-  }
-  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.setViewportSize({ width: 1366, height: 768 })
   await page.goto(origin)
-  await page.locator('.showcase[data-rotating="true"]').waitFor()
+  await page.locator('html[data-enhanced]').waitFor()
+  for (const slug of [
+    'pcosina',
+    'barion',
+    'procura',
+    'focusloop',
+    'freshkeep',
+    'resolveops',
+  ]) {
+    assert(
+      await page.locator('#showcase-' + slug).isVisible(),
+      'Static showcase card missing: ' + slug,
+    )
+    const inFold = await page.locator('#showcase-' + slug).evaluate((el) => {
+      const h = el.querySelector('h3').getBoundingClientRect()
+      const a = el
+        .querySelector('a[href^="/projects/"]')
+        .getBoundingClientRect()
+      return h.bottom <= window.innerHeight && a.bottom <= window.innerHeight
+    })
+    assert(inFold, 'Project heading/action fell below 1366x768 fold: ' + slug)
+  }
   assert(
     (await page
-      .getByRole('button', { name: /^(Previous|Next) project$/ })
+      .locator('[data-rotating], .showcase-selector, [data-rotation-control]')
       .count()) === 0,
-    'Arrow buttons remain',
-  )
-  await page.waitForTimeout(8200)
-  assert((await active()) === 'showcase-barion', 'Automatic advance failed')
-  await page.getByRole('button', { name: 'FreshKeep', exact: true }).click()
-  await page.mouse.move(0, 0)
-  await page.waitForTimeout(8200)
-  assert(
-    (await active()) === 'showcase-freshkeep',
-    'Selected project did not stay paused',
-  )
-  await page.keyboard.press('ArrowRight')
-  await settled()
-  assert(
-    (await active()) === 'showcase-pcosina',
-    'Six-to-one keyboard loop failed',
+    'Retired carousel controls or rotation attributes remain',
   )
   assert(
-    (await page.locator('.showcase').getAttribute('data-direction')) === 'next',
-    'Forward loop moves backwards',
-  )
-  await page.keyboard.press('ArrowLeft')
-  await settled()
-  assert(
-    (await active()) === 'showcase-freshkeep',
-    'One-to-six keyboard loop failed',
-  )
-  await page.getByRole('button', { name: 'Resume project rotation' }).click()
-  await page.mouse.move(0, 0)
-  await page.locator('.showcase[data-rotating="true"]').waitFor()
-  await page.waitForTimeout(8200)
-  assert(
-    (await active()) === 'showcase-pcosina',
-    'Automatic six-to-one loop failed',
-  )
-  await page.locator('.showcase-heading').hover()
-  await page.locator('.showcase[data-rotating="false"]').waitFor()
-  await page.waitForTimeout(8200)
-  assert(
-    (await active()) === 'showcase-pcosina',
-    'Reading hover did not pause rotation',
+    (
+      await page
+        .locator('.portfolio-sidebar .sidebar-group-label')
+        .allTextContents()
+    ).join('|') === 'Portfolio|Credentials',
+    'Grouped sidebar headings missing',
   )
 
   await page.goto(origin + '/projects/procura')
@@ -267,34 +245,26 @@
     await p.goto(origin)
     await p.locator('html[data-enhanced]').waitFor()
     assert(
-      (await p.locator('.showcase').getAttribute('data-rotating')) === 'false',
-      'Reduced motion starts autoplay',
+      (await p.locator('.showcase-card').count()) === 6,
+      'Reduced motion broke static six-project visibility',
     )
     assert(
-      (await p.locator('[data-rotation-control]').count()) === 0,
-      'Reduced motion exposes autoplay',
-    )
-    await p.getByRole('button', { name: 'Barion', exact: true }).click()
-    assert(
-      (await p.locator('#showcase-barion').getAttribute('data-position')) ===
-        'active',
-      'Reduced-motion selection failed',
+      (await p.locator('[data-rotating], [data-rotation-control]').count()) ===
+        0,
+      'Reduced motion exposes autoplay controls',
     )
     assert(
       (await p
         .locator('#showcase-barion')
         .evaluate((el) => getComputedStyle(el).animationName)) === 'none',
-      'Reduced motion animates slides',
+      'Reduced motion animates cards',
     )
   } finally {
     await reduced.close()
   }
   assert(!errors.length, errors.join('\n'))
   return {
-    autoplay: 'pass',
-    manualSelectionStops: 'pass',
-    keyboardAndAutomaticWrap: 'pass',
-    readingPause: 'pass',
+    staticShowcaseAndGroupedNavigation: 'pass',
     sidebarPersistenceAndFixedPosition: 'pass',
     realThemeControls: 'pass',
     responsiveStates,

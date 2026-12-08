@@ -4,6 +4,11 @@ import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { loadEnv } from 'vite'
+import pcosinaShowcase from '../src/content/generated/pcosina-showcase.json'
+import {
+  derivePcosinaRevisions,
+  type PcosinaShowcaseData,
+} from '../src/content/pcosina-metadata'
 import {
   configuredPcosinaPreview,
   pcosinaPreparedOrigin,
@@ -16,29 +21,43 @@ interface HeaderRule {
 }
 
 interface MediaMetadata {
-  source: { fileName: string; bytes: number; sha256: string }
-  video: {
-    url: string
-    bytes: number
-    sha256: string
-    fastStart: boolean
+  projectSlug: string
+  avp: {
+    src: string
+    poster: string
+    width: number
+    height: number
     durationSeconds: number
+    captions: {
+      mode: string
+      vttSrc: string
+      transcriptHref: string
+      isVerbatimTranscript: boolean
+    }
   }
-  poster: { url: string; bytes: number; sha256: string }
-  captions: { burnedIn: boolean; separateTrackAvailable: boolean; vttUrl: null }
-  audioVerification: {
-    match: boolean
-    sourcePacketSha256: string
-    outputPacketSha256: string
-    spokenContentTranscribed: boolean
+  accessibility: {
+    independentListeningReviewed: boolean
+    fullSoundAuditCompleted: boolean
+    narration: {
+      mediaSha256: string
+      cues: Array<{ start: number; end: number; text: string }>
+    }
   }
-  writtenOverview: {
-    url: string
-    kind: string
-    isVerbatimTranscript: boolean
-    stylesheetUrl: string
+  ownership: {
+    researchTeam: string
+    soleDeveloperClaim: boolean
+    researchAuthors: string[]
   }
-  processing: { masterModified: boolean; creativeChanges: boolean }
+  provenance: {
+    film: {
+      masterFilename: string
+      masterSha256: string
+      audioPacketSha256Historical: string
+      regenerated: boolean
+    }
+    poster: { regenerated: boolean; sourceTimeSeconds: number }
+    captures: { dimensions: [number, number]; originalsRecovered: boolean }
+  }
 }
 
 function header(rule: HeaderRule, key: string) {
@@ -120,6 +139,30 @@ function assertConfiguredPreview(raw: string) {
       expected,
       'Static and browser preview settings must resolve identically',
     )
+    const revisions = derivePcosinaRevisions(
+      pcosinaShowcase as PcosinaShowcaseData,
+    )
+    assert.equal(revisions.observedDeployedRevision, null)
+    assert(
+      revisions.deploymentStatusNote.includes(
+        'hosted live planning and swaps remain unverified',
+      ),
+      'PCOSina deploymentStatusNote must preserve unverified hosted-planning boundary',
+    )
+    if (origin) {
+      assert(
+        revisions.deploymentStatusNote.includes(origin) &&
+          !/\bunset\b|not configured/i.test(revisions.deploymentStatusNote),
+        `Configured PCOSina build must not display unset-origin note: ${revisions.deploymentStatusNote}`,
+      )
+    } else {
+      assert(
+        revisions.deploymentStatusNote.includes(
+          'PCOSINA_PREVIEW_URL not configured',
+        ),
+        `Unconfigured PCOSina build must display unset-origin note: ${revisions.deploymentStatusNote}`,
+      )
+    }
     return expected
   } finally {
     if (previousUrl)
@@ -211,12 +254,17 @@ export async function checkAndroidShowcases(root = resolve('dist')) {
   }
   assert.match(
     pcosina,
-    />Read the written overview</,
-    'Do not label the AVP overview as a verbatim transcript',
+    />Read the narration transcript</,
+    'Expected accessible narration transcript link for PCOSina',
   )
   assert(
-    !/>Read the transcript</.test(pcosina),
-    'PCOSina has no verified verbatim transcript',
+    pcosina.includes('/demos/pcosina/media/walkthrough.vtt'),
+    'PCOSina must wire English WebVTT captions track',
+  )
+  assert.match(
+    pcosina,
+    /width="1920"\s+height="1080"|height="1080"\s+width="1920"/,
+    'PCOSina video must declare 1920x1080 intrinsic dimensions',
   )
   assert.match(
     projects.get('freshkeep')!,
@@ -286,72 +334,68 @@ export async function checkAndroidShowcases(root = resolve('dist')) {
       'media/overview.css',
       'media/pcosina-avp.mp4',
       'media/poster.jpg',
+      'media/walkthrough.vtt',
     ]),
-    'Only the reviewed PCOSina derivative, poster, metadata and overview may ship',
+    'Only the reviewed PCOSina derivative, poster, VTT captions, metadata, stylesheet, and narration transcript may ship',
   )
+  assert.equal(metadata.projectSlug, 'pcosina')
   assert.equal(
-    metadata.source.fileName,
+    metadata.provenance.film.masterFilename,
     'PCOSINA_AVP_FINAL_MASTER_4K_CAPTIONED.mp4',
   )
-  assert.match(metadata.source.sha256, /^[a-f0-9]{64}$/)
+  assert.match(metadata.provenance.film.masterSha256, /^[a-f0-9]{64}$/)
   assert(
     !(await walk(root)).some((name) =>
-      name.toLowerCase().endsWith(metadata.source.fileName.toLowerCase()),
+      name
+        .toLowerCase()
+        .endsWith(metadata.provenance.film.masterFilename.toLowerCase()),
     ),
     'The original source master must not be copied anywhere into the public build',
   )
-  assert.equal(metadata.processing.masterModified, false)
-  assert.equal(metadata.processing.creativeChanges, false)
-  for (const asset of [metadata.video, metadata.poster]) {
-    assert(
-      asset.url.startsWith('/demos/pcosina/'),
-      'Media must stay in its public demo folder',
-    )
-    const bytes = await readFile(resolve(root, asset.url.slice(1)))
-    assert.equal(bytes.length, asset.bytes, `Size mismatch: ${asset.url}`)
-    assert.equal(
-      createHash('sha256').update(bytes).digest('hex'),
-      asset.sha256,
-      `Hash mismatch: ${asset.url}`,
-    )
-  }
-  assert(
-    metadata.video.bytes < metadata.source.bytes,
-    'Ship an optimized derivative rather than the source master',
-  )
-  assert.equal(metadata.video.fastStart, true)
-  assert.equal(metadata.video.durationSeconds, 160)
-  assert.equal(metadata.captions.burnedIn, true)
-  assert.equal(metadata.captions.separateTrackAvailable, false)
-  assert.equal(metadata.captions.vttUrl, null, 'Do not invent a captions file')
-  assert.equal(metadata.audioVerification.match, true)
-  assert.match(metadata.audioVerification.sourcePacketSha256, /^[a-f0-9]{64}$/)
+  assert.equal(metadata.provenance.film.regenerated, false)
+  assert.equal(metadata.provenance.poster.regenerated, false)
+  assert.equal(metadata.avp.width, 1920)
+  assert.equal(metadata.avp.height, 1080)
+  assert.equal(metadata.avp.durationSeconds, 160)
   assert.equal(
-    metadata.audioVerification.sourcePacketSha256,
-    metadata.audioVerification.outputPacketSha256,
-    'Recorded source/output audio verification must agree',
+    metadata.avp.captions.vttSrc,
+    '/demos/pcosina/media/walkthrough.vtt',
   )
-  assert.equal(metadata.audioVerification.spokenContentTranscribed, false)
-  assert.equal(metadata.writtenOverview.kind, 'written-overview')
-  assert.equal(metadata.writtenOverview.isVerbatimTranscript, false)
-  const overview = await readFile(
-    resolve(root, metadata.writtenOverview.url.slice(1)),
+  assert.equal(
+    metadata.avp.captions.transcriptHref,
+    '/demos/pcosina/transcript.html',
+  )
+  assert.equal(metadata.avp.captions.isVerbatimTranscript, true)
+  assert.equal(metadata.accessibility.independentListeningReviewed, false)
+  assert.equal(metadata.accessibility.fullSoundAuditCompleted, false)
+  assert.equal(metadata.ownership.soleDeveloperClaim, false)
+  const videoBytes = await readFile(resolve(root, metadata.avp.src.slice(1)))
+  assert.equal(
+    createHash('sha256').update(videoBytes).digest('hex'),
+    metadata.accessibility.narration.mediaSha256,
+    'PCOSina AVP video hash must match metadata.accessibility.narration.mediaSha256',
+  )
+  const vtt = await readFile(
+    resolve(root, metadata.avp.captions.vttSrc.slice(1)),
     'utf8',
   )
-  assert.match(overview, /not a verbatim transcript/i)
-  assert.match(overview, /noindex/)
-  await readFile(resolve(root, metadata.writtenOverview.stylesheetUrl.slice(1)))
+  assert(vtt.startsWith('WEBVTT'))
+  assert.equal((vtt.match(/-->/g) ?? []).length, 44)
+  const transcriptHtml = await readFile(
+    resolve(root, metadata.avp.captions.transcriptHref.slice(1)),
+    'utf8',
+  )
+  assert(
+    !/<script\b/i.test(transcriptHtml),
+    'PCOSina transcript.html must have no scripts',
+  )
+  assert(transcriptHtml.includes('Quadrant'))
   const sourceMaster = process.env.PCOSINA_SOURCE_MASTER?.trim()
   if (sourceMaster) {
     const bytes = await readFile(sourceMaster)
     assert.equal(
-      bytes.length,
-      metadata.source.bytes,
-      'Source master size must remain unchanged',
-    )
-    assert.equal(
       createHash('sha256').update(bytes).digest('hex'),
-      metadata.source.sha256,
+      metadata.provenance.film.masterSha256,
       'Source master must remain unchanged',
     )
   }

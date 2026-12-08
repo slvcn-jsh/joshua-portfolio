@@ -22,7 +22,7 @@
   "demo": {
     "kind": "browser-prototype",
     "persistence": "memory-only",
-    "embedHeight": 850
+    "embedHeight": 800
   },
   "walkthrough": {
     "kind": "native-screen-state-sequence",

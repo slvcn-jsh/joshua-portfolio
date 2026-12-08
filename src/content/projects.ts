@@ -1,9 +1,12 @@
+import { barionMeta, formatBarionDisplayDate } from './barion-metadata'
+import { pcosinaMeta } from './pcosina-metadata'
 import { projectIndex, type ProjectSummary } from './project-index'
 import { additionalProjects } from './additional-projects'
 
 export type Project = ProjectSummary & {
   sourceRef: string
   focus: string
+  contributionHeading?: string
   ownership: string
   problem: string
   solution: string
@@ -35,15 +38,14 @@ export type Project = ProjectSummary & {
 export const projects: Project[] = [
   {
     ...projectIndex.pcosina,
-    sourceRef: '1840999',
+    sourceRef: pcosinaMeta.baselineShort,
     focus:
-      'Android development · Backend integration · Constraint optimization',
-    ownership:
-      'I built the Android interface, integrated the planning backend and local persistence, and handled debugging and validation.',
+      'Android client · FastAPI backend integration · Constraint optimization (Team Quadrant)',
+    ownership: `Developed by Team Quadrant (${pcosinaMeta.ownership.authorsList}); closing film credit “Developed by Quadrant”. ${pcosinaMeta.ownership.individual} Academic capstone recognition remains pending approved evidence.`,
     problem:
       'For Filipino individuals with PCOS, planning meals means reconciling familiar food, exclusions, pantry ingredients and spending limits. These needs can conflict: a cheaper meal is not useful if it contains an excluded ingredient.',
     solution:
-      'I connected a Kotlin/Compose client to a rule-based and constraint-solving planner, then saved returned plans locally for everyday access. PCOSina is a wellness decision-support project, not a diagnostic or clinically validated treatment tool.',
+      'PCOSina pairs a Kotlin/Compose client and React/TypeScript browser companion with a rule-based filter and Google OR-Tools CP-SAT planner, saving returned plans locally for everyday access. PCOSina is a wellness decision-support project, not a diagnostic or clinically validated treatment tool.',
     features: [
       {
         title: 'Plan',
@@ -67,11 +69,11 @@ export const projects: Project[] = [
       },
     ],
     architectureNote:
-      'Simplified implemented data flow. The API returns a plan for local saving; Firebase authentication and optional sync sit alongside this path. New generation needs connectivity. Saved plans do not.',
+      'Simplified implemented data flow. The API returns a plan for local saving; Firebase anonymous authentication and Enterprise App Check sit alongside this path. New generation needs connectivity and hosted authorization. Saved plans do not.',
     decisions: [
       {
         title: 'Apply exclusions before ranking',
-        text: 'I keep exclusion filtering ahead of optimization. Optional ML ranks candidates; it does not decide whether an excluded ingredient is allowed.',
+        text: 'PCOSina keeps deterministic exclusion filtering ahead of optimization. Optional LightGBM ranking orders candidates; it cannot override hard dietary restrictions.',
         evidence: {
           label: 'Planning engine',
           path: 'backend/services/meal_planner.py',
@@ -79,7 +81,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Preserve viable choices in the shortlist',
-        text: 'I narrow the candidate pool before solving. Excessive pruning can remove feasible choices, so candidate shaping must preserve useful nutrition and variety options.',
+        text: 'The planner narrows candidates before CP-SAT solving so excessive pruning does not drop feasible nutrition and variety options.',
         evidence: {
           label: 'Candidate shaping',
           path: 'backend/services/meal_planner.py',
@@ -91,24 +93,23 @@ export const projects: Project[] = [
       problem:
         'Exclusions and nutritional bounds can leave no feasible plan. Returning a successful-looking result would hide that conflict.',
       implementation:
-        'The planner uses filtering, bounded solver paths and explicit infeasibility results. A failed generation request is separate from an already saved week.',
-      verification:
-        'Local regression checks passed 91 web-client tests and 141 planner/backend tests, including exclusions, infeasibility, fixed-assignment meal replacements, authentication boundaries, and isolated preview storage.',
+        'The planner uses filtering, bounded solver paths and explicit infeasibility results. A failed or infeasible attempt keeps the prior saved week intact.',
+      verification: `Local regression checks passed ${pcosinaMeta.evidence.webTestsPassed} web-client tests (${pcosinaMeta.evidence.webTestFiles} files) and ${pcosinaMeta.evidence.backendTestsPassed} planner/backend tests across exclusions, infeasibility, fixed-assignment swaps, auth/App Check boundaries, and isolated preview storage.`,
       limit:
-        'These checks used a locally modified working tree. They do not certify the full food catalog, Android workflow or clinical suitability.',
+        'These checks ran on mocked/disposable fixtures against an uncommitted producer capsule. Hosted authenticated live generation/swaps, current Android device parity, and full food-catalog coverage remain unverified.',
     },
     verification: {
-      summary: '91 web and 141 backend tests passed',
-      scope: '6 December 2026 · Local web and planner checks',
-      record: '/evidence/pcosina-preview-verification.json',
+      summary: pcosinaMeta.evidence.verificationSummary,
+      scope: pcosinaMeta.evidence.verificationScope,
+      record: pcosinaMeta.evidence.url,
     },
     result:
-      'The Android application and planning backend are implemented. The browser companion supports real local generation and validated replacements; its portfolio embed and existing project AVP are prepared. Hosted access and current device behavior require separate verification.',
+      'The Android application, FastAPI CP-SAT planner, and genuine browser companion are implemented and locally tested for saved-plan exploration and mocked/fixture planning flows. Hosted authenticated live planning, independent listening/sound review, component rights clearance, and current device parity remain open.',
     limitations:
-      'Some catalog mappings remain unresolved, and not every nutritional target is a hard constraint. No public production release or clinical effectiveness is claimed.',
+      'Some catalog mappings remain unresolved, not every nutritional target is a hard constraint, and component-level media redistribution rights, independent listening/non-speech sound audit, exact individual engineering duties, and hosted live planning await owner and service verification. No public release, award, or clinical claim is made.',
     lessons:
-      'I treat catalog consistency and explicit failure handling as part of the product, not just backend maintenance. A plan needs understandable inputs and an honest explanation when it cannot be produced.',
-    next: 'Activate and verify the independently hosted portfolio preview, resolve remaining food-data mappings, and broaden Android device verification.',
+      'Catalog consistency, explicit infeasibility responses, and honest boundaries between saved-fixture exploration and hosted authenticated generation keep system guarantees clear without overstating what local fixtures verify.',
+    next: 'Complete owner confirmation of individual engineering duties, independent listening/sound and rights reviews, hosted authenticated 21-slot generation/swap verification, and Android device checks.',
     evidence: [
       {
         label: 'Android persistence',
@@ -120,13 +121,13 @@ export const projects: Project[] = [
       },
       { label: 'Architecture notes', path: 'ARCHITECTURE.md' },
     ],
-    snapshot:
-      'Source links remain pinned to public commit 1840999. The 6 December browser/planner checks used a modified local snapshot; its exact file hashes and limits are recorded in the verification download.',
+    snapshot: `Public repository links point to baseline commit ${pcosinaMeta.baselineShort}. The ${pcosinaMeta.evidence.executedDateLabel} browser and planner checks ran on an uncommitted/modified producer snapshot recorded in ${pcosinaMeta.evidence.url}; historical November 2026 evidence remains archived at /evidence/pcosina-verification.json. Historical AVP film (${pcosinaMeta.avp.durationLabel}, ${pcosinaMeta.avp.resolution}) and captures have unknown source revisions.`,
   },
   {
     ...projectIndex.barion,
-    sourceRef: '0a86e2c',
+    sourceRef: barionMeta.testedShort,
     focus: 'Cross-platform development · Local data · Learning workflows',
+    contributionHeading: 'Sole developer',
     ownership:
       'I built the Expo application, connected SQLite and the review scheduler, and integrated the optional Python generation service.',
     problem:
@@ -175,15 +176,13 @@ export const projects: Project[] = [
         'A provider failure must not turn locally extracted cards into apparently successful AI output.',
       implementation:
         'The generation path returns fallback provenance with locally extracted candidates. This is an explicit alternative path, not an on-device language model.',
-      verification:
-        'Frontend checks passed 84 Jest suites (511 tests) and backend checks passed 432 pytest tests (2 skipped) across scheduling, provenance, study guides, and gateway security.',
-      limit:
-        'These checks validate automated unit, integration, and gateway contracts on commit 0a86e2c. They do not certify native store readiness or medical accuracy.',
+      verification: `Frontend checks passed ${barionMeta.evidence.frontendSuitesPassed} Jest suites (${barionMeta.evidence.frontendTestsPassed} tests) and backend checks passed ${barionMeta.evidence.backendTestsPassed} pytest tests (${barionMeta.evidence.backendTestsSkipped} skipped) across scheduling, provenance, study guides, and gateway security.`,
+      limit: `These checks validate automated unit, integration, and gateway contracts on commit ${barionMeta.testedShort}. They do not certify native store readiness or medical accuracy.`,
     },
     verification: {
-      summary: '511 frontend and 432 backend tests passed',
-      scope: '6 December 2026 · Live web deploy, 84 Jest & pytest suites',
-      record: '/evidence/barion-verification.json',
+      summary: barionMeta.evidence.verificationSummary,
+      scope: barionMeta.evidence.verificationScope,
+      record: barionMeta.evidence.url,
     },
     result:
       'The web application is live with isolated browser OPFS SQLite storage, FSRS review, local source import, and an optional Render AI gateway. Visitors can test the built-in curated sample deck without signup; native store releases remain in development.',
@@ -200,8 +199,7 @@ export const projects: Project[] = [
       { label: 'Generation tests', path: 'src/ai/__tests__/generate.test.ts' },
       { label: 'SQLite schema', path: 'src/storage/database.ts' },
     ],
-    snapshot:
-      'Source links and live web/gateway deployment match public commit 0a86e2c. The narrated AVP and live showcase captures were generated on 6 December 2026 against the deployed web app.',
+    snapshot: `Source links and automated test evidence reflect public commit ${barionMeta.testedShort} (${barionMeta.testedDateLabel}); the narrated ${barionMeta.avp.durationSecondsRounded}-second AVP browser capture sequence reflects commit ${barionMeta.mediaShort} (${barionMeta.mediaDateLabel}); and the static dashboard and review stills remain historical local previews (${formatBarionDisplayDate(barionMeta.homeScreenshot.capturedAt)}) from a ${barionMeta.homeScreenshot.sourceWorkingTree} ${barionMeta.homeScreenshot.sourceBaseRevision.slice(0, 7)} tree.`,
   },
   ...additionalProjects,
 ]

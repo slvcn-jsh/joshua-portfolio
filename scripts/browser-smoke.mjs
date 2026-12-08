@@ -19,7 +19,7 @@ const requestedSuite = process.argv
   .find((arg) => arg.startsWith('--suite='))
   ?.slice(8)
 if (requestedSuite)
-  assert(/^[a-z-]+$/.test(requestedSuite), 'Invalid suite name')
+  assert(/^[a-z0-9-]+$/.test(requestedSuite), 'Invalid suite name')
 const suites = requestedSuite
   ? [requestedSuite]
   : process.argv.includes('--live')
@@ -38,7 +38,10 @@ const suites = requestedSuite
         'portrait',
         'experience',
         'layout-preview',
+        'phase2',
+        'phase3',
         'optimization',
+        'pcosina',
         'focusloop',
         'procura',
         'resolveops',
@@ -52,6 +55,7 @@ const focusedShowcase = [
   'barion',
   'focusloop',
   'freshkeep',
+  'pcosina',
   'procura',
   'resolveops',
 ].includes(requestedSuite)
