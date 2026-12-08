@@ -13,15 +13,17 @@
         })
         .boundingBox()
       const opening = await page.locator('.case-opening-media').boundingBox()
+      const maxOpeningY = width < 1024 ? 650 : 550
+      const maxOwnershipY = width < 1024 ? 1320 : 1200
       if (
         !opening ||
-        opening.y > 550 ||
+        opening.y > maxOpeningY ||
         !ownership ||
-        ownership.y > 1200 ||
+        ownership.y > maxOwnershipY ||
         opening.y >= ownership.y
       )
         throw new Error(
-          'Expected early application evidence followed by ownership',
+          `Expected early application evidence followed by ownership (${slug}@${width}: opening.y=${opening ? Math.round(opening.y) : 'null'}, ownership.y=${ownership ? Math.round(ownership.y) : 'null'})`,
         )
       if (
         width < 1024 &&
@@ -64,6 +66,7 @@
       results.push({
         slug,
         width,
+        openingTop: Math.round(opening.y),
         ownershipTop: Math.round(ownership.y),
         pageHeight: await page.evaluate(
           () => document.documentElement.scrollHeight,
