@@ -144,6 +144,34 @@ for (const file of htmlFiles) {
   }
 }
 assert.equal(htmlFiles.length, 15, 'Expected fourteen pages and a 404 page')
+const teasersManifest = JSON.parse(
+  await readFile('docs/showcase-teasers-manifest.json', 'utf8'),
+)
+assert.equal(
+  teasersManifest.teasers.length,
+  6,
+  'Expected 6 showcase teasers in manifest',
+)
+for (const teaser of teasersManifest.teasers) {
+  assert.equal(
+    teaser.encoding.audioRemoved,
+    true,
+    `${teaser.slug}: audio must be removed`,
+  )
+  assert(
+    teaser.video.bytes <= 500 * 1024,
+    `${teaser.slug}: teaser exceeds 500 KB budget`,
+  )
+  for (const entry of [teaser.video, ...teaser.posters]) {
+    const bytes = await readFile(resolve(root, entry.path.slice(1)))
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      entry.sha256,
+      `Teaser provenance: ${entry.path}`,
+    )
+    assert.equal(bytes.length, entry.bytes, `Teaser size: ${entry.path}`)
+  }
+}
 const previews = JSON.parse(
   await readFile('docs/preview-asset-manifest.json', 'utf8'),
 )
@@ -216,6 +244,9 @@ for (const certificate of brandManifest.certificates) {
     'Certificate original must remain unchanged',
   )
 }
+const mediaManifest = JSON.parse(
+  await readFile('docs/media-manifest.json', 'utf8'),
+)
 const pdf = await readFile(resolve(root, 'Joshua-Salvacion-Resume.pdf'))
 assert.equal(
   pdf.subarray(0, 5).toString(),
@@ -224,9 +255,27 @@ assert.equal(
 )
 assert.equal(
   createHash('sha256').update(pdf).digest('hex'),
-  '1854a1d13980b57337470da29ddea30eadd2ddb8a242bb2ebbbb47481cb4211c',
-  'Approved resume must remain unchanged',
+  mediaManifest.resume.sha256,
+  'Approved resume PDF SHA-256 must match docs/media-manifest.json',
 )
+assert.equal(
+  pdf.length,
+  mediaManifest.resume.bytes,
+  'Approved resume PDF byte count must match docs/media-manifest.json',
+)
+for (const preview of mediaManifest.resume.previews) {
+  const previewBytes = await readFile(resolve(root, preview.path.slice(1)))
+  assert.equal(
+    createHash('sha256').update(previewBytes).digest('hex'),
+    preview.sha256,
+    `Resume preview integrity: ${preview.path}`,
+  )
+  assert.equal(
+    previewBytes.length,
+    preview.bytes,
+    `Resume preview byte size: ${preview.path}`,
+  )
+}
 const captureManifest = JSON.parse(
   await readFile('docs/barion-capture-manifest.json', 'utf8'),
 )
@@ -248,6 +297,46 @@ for (const file of files) {
     'Dependencies must not be copied to dist',
   )
 }
+const csExpoManifest = JSON.parse(
+  await readFile('docs/cs-expo-media-manifest.json', 'utf8'),
+)
+assert.equal(csExpoManifest.assets.length, 3, 'Expected 3 CS Expo asset groups')
+for (const group of csExpoManifest.assets) {
+  assert.equal(group.exifRemoved, true, `${group.id}: EXIF must be removed`)
+  for (const entry of group.derivatives) {
+    assert.equal(entry.exifRemoved, true, `${entry.path}: EXIF must be removed`)
+    const bytes = await readFile(resolve(root, entry.path.slice(1)))
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      entry.sha256,
+      `CS Expo media provenance: ${entry.path}`,
+    )
+    assert.equal(bytes.length, entry.bytes, `CS Expo media size: ${entry.path}`)
+  }
+}
+assert.equal(
+  csExpoManifest.certificateInspection?.status,
+  'owner-authorized-corrected-certificate',
+  'CS Expo certificate status must reflect owner authorization',
+)
+assert.equal(
+  csExpoManifest.certificateInspection?.ownerAuthorized,
+  true,
+  'CS Expo certificate must record explicit owner authorization',
+)
+for (const f of files) {
+  assert(
+    !/quadrant\s*3rd\s*place|certificate of achievement/i.test(
+      relative(root, f),
+    ),
+    `Raw unoptimized source certificate must not be shipped in dist: ${relative(root, f)}`,
+  )
+}
+const certsHtml = await readFile(resolve(root, 'certifications.html'), 'utf8')
+assert(
+  !/\b(?:cs\s*expo|neostalgia|best\s+poster)\b/i.test(certsHtml),
+  'Competitive CS Expo award must stay out of Certifications',
+)
 const positiveFixtures = [
   {
     name: 'Legitimate 960w responsive srcset',
@@ -260,9 +349,9 @@ const positiveFixtures = [
     text: '<section aria-label="Engineering">Alerts from 96 participants were processed in a synthetic benchmark. Top 5% latency placeholder.</section>',
   },
   {
-    name: 'Approved FEU Design Thinking recognition entry',
+    name: 'Approved FEU Design Thinking and CS Expo 2026 recognition entries',
     source: 'fixture-positive-feu.html',
-    text: '<section aria-label="Selected recognition">FEU Tech Design Thinking Summit and ITAM Design Jam — Champion · March 22, 2025</section>',
+    text: '<section aria-label="Selected recognition">FEU Tech Design Thinking Summit and ITAM Design Jam — Champion · March 22, 2025. Best Poster — 3rd Place, FEU Tech CS Expo 2026: NEOSTALGIA (90+ capstone projects, 20+ industry panelists).</section>',
   },
 ]
 for (const fixture of positiveFixtures) {
@@ -276,10 +365,10 @@ for (const fixture of positiveFixtures) {
 
 const negativeFixtures = [
   {
-    name: 'Unpublished CS Expo identifier',
-    source: 'fixture-negative-cs-expo.html',
-    text: '<article>CS Expo 2026: NEOSTALGIA</article>',
-    expectedCode: 'UNPUBLISHED_CS_EXPO',
+    name: 'Unsubstantiated 363 participants claim',
+    source: 'fixture-negative-363-participants.html',
+    text: '<section aria-label="Selected recognition">Best Poster — 3rd Place with 363 participants</section>',
+    expectedCode: 'UNSUPPORTED_COMPETITION_DENOMINATOR',
   },
   {
     name: 'Unsupported competition denominator',

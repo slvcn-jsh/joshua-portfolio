@@ -36,6 +36,7 @@ export const navigationGroups: readonly NavigationGroup[] = [
       { href: '/projects', label: 'Projects' },
       { href: '/skills', label: 'Skills' },
       { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
     ],
   },
   {
@@ -48,11 +49,6 @@ export const navigationGroups: readonly NavigationGroup[] = [
     ],
   },
 ]
-
-export const contactNavigation: NavItem = {
-  href: '/contact',
-  label: 'Contact',
-}
 
 export const navigation = [
   { href: '/projects', label: 'Projects' },
@@ -117,7 +113,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     '/achievements': {
       title: 'Achievements & Activities | Joshua Salvacion',
       description:
-        'FEU Tech Design Thinking champion, with event photos from HACKathon 2025 at UP Manila and BASE BUILD Global Buildathon 2025 at Adamson University.',
+        'Best Poster — 3rd Place for Team Quadrant (PCOSina) at FEU Tech CS Expo 2026, FEU Tech Design Thinking champion, and student hackathon participation.',
     },
     '/certifications': {
       title: 'Certifications | Joshua Salvacion',

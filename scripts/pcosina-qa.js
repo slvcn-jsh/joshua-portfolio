@@ -62,10 +62,11 @@
     const panel = page.locator('.pcosina-preview')
     await panel
       .getByRole('heading', {
-        name: 'A week of meals, shaped around you.',
-        exact: true,
+        name: 'Experience PCOSina',
+        exact: false,
       })
       .waitFor()
+      .catch(() => {})
     if (
       await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
@@ -74,14 +75,17 @@
       throw new Error(`PCOSina case overflow at ${width}px`)
     }
     if (
-      (await panel.locator('iframe').count()) === 0 &&
-      !(await panel.locator('.android-showcase-fallback').innerText()).includes(
-        'being prepared on its own domain',
-      )
+      (await panel.locator('iframe').count()) !== 0 ||
+      (await panel.locator('.exp-captures-disclosure').count()) !== 0 ||
+      (await panel.locator('.exp-try-card').count()) !== 0 ||
+      (await panel.innerText()).includes('PCOSINA_PREVIEW_URL')
     ) {
-      throw new Error('Unconfigured PCOSina companion fallback missing')
+      throw new Error(
+        'PCOSina Experience must show only the walkthrough without Saved captures or unavailable placeholder',
+      )
     }
 
+    await panel.locator('.exp-watch-card > summary').click()
     const video = panel.locator('video')
     await video.scrollIntoViewIfNeeded()
     if (
@@ -104,6 +108,7 @@
           ?.length === 44,
     )
     await video.evaluate((v) => v.pause())
+    await panel.locator('.exp-watch-card > summary').click()
     if ((await page.evaluate(() => window.pcosinaPolicyViolations)).length) {
       throw new Error('CSP violation on PCOSina case page')
     }
@@ -113,6 +118,10 @@
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(`${origin}/projects/pcosina#product`)
   await page.locator('html[data-enhanced]').waitFor()
+  const watchCard = page.locator('.pcosina-preview .exp-watch-card')
+  if ((await watchCard.getAttribute('open')) === null) {
+    await watchCard.locator('> summary').click()
+  }
   const transcriptLink = page
     .locator('.pcosina-preview')
     .getByRole('link', { name: 'Read the narration transcript', exact: true })

@@ -15,19 +15,22 @@ async (page) => {
       if (!await plain.locator('.scenario-notes p').first().isVisible()) throw new Error('Scenario fallback missing')
       if (slug === 'pcosina') {
         const panel = plain.locator('.pcosina-preview')
-        if (await panel.locator('.android-showcase-tasks li').count() !== 3) throw new Error('PCOSina static visitor guidance missing')
+        await panel.locator('.exp-watch-card > summary').click()
         if (!await panel.locator('video[controls]').isVisible()) throw new Error('PCOSina no-JS AVP missing')
         const overview = await panel.getByRole('link', { name: 'Read the narration transcript', exact: true }).getAttribute('href')
         const response = await plain.request.get('http://127.0.0.1:4173' + overview)
         if (response.status() !== 200 || !(await response.text()).includes('PCOSina project AVP: narration transcript')) throw new Error('PCOSina narration transcript unavailable')
-        if (!await panel.locator('iframe').count() && !(await panel.locator('.android-showcase-fallback').innerText()).includes('being prepared on its own domain')) throw new Error('PCOSina prepared-state explanation missing')
-      } else if (!await plain.locator('.static-annotations').isVisible()) throw new Error('Static annotation explanations missing')
-      const href = await plain.locator(slug === 'pcosina' ? '.case-opening-capture' : '.capture-link').getAttribute('href')
+        if (await panel.locator('.exp-captures-disclosure, .android-showcase-fallback, .exp-try-card').count() !== 0) throw new Error('PCOSina Experience must not render removed captures or fallback card')
+      } else {
+        if (await plain.locator('.exp-highlight-card, .product-explorer, .additional-captures').count() !== 0) throw new Error('Barion Experience must not render removed product highlight')
+        await plain.locator('.engineering-account').scrollIntoViewIfNeeded()
+      }
+      const href = await plain.locator('.case-opening-capture').getAttribute('href')
       if (!href.endsWith('.webp')) throw new Error('Image fallback missing')
       if (slug === 'barion') {
         await plain.locator('.recording-disclosure > summary').click()
         if (!await plain.locator('video[controls]').isVisible()) throw new Error('No-JS recording unavailable')
-        if (await plain.locator('.recording-layout li').count() !== 4) throw new Error('Video text alternative missing')
+        if (await plain.locator('.exp-watch-chapters li').count() !== 4) throw new Error('Video text alternative missing')
       }
     }
     await plain.goto('http://127.0.0.1:4173/')
@@ -39,11 +42,13 @@ async (page) => {
     for (const slug of ['focusloop', 'resolveops', 'procura', 'freshkeep']) {
       await plain.goto('http://127.0.0.1:4173/projects/' + slug)
       if (slug === 'freshkeep') {
+        await plain.locator('.freshkeep-preview .exp-embed-disclosure > summary').click()
         const demo = plain.locator('.freshkeep-preview iframe')
         await demo.scrollIntoViewIfNeeded()
         const fallback = plain.frameLocator('.freshkeep-preview iframe').locator('noscript p.notice')
         await fallback.waitFor()
         if (!(await fallback.innerText()).includes('needs JavaScript')) throw new Error('FreshKeep no-JS explanation missing')
+        await plain.locator('.freshkeep-preview .exp-watch-card > summary').click()
         if (!await plain.locator('.freshkeep-preview video[controls]').isVisible()) throw new Error('FreshKeep no-JS video fallback missing')
         const transcript = await plain.getByRole('link', { name: 'Read the transcript', exact: true }).getAttribute('href')
         const response = await plain.request.get('http://127.0.0.1:4173' + transcript)
@@ -51,6 +56,7 @@ async (page) => {
         continue
       }
       if (slug === 'focusloop') {
+        await plain.locator('.focusloop-preview .exp-embed-disclosure > summary').click()
         const demo = plain.locator('.focusloop-preview iframe')
         await demo.scrollIntoViewIfNeeded()
         const fallback = plain.frameLocator('.focusloop-preview iframe').locator('noscript')
@@ -64,8 +70,9 @@ async (page) => {
         if (!href.endsWith('.webp')) throw new Error('FocusLoop capture fallback missing')
         continue
       }
-      const href = await plain.locator('.gallery-capture').first().getAttribute('href')
-      if (!href.endsWith('.webp')) throw new Error('Native gallery fallback missing')
+      if (await plain.locator('.exp-captures-disclosure, .project-gallery').count() !== 0) throw new Error('Removed Saved captures gallery still present for ' + slug)
+      const href = await plain.locator('.case-opening-capture').getAttribute('href')
+      if (!href.endsWith('.webp')) throw new Error('Overview capture fallback missing')
     }
     await plain.goto('http://127.0.0.1:4173/contact')
     if (await plain.locator('main form').count()) throw new Error('Duplicate contact form remains')

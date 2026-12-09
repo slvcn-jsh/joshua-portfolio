@@ -267,6 +267,8 @@ main {
 }
 
 .achievement-list {
+  display: grid;
+  gap: 20px;
   border-top: 0;
 }
 
@@ -276,6 +278,77 @@ main {
   padding: 24px;
   border: 1px solid var(--color-line);
   border-radius: 12px;
+  background: var(--color-elevated);
+}
+
+.achievement-citation {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+}
+
+.achievement-facts {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.achievement-facts li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.achievement-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 12px;
+}
+
+.achievement-provenance-note {
+  margin: 10px 0 0;
+  line-height: 1.45;
+}
+
+.event-evidence-column {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.event-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.event-evidence-secondary {
+  margin-top: 0;
+}
+
+.achievement-list .event-evidence-secondary .event-image-link > img {
+  height: 112px;
+  max-height: 112px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.achievement-list .event-evidence-secondary .certificate-enlarge {
+  font-size: 0.72rem;
+  padding: 6px 8px;
 }
 
 .achievement-copy h3 {
@@ -431,20 +504,42 @@ main {
   align-items: start;
 }
 
-.resume-obscured {
-  min-height: 460px;
-  padding: 24px;
+.resume-preview {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
 }
 
-.resume-silhouette {
-  min-height: 420px;
-  padding: 32px 26px;
+.resume-preview-link {
+  display: block;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: inherit;
+}
+
+.resume-preview-link .certificate-enlarge {
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.resume-preview-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resume-info > .button {
+  margin-top: 18px;
 }
 
 .resume-facts {
   display: grid;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: 0.84rem;
 }
 
@@ -587,14 +682,8 @@ html[data-enhanced] .contact-nojs-note {
     display: none;
   }
 
-  .resume-obscured {
-    min-height: 360px;
-    padding: 18px;
-  }
-
-  .resume-silhouette {
-    min-height: 320px;
-    padding: 18px;
+  .resume-preview {
+    padding: 12px;
   }
 }
 

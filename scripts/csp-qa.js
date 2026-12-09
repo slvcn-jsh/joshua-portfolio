@@ -39,21 +39,19 @@ async (page, configuration) => {
       await secure.locator('html[data-enhanced]').waitFor()
       await secure.getByRole('tab', { name: 'Experience', exact: true }).click()
       if (slug === 'barion') {
-        await secure.locator('.annotation-controls button').nth(1).click()
-        const width = await secure
-          .locator('.capture-highlight')
+        const showcaseWidth = await secure
+          .locator('.barion-showcase .exp-watch-card')
           .evaluate((el) => el.getBoundingClientRect().width)
-        if (width < 100) throw new Error('Highlight styles blocked')
+        if (showcaseWidth < 200) throw new Error('Barion walkthrough layout blocked')
       } else {
         const panel = secure.locator('.pcosina-preview')
-        const background = await panel.evaluate((el) => getComputedStyle(el).backgroundColor)
-        if (background !== 'rgb(255, 246, 248)')
-          throw new Error('Shared PCOSina showcase theme blocked')
+        await panel.locator('.exp-watch-card > summary').click()
         const overview = await panel.getByRole('link', { name: 'Read the narration transcript', exact: true }).getAttribute('href')
         if (overview !== '/demos/pcosina/transcript.html')
           throw new Error('Shared PCOSina narration transcript missing')
       }
-      await secure.locator(slug === 'pcosina' ? '.case-opening-capture' : '.capture-link').click()
+      await secure.getByRole('tab', { name: 'Overview', exact: true }).click()
+      await secure.locator('.case-opening-capture').click()
       await secure.getByRole('dialog').waitFor()
       await secure.getByRole('button', { name: 'Close image' }).click()
       await secure.getByRole('tab', { name: 'Engineering', exact: true }).click()
@@ -76,9 +74,12 @@ async (page, configuration) => {
     await secure.getByRole('button', { name: 'Switch to night theme' }).click()
     await secure.locator('html[data-theme="dark"]').waitFor()
     await secure.keyboard.press('Escape')
-    await secure.locator('#showcase-procura .showcase-capture').click()
-    await secure.getByRole('button', { name: 'Close image' }).click()
-    await secure.getByRole('button', { name: 'Leave a thought' }).click()
+    await secure.locator('#showcase-procura .teaser-toggle').click()
+    await secure.locator('#showcase-procura video').waitFor()
+    await secure.locator('#showcase-procura .teaser-toggle').click()
+    await secure.goto('http://127.0.0.1:4173/contact')
+    await secure.locator('html[data-enhanced]').waitFor()
+    await secure.getByRole('button', { name: 'Send a message' }).click()
     await secure.getByLabel('Your message').fill('A private suggestion under the current policy.')
     await secure.route('https://formsubmit.co/ajax/**', route => route.fulfill({
       status: 200,

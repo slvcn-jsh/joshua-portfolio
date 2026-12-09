@@ -205,15 +205,23 @@
           'Original logo still requested',
         )
         await p
-          .locator('#showcase-pcosina .showcase-secondary')
+          .locator('#showcase-pcosina .teaser-poster')
           .evaluate(async (img) => {
             if (!img.complete) await img.decode()
           })
         assert(
           await p
-            .locator('#showcase-pcosina .showcase-secondary')
+            .locator('#showcase-pcosina .teaser-poster')
             .evaluate((img) => img.naturalWidth > 0),
-          'Secondary capture did not load',
+          'Flagship teaser poster did not load',
+        )
+        assert(
+          !(await p.evaluate(() =>
+            performance
+              .getEntriesByType('resource')
+              .some((r) => /\.mp4(?:$|\?)/i.test(r.name)),
+          )),
+          'Initial load requested .mp4 before playback',
         )
         await p.screenshot({
           path: 'output/playwright/optimized-home-1366.png',

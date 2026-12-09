@@ -99,7 +99,7 @@ export async function checkBarionShowcase(
     'Barion AVP or repository links disagree with generated showcase metadata',
   )
   assert(
-    html.includes('Historical local') && html.includes(captureShort),
+    /historical local/i.test(html) && html.includes(captureShort),
     `Barion static captures must carry historical ${captureShort} attribution`,
   )
   assert(

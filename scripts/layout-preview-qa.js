@@ -445,13 +445,19 @@
     })
     await page.goto(origin + '/resume')
     assert(
-      (await page.locator('.resume-obscured').count()) === 1 &&
-        (await page.locator('.resume-preview img').count()) === 0,
-      'Readable resume preview remains',
+      (await page.locator('.resume-obscured').count()) === 0 &&
+        (await page.locator('.resume-preview img').count()) === 1,
+      'Readable resume preview missing or obscured overlay remains',
     )
     assert(
-      (await page.locator('.resume-download-cover a[download]').count()) === 1,
-      'Download missing from obscured preview',
+      await page
+        .locator('.resume-preview img')
+        .evaluate((img) => img.complete && img.naturalWidth > 0),
+      'Resume preview image did not decode cleanly',
+    )
+    assert(
+      (await page.locator('main a[download]').count()) === 1,
+      'Expected exactly one download button on /resume',
     )
     await page.screenshot({
       path: `output/playwright/layout-resume-${width}.png`,
@@ -499,7 +505,7 @@
     'Feedback mounted before first use',
   )
   await page
-    .getByRole('button', { name: 'Leave a thought', exact: true })
+    .getByRole('button', { name: 'Send a message', exact: true })
     .click()
   const form = page.locator('.feedback-dialog .message-form')
   const draft = 'Please keep the project previews easy to find and accessible.'
@@ -507,7 +513,7 @@
   await form.getByLabel(/Your email/).fill('visitor@example.com')
   await page.keyboard.press('Escape')
   await page
-    .getByRole('button', { name: 'Leave a thought', exact: true })
+    .getByRole('button', { name: 'Send a message', exact: true })
     .click()
   assert(
     (await form.getByLabel('Your message', { exact: true }).inputValue()) ===
@@ -560,7 +566,7 @@
   )
   await page.keyboard.press('Escape')
   await page
-    .getByRole('button', { name: 'Leave a thought', exact: true })
+    .getByRole('button', { name: 'Send a message', exact: true })
     .click()
   const modal = page.locator('.feedback-dialog')
   await modal.getByLabel('Your message', { exact: true }).fill(draft)

@@ -61,9 +61,11 @@
     await page.locator('html[data-enhanced]').waitFor()
     await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     const panel = page.locator('.freshkeep-preview')
+    await panel.locator('.exp-embed-disclosure > summary').click()
+    await panel.locator('iframe').waitFor()
     await panel.scrollIntoViewIfNeeded()
     assert.equal(await panel.locator('iframe').count(), 1)
-    assert.equal(await panel.locator('video').count(), 1)
+    assert.equal(await panel.locator('video').count(), 0)
     // The case-study panel is taller than the window. Bring the actual phone,
     // rather than the whole introduction/video panel, into the outer viewport.
     await panel.locator('iframe').scrollIntoViewIfNeeded()
@@ -203,7 +205,9 @@
       overflow: false,
     })
   }
+  await page.locator('.freshkeep-preview .exp-watch-card > summary').click()
   const video = page.locator('.freshkeep-preview video')
+  await video.waitFor()
   await video.scrollIntoViewIfNeeded()
   await video.evaluate(async (element) => {
     await element.play()

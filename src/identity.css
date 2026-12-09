@@ -72,6 +72,10 @@
   width: 60px;
   height: 60px;
 }
+.case-hero-compact h1 .project-logo {
+  width: 44px;
+  height: 44px;
+}
 .footer-links .brand-icon {
   width: 17px;
   height: 17px;
@@ -333,79 +337,6 @@
 .skill-row p.muted {
   margin: 0;
 }
-.resume-obscured {
-  position: relative;
-  overflow: hidden;
-  min-height: 580px;
-  padding: 32px;
-  background: var(--color-surface);
-  border-radius: 12px;
-}
-.resume-silhouette {
-  width: 100%;
-  min-height: 540px;
-  padding: 40px 32px;
-  background: var(--color-elevated);
-  filter: blur(7px);
-  opacity: 0.5;
-  user-select: none;
-}
-.resume-silhouette-title {
-  width: 62%;
-  height: 19px;
-  background: var(--color-muted);
-  margin-bottom: 13px;
-}
-.resume-silhouette-subtitle {
-  width: 40%;
-  height: 7px;
-  background: var(--color-line-strong);
-  margin-bottom: 34px;
-}
-.resume-silhouette-section {
-  margin-block: 28px;
-}
-.resume-silhouette-section span,
-.resume-silhouette-section i {
-  display: block;
-  height: 6px;
-  margin-block: 10px;
-  background: var(--color-line-strong);
-}
-.resume-silhouette-section span {
-  height: 9px;
-  width: 35%;
-  background: var(--color-muted);
-  margin-bottom: 16px;
-}
-.resume-silhouette-section i:last-child {
-  width: 65%;
-}
-.resume-download-cover {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 14px;
-  padding: 24px;
-  text-align: center;
-}
-.resume-download-cover > svg {
-  color: var(--color-accent);
-}
-.resume-download-cover > p {
-  font-family: var(--font-editorial);
-  font-size: 2rem;
-}
-.resume-download-cover > span {
-  color: var(--color-muted);
-  font-size: 0.85rem;
-}
-.resume-download-cover .button {
-  margin-top: 8px;
-}
 @media (max-width: 767px) {
   .skills-list {
     grid-template-columns: minmax(0, 1fr);
@@ -413,20 +344,5 @@
   }
   .skill-row {
     padding: 22px;
-  }
-  .resume-obscured {
-    min-height: 440px;
-  }
-  .resume-silhouette {
-    min-height: 400px;
-    padding: 20px;
-  }
-  .resume-download-cover > p {
-    font-size: 1.6rem;
-  }
-}
-@media print {
-  .resume-download-cover {
-    display: none;
   }
 }

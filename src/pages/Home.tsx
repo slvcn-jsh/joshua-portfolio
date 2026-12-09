@@ -1,7 +1,6 @@
 import { ArrowRight, Award, Download } from 'lucide-react'
 import { availability, identity } from '../content/site'
 import { getHomeRecognition } from '../content/recognition'
-import { BrandIcon } from '../components/BrandIcon'
 import { TechnologyList } from '../components/TechnologyList'
 import { ProjectShowcase } from '../components/ProjectShowcase'
 
@@ -12,11 +11,7 @@ export function Home() {
     <div className="container home-page">
       <section className="home-introduction" aria-labelledby="intro-title">
         <p className="intro-role">{identity.role}</p>
-        <h1 id="intro-title">
-          Joshua Escalicas
-          <br />
-          <span>Salvacion</span>
-        </h1>
+        <h1 id="intro-title">{identity.shortName}</h1>
         <div className="intro-context">
           <p className="intro-description">
             I build Android applications and dependable web workflows.
@@ -71,45 +66,19 @@ export function Home() {
                 <a
                   key={entry.id}
                   className="intro-recognition-item"
-                  href="/achievements"
+                  href={`/achievements#${entry.id}`}
                 >
                   <Award size={16} aria-hidden="true" />
                   <span>
-                    <strong>{entry.title}</strong>
+                    <strong>{entry.homeTitle ?? entry.title}</strong>
                     <span>
-                      {entry.type} · {entry.date}
+                      {entry.homeSubtitle ?? `${entry.type} · ${entry.date}`}
                     </span>
                   </span>
                 </a>
               ))}
             </div>
           )}
-          <div className="intro-links">
-            <a
-              className="intro-email text-link"
-              href={`mailto:${identity.email}`}
-            >
-              {identity.email}
-            </a>
-            <a
-              className="intro-social-link text-link"
-              href={identity.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BrandIcon name="GitHub" /> GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a
-              className="intro-social-link text-link"
-              href={identity.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BrandIcon name="LinkedIn" /> LinkedIn
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
         </div>
       </section>
       <ProjectShowcase />

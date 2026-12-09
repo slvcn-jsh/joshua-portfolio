@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 
 const sections = [
-  ['overview', 'Problem & approach'],
-  ['product', 'Inside the application'],
   ['architecture', 'System architecture'],
   ['engineering', 'Engineering decisions'],
   ['validation', 'Verification & status'],
@@ -75,6 +73,8 @@ export function CaseContents({
             )
               return
             event.preventDefault()
+            const details = event.currentTarget.closest('details')
+            if (details) details.open = false
             onNavigateSection?.(id)
             setActive(id)
           }}
@@ -87,15 +87,15 @@ export function CaseContents({
   )
   return (
     <>
-      <nav className="case-contents-desktop" aria-label="Case study contents">
-        <p className="eyebrow">In this case study</p>
+      <nav className="case-contents-desktop" aria-label="Engineering sections">
+        <p className="eyebrow">In engineering</p>
         {links}
       </nav>
       <details className="case-contents-mobile">
         <summary>
-          In this case study <span className="small muted">6 sections</span>
+          In engineering <span className="small muted">4 sections</span>
         </summary>
-        <nav aria-label="Case study contents">{links}</nav>
+        <nav aria-label="Engineering sections">{links}</nav>
       </details>
     </>
   )

@@ -25,12 +25,6 @@
         throw new Error(
           `Expected early application evidence followed by ownership (${slug}@${width}: opening.y=${opening ? Math.round(opening.y) : 'null'}, ownership.y=${ownership ? Math.round(ownership.y) : 'null'})`,
         )
-      if (
-        width < 1024 &&
-        (await page.locator('.case-contents-mobile').getAttribute('open')) !==
-          null
-      )
-        throw new Error('Mobile contents should start compact')
       const words = await page.locator('.case-body').innerText()
       const record = await page.request.get(
         'http://127.0.0.1:4173/evidence/' + slug + '-verification.json',
@@ -51,6 +45,12 @@
         if (!/^[a-f\d]{64}$/i.test(hash))
           throw new Error('Invalid evidence hash')
       await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
+      if (
+        width < 1024 &&
+        (await page.locator('.case-contents-mobile').getAttribute('open')) !==
+          null
+      )
+        throw new Error('Mobile contents should start compact')
       if ((await page.locator('.system-branch').count()) !== 2)
         throw new Error('Data boundaries missing')
       await page.screenshot({
@@ -106,7 +106,7 @@
             document.querySelector('video').readyState >= 2,
         )
         await page
-          .locator('.recording-layout')
+          .locator('.recording-disclosure .exp-watch-body')
           .screenshot({ path: `output/playwright/recording-${width}.png` })
         const violations = await page.evaluate(async () =>
           (
@@ -135,16 +135,25 @@
     })
     if (
       (await page.locator('.portfolio-sidebar .sidebar-links a').count()) !==
-        7 ||
+        8 ||
       (await page.locator('.portfolio-sidebar .sidebar-group').count()) !== 2 ||
       (await page
+        .locator('.portfolio-sidebar .sidebar-links a[href="/contact"]')
+        .count()) !== 1 ||
+      (await page
         .locator('.portfolio-sidebar .sidebar-bottom a[href="/contact"]')
-        .count()) !== 1
+        .count()) !== 0 ||
+      (await page.locator('.portfolio-sidebar .sidebar-socials').count()) !== 0
     )
       throw new Error('Grouped navigation regression')
+    if ((await page.locator('footer a[href="/contact"]').count()) !== 1)
+      throw new Error('Footer contact action missing')
     for (const href of ['/achievements', '/certifications']) {
-      if ((await page.locator(`footer a[href="${href}"]`).count()) !== 1)
-        throw new Error('Background route lost')
+      if (
+        (await page.locator(`.portfolio-sidebar a[href="${href}"]`).count()) !==
+        1
+      )
+        throw new Error('Background route lost from navigation')
     }
   }
   return results

@@ -242,10 +242,22 @@ export async function checkAndroidShowcases(root = resolve('dist')) {
       'Configured PCOSina full-view link',
     )
   } else {
-    assert.match(
-      pcosina,
-      /android-showcase-fallback/,
-      'Unconfigured PCOSina must explain its unavailable preview',
+    const pcosinaExp =
+      pcosina.match(
+        /data-case-panel="experience"[\s\S]*?(?=data-case-panel="engineering")/,
+      )?.[0] || ''
+    assert(pcosinaExp, 'Expected Experience panel in built PCOSina HTML')
+    assert(
+      !/android-showcase-fallback/.test(pcosinaExp),
+      'Unconfigured PCOSina Experience must not render unavailable companion placeholder',
+    )
+    assert(
+      !/exp-captures-disclosure/.test(pcosinaExp),
+      'Unconfigured PCOSina Experience must not render Saved captures disclosure',
+    )
+    assert(
+      !/PCOSINA_PREVIEW_URL/.test(pcosinaExp),
+      'PCOSina Experience must not expose internal PCOSINA_PREVIEW_URL config wording',
     )
     assert(
       !pcosina.includes('Open preview in full view'),

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import type { Project } from '../content/projects'
+import { stopAllTeasers } from '../content/teaser-index'
 
 type Screenshot = Project['screenshots'][number]
 
@@ -53,6 +54,7 @@ export function ImageViewer({
           )
             return
           event.preventDefault()
+          stopAllTeasers()
           setOpen(true)
         }}
       >

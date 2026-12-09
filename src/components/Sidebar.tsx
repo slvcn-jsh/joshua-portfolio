@@ -11,13 +11,7 @@ import {
   PanelLeftOpen,
   UserRound,
 } from 'lucide-react'
-import {
-  availability,
-  contactNavigation,
-  identity,
-  navigationGroups,
-} from '../content/site'
-import { BrandIcon } from './BrandIcon'
+import { availability, navigationGroups } from '../content/site'
 import { ThemeControl } from './ThemeControl'
 
 const icons: Record<string, typeof House> = {
@@ -67,27 +61,11 @@ export function SidebarLinks({
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{label}</span>
-                <span className="sidebar-active-dot" aria-hidden="true" />
               </a>
             )
           })}
         </div>
       ))}
-      {mobile && (
-        <div className="sidebar-group" data-group="contact">
-          <span className="sidebar-group-label">Connect</span>
-          <a
-            href={contactNavigation.href}
-            aria-label={contactNavigation.label}
-            title={contactNavigation.label}
-            aria-current={path === contactNavigation.href ? 'page' : undefined}
-          >
-            <Mail size={18} aria-hidden="true" />
-            <span>{contactNavigation.label}</span>
-            <span className="sidebar-active-dot" aria-hidden="true" />
-          </a>
-        </div>
-      )}
     </nav>
   )
 }
@@ -98,7 +76,6 @@ export function Sidebar({ path }: { path: string }) {
     () => document.documentElement.dataset.sidebar === 'collapsed',
     () => false,
   )
-  const contactCurrent = path === contactNavigation.href
 
   return (
     <aside className="portfolio-sidebar" aria-label="Portfolio sidebar">
@@ -154,39 +131,6 @@ export function Sidebar({ path }: { path: string }) {
         <SidebarLinks path={path} />
       </div>
       <div className="sidebar-bottom">
-        <a
-          className="sidebar-contact-link"
-          href={contactNavigation.href}
-          aria-label={contactNavigation.label}
-          title={contactNavigation.label}
-          aria-current={contactCurrent ? 'page' : undefined}
-        >
-          <Mail size={18} aria-hidden="true" />
-          <span>{contactNavigation.label}</span>
-          <span className="sidebar-active-dot" aria-hidden="true" />
-        </a>
-        <div className="sidebar-socials" aria-label="External profiles">
-          <a
-            href={identity.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="GitHub"
-            aria-label="GitHub (opens in a new tab)"
-          >
-            <BrandIcon name="GitHub" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href={identity.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="LinkedIn"
-            aria-label="LinkedIn (opens in a new tab)"
-          >
-            <BrandIcon name="LinkedIn" />
-            <span>LinkedIn</span>
-          </a>
-        </div>
         <ThemeControl />
         <p className="sidebar-availability" title={availability.detail}>
           <span aria-hidden="true" />

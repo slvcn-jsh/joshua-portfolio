@@ -41,6 +41,7 @@ const suites = requestedSuite
         'phase2',
         'phase3',
         'optimization',
+        'v21-refinement',
         'pcosina',
         'focusloop',
         'procura',

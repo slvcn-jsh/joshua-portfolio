@@ -86,25 +86,21 @@
       .waitFor()
     check(
       await page
-        .getByText('Interactive application · Fictional data', { exact: true })
+        .getByText('Live web demonstration', { exact: true })
         .isVisible(),
       `Live application status at ${width}px`,
-    )
-    await verifyDemoLink(
-      page.locator(`.case-actions a[href="${demo}"]`),
-      `Header live demo link at ${width}px`,
     )
     await verifyDemoLink(
       page.getByRole('link', { name: /^Try ResolveOps/ }),
       `Dedicated Try ResolveOps link at ${width}px`,
     )
+    const expText = (
+      await page.locator('.resolveops-showcase').innerText()
+    ).toLowerCase()
     check(
-      await page
-        .getByText(
-          'Free hosting can sleep between visits, so the first opening may take longer.',
-        )
-        .isVisible(),
-      `Sleep expectation disclosed at ${width}px`,
+      expText.includes('free hosting can sleep between visits') &&
+        expText.includes('two hours'),
+      `Sleep & isolation expectations disclosed at ${width}px`,
     )
     check(
       (await page
@@ -113,33 +109,22 @@
       `No private source link at ${width}px`,
     )
 
-    // Verify both reviewed local disposable-instance captures load with exact intrinsic dimensions.
-    const gallery = page.locator('.project-gallery')
-    await gallery.scrollIntoViewIfNeeded()
-    const captures = gallery.locator('img')
+    // Verify removed Experience capture gallery is absent while preserved local captures remain served cleanly.
     check(
-      (await captures.count()) === 2,
-      `Two ResolveOps captures rendered at ${width}px`,
+      (await page.locator('.exp-captures-disclosure').count()) === 0 &&
+        (await page
+          .locator('.resolveops-showcase .project-gallery')
+          .count()) === 0,
+      `No Saved captures or standalone gallery in ResolveOps Experience at ${width}px`,
     )
-    for (const img of await captures.all()) {
-      await img.scrollIntoViewIfNeeded()
-      const state = await img.evaluate(async (el) => {
-        await el.decode()
-        return {
-          src: el.getAttribute('src'),
-          alt: el.getAttribute('alt'),
-          naturalWidth: el.naturalWidth,
-          naturalHeight: el.naturalHeight,
-          declaredWidth: Number(el.getAttribute('width')),
-          declaredHeight: Number(el.getAttribute('height')),
-        }
-      })
+    for (const captureSrc of [
+      '/images/projects/resolveops-queue.webp',
+      '/images/projects/resolveops-ticket.webp',
+    ]) {
+      const capRes = await page.request.get(`${origin}${captureSrc}`)
       check(
-        Boolean(state.alt) &&
-          state.naturalWidth > 0 &&
-          state.naturalWidth === state.declaredWidth &&
-          state.naturalHeight === state.declaredHeight,
-        `Capture ${state.src} decoded at exact intrinsic dimensions at ${width}px`,
+        capRes.ok(),
+        `Preserved canonical capture ${captureSrc} remains accessible at ${width}px`,
       )
     }
 
@@ -339,7 +324,7 @@
     await fallback.goto(`${origin}/projects/resolveops`)
     check(
       await fallback
-        .getByText('Interactive application · Fictional data', { exact: true })
+        .getByText('Live web demonstration', { exact: true })
         .isVisible(),
       'Live status remains readable without JavaScript',
     )

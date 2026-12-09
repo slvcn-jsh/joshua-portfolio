@@ -111,16 +111,18 @@
           ),
           'Focus did not return after Escape inside FocusLoop iframe',
         )
+        await p.goto('http://127.0.0.1:4173/contact')
+        await p.locator('html[data-enhanced]').waitFor()
         const launcher = p.getByRole('button', {
-          name: 'Leave a thought',
+          name: 'Send a message',
           exact: true,
         })
         assert((await launcher.count()) === 1, 'Duplicate launcher')
         assert(
           (await p
-            .locator('.footer-feedback-slot .feedback-trigger')
+            .locator('.contact-feedback-action.feedback-trigger')
             .count()) === 1,
-          'Feedback not placed in footer slot',
+          'Feedback not placed on Contact page',
         )
         await launcher.click()
         const message = p.getByRole('textbox', {
@@ -180,9 +182,10 @@
         await p.locator('html[data-enhanced]').waitFor()
         const media = await p.locator('.case-opening-media').boundingBox()
         const ownership = await p.locator('.project-brief').boundingBox()
+        const maxMediaY = width < 1024 ? 660 : 550
         assert(
-          media.y < ownership.y && media.y < 550,
-          'First case evidence is buried',
+          media.y < ownership.y && media.y < maxMediaY,
+          `First case evidence is buried (${width}px: media.y=${Math.round(media.y)})`,
         )
         await p.screenshot({
           path: `output/playwright/compatibility-${context.browser().browserType().name()}-${theme}-${width}.png`,

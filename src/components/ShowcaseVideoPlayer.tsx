@@ -1,5 +1,6 @@
 import { Download, RefreshCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { stopAllTeasers } from '../content/teaser-index'
 
 export type VideoLoadStatus =
   'idle' | 'loading' | 'retrying' | 'ready' | 'error'
@@ -64,7 +65,24 @@ export function ShowcaseVideoPlayer({
     const pauseWhenHidden = () => {
       if (document.hidden) element.pause()
     }
+    const pauseOnOtherPlay = (event: Event) => {
+      const origin = (event as CustomEvent<{ origin: HTMLVideoElement | null }>)
+        .detail?.origin
+      if (origin !== element && !element.paused) {
+        element.pause()
+      }
+    }
+    const notifyPlay = () => {
+      stopAllTeasers()
+      window.dispatchEvent(
+        new CustomEvent('portfolio-video-play', {
+          detail: { origin: element },
+        }),
+      )
+    }
     document.addEventListener('visibilitychange', pauseWhenHidden)
+    window.addEventListener('portfolio-video-play', pauseOnOtherPlay)
+    element.addEventListener('play', notifyPlay)
     const observer =
       !pauseWhenOffscreen || typeof IntersectionObserver === 'undefined'
         ? null
@@ -74,6 +92,8 @@ export function ShowcaseVideoPlayer({
     observer?.observe(element)
     return () => {
       document.removeEventListener('visibilitychange', pauseWhenHidden)
+      window.removeEventListener('portfolio-video-play', pauseOnOtherPlay)
+      element.removeEventListener('play', notifyPlay)
       observer?.disconnect()
       element.pause()
     }

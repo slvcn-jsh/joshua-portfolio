@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, Menu, ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, Menu } from 'lucide-react'
 import { availability, identity } from '../content/site'
 import { BrandIcon } from './BrandIcon'
 import { MotionEnhancements } from './MotionEnhancements'
 import { ThemeControl } from './ThemeControl'
 import { Sidebar, SidebarLinks } from './Sidebar'
-import { Feedback } from './Feedback'
 
 export function Layout({
   path,
@@ -94,24 +93,6 @@ export function Layout({
             <div className="sidebar-drawer">
               <SidebarLinks path={path} mobile />
               <div className="drawer-footer">
-                <div className="drawer-socials">
-                  <a
-                    href={identity.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <BrandIcon name="GitHub" /> GitHub
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <a
-                    href={identity.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <BrandIcon name="LinkedIn" /> LinkedIn
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </div>
                 <div className="drawer-theme">
                   <ThemeControl />
                 </div>
@@ -132,20 +113,13 @@ export function Layout({
           <div className="container footer-inner">
             <div>
               <a className="footer-name" href="/">
-                Joshua Salvacion
+                {identity.shortName}
               </a>
-              <p>Mobile & web application development</p>
-              <nav
-                className="background-links"
-                aria-label="Background and credentials"
-              >
-                <a href="/achievements">Achievements</a>
-                <a href="/certifications">Certifications</a>
-              </nav>
+              <p>Mobile &amp; web application development</p>
             </div>
             <div className="footer-links">
               <a href={`mailto:${identity.email}`}>
-                <BrandIcon name="Gmail" /> Email
+                <Mail size={15} aria-hidden="true" /> Email
               </a>
               <a
                 href={identity.github}
@@ -163,12 +137,9 @@ export function Layout({
                 <BrandIcon name="LinkedIn" /> LinkedIn
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a href="/resume">
-                Resume <ArrowRight size={15} aria-hidden="true" />
+              <a href="/contact">
+                Contact <ArrowRight size={15} aria-hidden="true" />
               </a>
-              <div className="footer-feedback-slot">
-                <Feedback />
-              </div>
             </div>
           </div>
         </footer>

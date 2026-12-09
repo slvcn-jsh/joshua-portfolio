@@ -1,9 +1,7 @@
-.footer-feedback-slot {
-  display: inline-flex;
-  align-items: center;
-}
 .feedback-trigger {
   display: none;
+}
+.feedback-trigger:not(.button) {
   align-items: center;
   gap: 8px;
   min-height: 40px;
@@ -19,7 +17,7 @@
 html[data-enhanced] .feedback-trigger {
   display: inline-flex;
 }
-.feedback-trigger:hover {
+.feedback-trigger:not(.button):hover {
   background: var(--color-highlight);
   border-color: var(--color-accent);
 }

@@ -88,10 +88,18 @@
       }
       await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       const sharedShowcase = ['focusloop', 'freshkeep'].includes(slug)
-      const captures = page.locator(
-        sharedShowcase ? '.case-opening-capture' : '.gallery-capture',
+      if (
+        (await page.locator('.exp-captures-disclosure').count()) !== 0 ||
+        (await page.locator('.project-gallery').count()) !== 0
       )
+        throw new Error(`Removed Experience gallery still present for ${slug}`)
       if (sharedShowcase) {
+        await page
+          .locator(`.${slug}-preview .exp-embed-disclosure > summary`)
+          .click()
+        await page.locator(`.${slug}-preview iframe`).waitFor()
+        await page.locator(`.${slug}-preview .exp-watch-card > summary`).click()
+        await page.locator(`.${slug}-preview video[controls]`).waitFor()
         if (
           (await page.locator(`.${slug}-preview iframe`).count()) !== 1 ||
           (await page.locator(`.${slug}-preview video[controls]`).count()) !==
@@ -104,8 +112,10 @@
             `${slug} must have one embedded preview, one manual walkthrough and visitor guidance`,
           )
       }
+      await page.getByRole('tab', { name: 'Overview', exact: true }).click()
+      const captures = page.locator('.case-opening-capture')
       if (!(await captures.count()))
-        throw new Error('Existing gallery missing for ' + slug)
+        throw new Error('Existing Overview capture missing for ' + slug)
       for (let i = 0; i < (await captures.count()); i++) {
         await captures.nth(i).focus()
         await page.keyboard.press('Enter')
@@ -138,6 +148,7 @@
         )
           throw new Error('Dialog focus did not return')
       }
+      await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       if (width === 390 || width === 1440) {
         await page.screenshot({
           path: `output/playwright/expanded-${slug}-${width}.png`,
@@ -149,7 +160,7 @@
       }
       if (width === 390 || width === 1440)
         await page
-          .locator(sharedShowcase ? `.${slug}-preview` : '.project-gallery')
+          .locator(sharedShowcase ? `.${slug}-preview` : `.${slug}-showcase`)
           .screenshot({
             path: `output/playwright/expanded-gallery-${slug}-${width}.png`,
           })

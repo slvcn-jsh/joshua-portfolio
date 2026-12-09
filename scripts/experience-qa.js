@@ -144,8 +144,16 @@
         !geometry.overflow && !geometry.overlap,
         `Layout conflict at ${width}/${theme}: ${JSON.stringify(geometry)}`,
       )
+      if (width === 390 || width === 1440)
+        await page.screenshot({
+          path: `output/playwright/experience-${theme}-${width}.png`,
+          fullPage: true,
+          animations: 'disabled',
+        })
+      await page.goto(origin + '/contact')
+      await page.locator('html[data-enhanced]').waitFor()
       await page
-        .getByRole('button', { name: 'Leave a thought', exact: true })
+        .getByRole('button', { name: 'Send a message', exact: true })
         .click()
       await page
         .getByRole('button', { name: 'Something to fix', exact: true })
@@ -193,17 +201,11 @@
           'hidden',
         'Feedback leaves scroll locked',
       )
-      if (width === 390 || width === 1440)
-        await page.screenshot({
-          path: `output/playwright/experience-${theme}-${width}.png`,
-          fullPage: true,
-          animations: 'disabled',
-        })
       responsiveStates++
     }
   }
   await page
-    .getByRole('button', { name: 'Leave a thought', exact: true })
+    .getByRole('button', { name: 'Send a message', exact: true })
     .click()
   assert(
     (

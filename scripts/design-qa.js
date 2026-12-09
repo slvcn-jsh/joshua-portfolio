@@ -102,23 +102,28 @@
         await page.locator('.showcase').screenshot({
           path: `output/playwright/showcase-${theme}-all-${width}.png`,
         })
-        for (const slug of ['pcosina', 'barion']) {
-          const trigger = page
-            .locator('#showcase-' + slug + ' .showcase-capture')
-            .first()
-          await trigger.focus()
-          await page.keyboard.press('Enter')
-          await page.locator('dialog[open] img').evaluate((img) => img.decode())
-          await accessible(theme + ' image dialog ' + slug)
-          await page.keyboard.press('Escape')
-          if (!(await trigger.evaluate((el) => el === document.activeElement)))
-            throw new Error('Showcase image focus return: ' + slug)
-          dialogs++
-        }
         await page.screenshot({
           path: `output/playwright/home-${theme}-${width}.png`,
           fullPage: true,
         })
+        await page.goto(origin + '/projects/pcosina')
+        const trigger = page.locator('.case-opening-capture').first()
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        await page.locator('dialog[open] img').evaluate((img) => img.decode())
+        await accessible(theme + ' image dialog pcosina')
+        await page.keyboard.press('Escape')
+        if (!(await trigger.evaluate((el) => el === document.activeElement)))
+          throw new Error('Showcase image focus return: pcosina')
+        dialogs++
+        await page.goto(origin)
+        await page.evaluate(
+          (detail) =>
+            window.dispatchEvent(
+              new CustomEvent('portfolio-theme-change', { detail }),
+            ),
+          theme,
+        )
       }
     }
   }
@@ -161,7 +166,7 @@
     ['/certifications', '.certificate-image-link'],
     ['/achievements', '.event-image-link'],
     ['/projects/pcosina', '.case-opening-capture'],
-    ['/projects/procura#product', '.gallery-capture'],
+    ['/projects/procura', '.case-opening-capture'],
   ]) {
     await page.goto(origin + route)
     await page.locator(selector).first().click()

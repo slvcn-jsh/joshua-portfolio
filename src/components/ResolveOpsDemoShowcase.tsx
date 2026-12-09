@@ -1,10 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowUpRight, Monitor } from 'lucide-react'
 import { getShowcaseContract } from '../content/showcase-contract'
-import {
-  ShowcaseVideoPlayer,
-  type CaptionLoadStatus,
-} from './ShowcaseVideoPlayer'
+import { ExperienceWalkthroughCard } from './ExperienceWalkthroughCard'
 
 export function ResolveOpsDemoShowcase({
   href,
@@ -13,63 +9,63 @@ export function ResolveOpsDemoShowcase({
   href?: string
   active?: boolean
 }) {
-  const [started, setStarted] = useState(false)
-  const [disclosureOpen, setDisclosureOpen] = useState(false)
-  const [captionStatus, setCaptionStatus] = useState<CaptionLoadStatus>('idle')
   const contract = getShowcaseContract('resolveops')
   const avp = contract.avp
 
-  const staticFallbackMedia =
-    avp.status === 'approved' ? (
-      <video
-        controls
-        playsInline
-        preload="none"
-        width="1280"
-        height="720"
-        poster={avp.poster}
-        aria-label="ResolveOps local disposable-instance walkthrough with narration and English captions"
-        aria-describedby="resolveops-recording-context"
-      >
-        <source src={avp.src} type="video/mp4" />
-        {avp.captions.vttSrc && (
-          <track
-            kind="captions"
-            src={avp.captions.vttSrc}
-            srcLang="en"
-            label="English"
-            default
-          />
-        )}
-        Your browser cannot play this walkthrough. Use the download link or read
-        the transcript below.
-      </video>
-    ) : null
-
   return (
     <section
-      className="resolveops-showcase"
+      className="exp-stack resolveops-showcase"
       aria-labelledby="resolveops-demo-title"
     >
-      <div className="project-brief">
-        <div>
-          <span className="status-label">
-            {href
-              ? 'Interactive application · Fictional data'
-              : 'Interactive access in preparation'}
+      {avp.status === 'approved' && (
+        <ExperienceWalkthroughCard
+          projectName="ResolveOps"
+          className="resolveops-avp-disclosure"
+          bodyClassName="barion-avp-layout"
+          active={active}
+          src={avp.src}
+          poster={avp.poster}
+          width={1280}
+          height={720}
+          durationLabel={avp.durationLabel}
+          fileSizeLabel={avp.fileSizeLabel}
+          captionsSrc={avp.captions.vttSrc}
+          captionsDefault={Boolean(avp.captions.vttSrc)}
+          ariaLabel="ResolveOps walkthrough with narration and English captions"
+          contextId="resolveops-recording-context"
+          contextNote={`${avp.durationLabel} (${avp.resolution}) · Narrated walkthrough following an IT service request from report to resolution with fictional data, English captions, and a full transcript.`}
+          chapters={avp.chapters}
+          transcriptHref={
+            avp.captions.transcriptHref ?? '/demos/resolveops/transcript.html'
+          }
+          transcriptLabel={
+            avp.captions.transcriptLabel ?? 'Read full transcript'
+          }
+          downloadHref={avp.downloadHref ?? avp.src}
+          downloadLabel={
+            avp.downloadLabel ?? 'Download recording (MP4, 2.7 MB)'
+          }
+        />
+      )}
+
+      <div className="exp-try-card">
+        <div className="exp-try-main">
+          <span className="exp-try-icon" aria-hidden="true">
+            <Monitor size={21} strokeWidth={1.65} />
           </span>
-          <h3 id="resolveops-demo-title">
-            Follow a request from report to resolution
-          </h3>
-          <p>
-            The demo brings requester, support agent and administrator views
-            into one temporary workspace. Report a fictional issue, switch to
-            the support role to handle it, then return as the requester to
-            confirm the resolution.
-          </p>
-          {href ? (
+          <div className="exp-try-copy">
+            <h3 id="resolveops-demo-title">
+              Follow a request from report to resolution
+            </h3>
+            <p className="exp-try-desc">
+              {href
+                ? 'Creates a temporary isolated fictional workspace for up to two hours with role switching and reset—no signup or password entry. Uploads, security changes, and integrations are restricted; free hosting can sleep between visits.'
+                : 'The working demo has been exercised locally; public access is not configured in this build.'}
+            </p>
+          </div>
+          {href && (
             <a
-              className="button button-primary"
+              className="button button-primary exp-try-cta"
               href={href}
               target="_blank"
               rel="noopener noreferrer"
@@ -77,116 +73,19 @@ export function ResolveOpsDemoShowcase({
               Try ResolveOps <ArrowUpRight size={16} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          ) : (
-            <p className="small muted">
-              The working demo has been exercised locally. Public access is
-              being prepared; explore the workflow and verification record on
-              this page.
-            </p>
           )}
         </div>
-        <div>
-          <h3>A workspace of your own</h3>
-          <p>
-            No signup or password entry is needed in the demo. Each visitor gets
-            a private fictional workspace for up to two hours, with role
-            switching and a reset for starting again.
-          </p>
-          <p className="small muted">
-            Use fictional details. Account security changes, file uploads and
-            external integrations are restricted in the demonstration.
-          </p>
-          {href && (
-            <p className="small muted">
-              Free hosting can sleep between visits, so the first opening may
-              take longer. Background work resumes when the application wakes.
-            </p>
-          )}
-        </div>
-      </div>
-
-      {avp.status === 'approved' && (
-        <details
-          className="recording-disclosure resolveops-avp-disclosure"
-          onToggle={(event) => {
-            const open = event.currentTarget.open
-            setDisclosureOpen(open)
-            if (open) setStarted(true)
-          }}
-        >
-          <summary>
-            Watch the ResolveOps AVP{' '}
-            <span className="small muted">
-              {captionStatus === 'error'
-                ? 'Narrated walkthrough · Captions unavailable'
-                : 'Narrated walkthrough · Captions included'}
-            </span>
-          </summary>
-          <div className="recording-layout barion-avp-layout">
-            {started ? (
-              <ShowcaseVideoPlayer
-                src={avp.src}
-                poster={avp.poster}
-                preload="none"
-                width={1280}
-                height={720}
-                ariaLabel="ResolveOps local disposable-instance walkthrough with narration and English captions"
-                ariaDescribedBy="resolveops-recording-context"
-                active={active && disclosureOpen}
-                sizeLabel={avp.fileSizeLabel}
-                captionsSrc={avp.captions.vttSrc}
-                captionsDefault={Boolean(avp.captions.vttSrc)}
-                transcriptHref={
-                  avp.captions.transcriptHref ??
-                  '/demos/resolveops/transcript.html'
-                }
-                transcriptLabel={
-                  avp.captions.transcriptLabel ?? 'Read full transcript'
-                }
-                downloadHref={avp.downloadHref ?? avp.src}
-                downloadLabel={
-                  avp.downloadLabel ?? 'Download recording (MP4, 2.7 MB)'
-                }
-                fallbackText="Your browser cannot play this walkthrough. Use the download link or read the transcript below."
-                onCaptionStatusChange={setCaptionStatus}
-              />
-            ) : (
-              <noscript>{staticFallbackMedia}</noscript>
-            )}
-            <div className="barion-avp-notes">
-              <h4>What the walkthrough covers</h4>
-              <ol>
-                {avp.chapters.map((chapter) => (
-                  <li key={chapter}>{chapter}</li>
-                ))}
-              </ol>
-              <p id="resolveops-recording-context" className="small muted">
-                {avp.durationLabel} ({avp.resolution}) · {avp.provenanceLabel}.
-                Tested revision: {contract.revisions.testedRevision} (
-                {contract.revisions.testedDate}). {avp.caveat}
-              </p>
-              <div className="barion-avp-links">
-                <a
-                  className="text-link"
-                  href={
-                    avp.captions.transcriptHref ??
-                    '/demos/resolveops/transcript.html'
-                  }
-                >
-                  {avp.captions.transcriptLabel ?? 'Read full transcript'}
-                </a>
-                <a
-                  className="text-link"
-                  href={avp.downloadHref ?? avp.src}
-                  download
-                >
-                  {avp.downloadLabel ?? 'Download recording (MP4, 2.7 MB)'}
-                </a>
-              </div>
-            </div>
-          </div>
+        <details className="exp-steps-disclosure">
+          <summary>Guided steps &amp; temporary workspace notes</summary>
+          <ol className="barion-showcase-tasks">
+            {contract.guidedSteps.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}.</strong> {step.instruction}
+              </li>
+            ))}
+          </ol>
         </details>
-      )}
+      </div>
     </section>
   )
 }

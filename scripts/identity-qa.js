@@ -4,7 +4,7 @@ async (page) => {
   const results = []
   for (const width of [360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    for (const [route, selector, count] of [['/certifications', '.certificate-image-link', 2], ['/achievements', '.event-image-link', 3]]) {
+    for (const [route, selector, count] of [['/certifications', '.certificate-image-link', 2], ['/achievements', '.event-image-link', 6]]) {
       await page.goto(origin + route)
       await page.locator('html[data-enhanced]').waitFor()
       const links = page.locator(selector)
@@ -26,7 +26,7 @@ async (page) => {
     if (await page.locator('.technology-list li').count() !== await page.locator('.technology-list .brand-icon').count()) throw new Error('Technology icon missing')
     await page.goto(origin + '/')
     if (await page.locator('.primary-technologies a').count() !== 3) throw new Error('Primary language links missing')
-    results.push({ width, evidenceDialogs: 5, technologyIcons: 'pass' })
+    results.push({ width, evidenceDialogs: 8, technologyIcons: 'pass' })
   }
   await page.goto(origin + '/certifications')
   for (let i = 0; i < 2; i++) {

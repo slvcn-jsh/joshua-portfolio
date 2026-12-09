@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/generate-showcase-teasers.mjs",
+  "teasers": [
+    {
+      "slug": "barion",
+      "sourcePath": "public/demos/barion/media/barion-avp.mp4",
+      "sourceSha256": "67f89bf5f96f546a06faa6e3583485549eb5e83ce73bd2f023e9876f22270445",
+      "revisionStatus": "Commit c88d3a9 / media sequence from local AVP (0a86e2c historical captures)",
+      "rightsStatus": "Portfolio owner live web application; approved AVP derivative",
+      "startSeconds": 16.5,
+      "endSeconds": 23.5,
+      "posterTimeSeconds": 21,
+      "sceneSummary": "Active recall flashcard prompt transitioning to revealed answer, source citation excerpt, and four TS-FSRS interval buttons.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 15,
+        "crf": 24,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/barion/teaser.mp4",
+        "sha256": "b594b8e6abc6f6e43f25e7fcfe3b2f2688bfc11f7c4b82c7db3b18a4bea87fd2",
+        "bytes": 131708,
+        "durationSeconds": 7,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/barion/poster-480.webp",
+          "sha256": "06453fc2b54a5318995d65df8a7b06f971ae2b78bef178b0126cb5753858488c",
+          "bytes": 8842,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/barion/poster-800.webp",
+          "sha256": "3407b26ccdcd253c666d4c5753ae24dd7ba6a37928b25ef9911de4af7d553abb",
+          "bytes": 19174,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    },
+    {
+      "slug": "pcosina",
+      "sourcePath": "public/demos/pcosina/media/pcosina-avp.mp4",
+      "sourceSha256": "91628c96aa34ac711e623d28ca70a8a0b534d2dd001b71e61999bd313f2683e3",
+      "revisionStatus": "Historical edited AVP Android screen segment (unknown original Android revision; baseline 9736b57)",
+      "rightsStatus": "PCOSina redistribution cleared for portfolio media; isolated solely to historical Android UI sequence without external stock scenes; human listening review still pending",
+      "startSeconds": 80.5,
+      "endSeconds": 88,
+      "posterTimeSeconds": 84.5,
+      "sceneSummary": "Historical Android screens checking pantry quantities and remaining items in the categorized grocery list.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 24,
+        "crf": 25,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/pcosina/teaser.mp4",
+        "sha256": "ab79fa536a55a258c047b15cbf53b13b71f3bca9fc567eba6a989f41928c5826",
+        "bytes": 319959,
+        "durationSeconds": 7.5,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/pcosina/poster-480.webp",
+          "sha256": "c08bec6672e833813ebc30c75be72d8f5e232acd468f3803ddf217fcd084ddf4",
+          "bytes": 9216,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/pcosina/poster-800.webp",
+          "sha256": "19dcdc92705d8d4d35d3f82a66ec92005bd42cc4c04ee7bcf8747dd9474390e6",
+          "bytes": 20122,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    },
+    {
+      "slug": "procura",
+      "sourcePath": "public/demos/procura/media/procura-avp.mp4",
+      "sourceSha256": "9a2649032c81af2dccd671cf7831bd003655f6828784a48d9966fd53450ccc8d",
+      "revisionStatus": "2026-12-08 local PostgreSQL 17 disposable demo capture sequence",
+      "rightsStatus": "Portfolio owner fictional shared-sandbox demo; approved AVP derivative",
+      "startSeconds": 27,
+      "endSeconds": 34.5,
+      "posterTimeSeconds": 31.5,
+      "sceneSummary": "Employee purchase request form transitioning to the manager approval queue modal with a recorded review decision.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 15,
+        "crf": 24,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/procura/teaser.mp4",
+        "sha256": "9856bae28da5269af47ece2d31e869574e2e97a6143e2323ad026b83252de8ae",
+        "bytes": 119839,
+        "durationSeconds": 7.53,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/procura/poster-480.webp",
+          "sha256": "c504ef39bd44eae7c1b3eacb35d6ddecaec2356a5f8ac4d8eeb27afbfdc7d30f",
+          "bytes": 9422,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/procura/poster-800.webp",
+          "sha256": "4d76ec27fd5ad7c41852971f52e49952efb78a5550ec6e1411f0aa922c945fd1",
+          "bytes": 18936,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    },
+    {
+      "slug": "resolveops",
+      "sourcePath": "public/demos/resolveops/media/resolveops-avp.mp4",
+      "sourceSha256": "d803f0bee64f2bc479219ea51f14d5f390a65d817229e25a3d5ad4f5e22711b7",
+      "revisionStatus": "2026-12-08 local disposable PostgreSQL instance capture (tested main a52efee)",
+      "rightsStatus": "Portfolio owner isolated visitor demo; approved AVP derivative",
+      "startSeconds": 37.5,
+      "endSeconds": 45,
+      "posterTimeSeconds": 41.5,
+      "sceneSummary": "Support agent queue dashboard transitioning to ticket assignment, SLA targets, and recorded resolution details.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 15,
+        "crf": 24,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/resolveops/teaser.mp4",
+        "sha256": "a761b72b41698c5efc20304561c10ee47a8fe728d03e4811808daaeed0ebb0cf",
+        "bytes": 196521,
+        "durationSeconds": 7.53,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/resolveops/poster-480.webp",
+          "sha256": "82f1ec54c6868b1f2a10b8576e6efaa62c095e30622c01528107774ea55cd363",
+          "bytes": 12282,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/resolveops/poster-800.webp",
+          "sha256": "7dd32bd94544e42fcb435bbabb423f609b2a9c6915c9c48b5201ce8da01284be",
+          "bytes": 26708,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    },
+    {
+      "slug": "focusloop",
+      "sourcePath": "public/demos/focusloop/media/walkthrough.mp4",
+      "sourceSha256": "be5effc45232d6a79446d626b89a4a6499174b61a150221d0348af9a83219c30",
+      "revisionStatus": "Approved native milestone 0.3-native-ui synthetic test screen walkthrough",
+      "rightsStatus": "Portfolio owner native milestone screen captures; approved AVP derivative",
+      "startSeconds": 29,
+      "endSeconds": 36.5,
+      "posterTimeSeconds": 33.5,
+      "sceneSummary": "New intention editor transitioning to the active timed focus session screen with pause, extend, and finish controls.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 15,
+        "crf": 24,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/focusloop/teaser.mp4",
+        "sha256": "35daa6de24351c925ee9d06d2f022adb4438126fcf36472571ec3a278f119ddd",
+        "bytes": 70469,
+        "durationSeconds": 7.53,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/focusloop/poster-480.webp",
+          "sha256": "7410e3257a7e79c91b76d562353c1f656c0e6a767d187246a885d4d75d0a7874",
+          "bytes": 8770,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/focusloop/poster-800.webp",
+          "sha256": "fc2de05f672e324a23cd9b406faaf6698183f7758592b018e0418266f010b29f",
+          "bytes": 18238,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    },
+    {
+      "slug": "freshkeep",
+      "sourcePath": "public/demos/freshkeep/media/freshkeep-walkthrough.mp4",
+      "sourceSha256": "89412971aa308f7bf7a3552e2a28b632f426a5d7a3cc0cb86ab0840a77b6eaa0",
+      "revisionStatus": "Reviewed Android 0.1.0 source 4677d1d synthetic fixture screen sequence",
+      "rightsStatus": "Portfolio owner native milestone screen captures; approved AVP derivative",
+      "startSeconds": 25,
+      "endSeconds": 32.5,
+      "posterTimeSeconds": 29,
+      "sceneSummary": "Food entry details transitioning to product batch details with separate piece and pack quantities and dates.",
+      "encoding": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "fps": 15,
+        "crf": 24,
+        "audioRemoved": true,
+        "faststart": true
+      },
+      "video": {
+        "path": "/images/showcase-teasers/freshkeep/teaser.mp4",
+        "sha256": "738b1e8f2b6155bfb37eb6f7c25a066a51bfabf31b445f6c003017dab5c7fd4a",
+        "bytes": 84722,
+        "durationSeconds": 7.53,
+        "width": 1280,
+        "height": 720
+      },
+      "posters": [
+        {
+          "path": "/images/showcase-teasers/freshkeep/poster-480.webp",
+          "sha256": "f95e9aa7192fcd2d09ac53804254edcf381470ad20d68b91024106752e0760ae",
+          "bytes": 11522,
+          "width": 480,
+          "height": 270
+        },
+        {
+          "path": "/images/showcase-teasers/freshkeep/poster-800.webp",
+          "sha256": "a0167683caa51d994db5495d44d7b85659db55f5cdad427afd7b1cf82d50d859",
+          "bytes": 22912,
+          "width": 800,
+          "height": 450
+        }
+      ]
+    }
+  ]
+}

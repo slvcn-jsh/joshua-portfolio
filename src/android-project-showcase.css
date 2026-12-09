@@ -37,7 +37,7 @@
 .android-showcase-intro {
   min-width: 0;
 }
-.android-project-showcase h3 {
+.android-showcase-surface-box h3 {
   color: var(--android-showcase-ink);
   font-family: system-ui, sans-serif;
   font-size: clamp(25px, 3vw, 34px);
@@ -45,31 +45,31 @@
   letter-spacing: -0.8px;
   margin-block: 16px;
 }
-.android-project-showcase p,
-.android-project-showcase li {
+.android-showcase-surface-box p,
+.android-showcase-surface-box li {
   color: var(--android-showcase-muted);
   font-size: 14px;
   line-height: 1.75;
 }
-.android-project-showcase strong {
+.android-showcase-surface-box strong {
   color: var(--android-showcase-ink);
 }
-.android-project-showcase .android-showcase-eyebrow {
+.android-showcase-surface-box .android-showcase-eyebrow {
   color: var(--android-showcase-accent);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
-.android-project-showcase a {
+.android-showcase-surface-box a {
   color: var(--android-showcase-accent);
   text-underline-offset: 4px;
 }
-.android-project-showcase .text-link {
+.android-showcase-surface-box .text-link {
   min-height: 48px;
   overflow-wrap: anywhere;
 }
-.android-project-showcase :is(a, summary):focus-visible {
+.android-showcase-surface-box :is(a, summary):focus-visible {
   outline: 2px solid var(--android-showcase-accent);
   outline-offset: 4px;
 }
@@ -80,8 +80,8 @@
 .android-showcase-tasks li + li {
   margin-top: 14px;
 }
-.android-project-showcase .android-showcase-note,
-.android-project-showcase .android-showcase-version {
+.android-showcase-surface-box .android-showcase-note,
+.android-showcase-surface-box .android-showcase-version {
   font-size: 12px;
 }
 .android-showcase-version {

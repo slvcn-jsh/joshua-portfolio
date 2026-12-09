@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, LockKeyhole, Play } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, LockKeyhole, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import {
   catalogProjectMeta,
@@ -9,9 +9,14 @@ import {
   projectSummaries as projects,
   type ProjectSummary,
 } from '../content/project-index'
+import {
+  showcaseTeasers,
+  stopAllTeasers,
+  type TeaserSlug,
+} from '../content/teaser-index'
 import { ProjectIdentity } from './ProjectIdentity'
 import { QuickExploreBoundary } from './QuickExploreBoundary'
-import { ResponsiveCapture } from './ResponsiveCapture'
+import { ShowcaseTeaser } from './ShowcaseTeaser'
 
 const filters = ['All', 'Android', 'Cross-platform', 'Web'] as const
 type Filter = (typeof filters)[number]
@@ -41,7 +46,10 @@ export function ProjectCollection() {
               type="button"
               aria-pressed={filter === value}
               aria-controls="project-results"
-              onClick={() => setFilter(value)}
+              onClick={() => {
+                stopAllTeasers()
+                setFilter(value)
+              }}
             >
               {value}
               <span>
@@ -66,6 +74,7 @@ export function ProjectCollection() {
         {visible.map((p) => {
           const meta = catalogProjectMeta[p.slug as CatalogProjectMeta['slug']]
           const isFeatured = featuredProjectSlugs.includes(p.slug)
+          const teaser = showcaseTeasers[p.slug as TeaserSlug]
 
           return (
             <article
@@ -73,22 +82,13 @@ export function ProjectCollection() {
               className={`collection-card ${p.slug}`}
               data-featured={isFeatured}
             >
-              <div
-                className={`collection-media ${p.platform === 'Android' ? 'collection-phone' : 'collection-browser'}`}
-              >
-                <a
-                  href={`/projects/${p.slug}`}
-                  aria-label={`Explore ${p.name}`}
-                >
-                  <ResponsiveCapture
-                    image={p.screenshots[0]}
-                    sizes={
-                      p.platform === 'Android'
-                        ? '160px'
-                        : '(min-width: 1024px) 500px, (min-width: 768px) 400px, 340px'
-                    }
+              <div className="collection-media collection-teaser-media">
+                <div className="collection-media-frame">
+                  <ShowcaseTeaser
+                    teaser={teaser}
+                    sizes="(min-width: 1024px) 500px, (min-width: 768px) 400px, 340px"
                   />
-                </a>
+                </div>
                 <span className="collection-media-label">{p.previewLabel}</span>
               </div>
 
@@ -103,16 +103,14 @@ export function ProjectCollection() {
                   <span className="project-status">{p.status}</span>
                 </div>
 
-                <h2>
-                  <a href={`/projects/${p.slug}`}>
-                    <ProjectIdentity project={p} />
-                    <span>{p.name}</span>
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </a>
+                <h2 className="collection-title">
+                  <ProjectIdentity project={p} />
+                  <span>{p.name}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
                 </h2>
 
                 <p className="collection-headline">{p.headline}</p>
-                <p className="collection-summary">{p.summary}</p>
+                <p className="collection-summary">{p.cardSummary}</p>
 
                 {meta && (
                   <div className="collection-capability">
@@ -138,24 +136,29 @@ export function ProjectCollection() {
 
                 <div className="collection-footer">
                   <div className="collection-actions">
+                    <a
+                      className="text-link card-primary-link"
+                      href={`/projects/${p.slug}`}
+                      aria-label={`${p.name} — Case study`}
+                    >
+                      Case study <ArrowRight size={15} aria-hidden="true" />
+                    </a>
                     <button
                       type="button"
                       className="quick-explore-trigger"
                       aria-haspopup="dialog"
                       aria-label={`Quick explore ${p.name}`}
-                      onClick={(event) =>
+                      onClick={(event) => {
+                        stopAllTeasers()
                         setExploreState({
                           project: p,
                           trigger: event.currentTarget,
                         })
-                      }
+                      }}
                     >
-                      <Play size={13} aria-hidden="true" />
+                      <Sparkles size={13} aria-hidden="true" />
                       <span>Quick explore</span>
                     </button>
-                    <a className="text-link" href={`/projects/${p.slug}`}>
-                      Case study <ArrowRight size={15} aria-hidden="true" />
-                    </a>
                     {p.demoUrl && (
                       <a
                         className="text-link"

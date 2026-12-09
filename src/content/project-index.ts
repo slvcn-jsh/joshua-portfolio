@@ -1,3 +1,4 @@
+import { configuredPcosinaPreview } from './pcosina-preview'
 import { resolveopsDemoUrl } from './resolveops-demo'
 
 // Shared card metadata. Full engineering narratives load only on case-study pages.
@@ -9,6 +10,7 @@ export type ProjectSummary = {
   category: string
   platform: 'Android' | 'Cross-platform' | 'Web'
   headline: string
+  cardSummary: string
   previewLabel: string
   status: string
   summary: string
@@ -25,6 +27,8 @@ export type ProjectSummary = {
   video?: { src: string; poster: string; caption: string; steps: string[] }
 }
 
+const hasPcosinaCompanion = Boolean(configuredPcosinaPreview())
+
 export const projectIndex = {
   pcosina: {
     slug: 'pcosina',
@@ -32,8 +36,11 @@ export const projectIndex = {
     category: 'Android · Wellness & meal planning',
     platform: 'Android',
     headline: 'Meal planning around real constraints.',
-    previewLabel: 'Application capture · Sample meal plan',
-    status: 'Tester-stage project',
+    cardSummary: 'Pantry-aware meal planning for Filipinos with PCOS.',
+    previewLabel: 'Saved captures · Sample meal plan',
+    status: hasPcosinaCompanion
+      ? 'Interactive companion'
+      : 'Video walkthrough · Saved captures',
     summary:
       'A Filipino-focused meal-planning application that brings food preferences, pantry ingredients and budget into a structured weekly plan.',
     stack: ['Kotlin', 'Jetpack Compose', 'Python', 'FastAPI', 'OR-Tools'],
@@ -63,8 +70,10 @@ export const projectIndex = {
     category: 'Cross-platform · Learning application',
     platform: 'Cross-platform',
     headline: 'From source material to the next review.',
+    cardSummary:
+      'Turn source materials into flashcards and spaced-repetition reviews.',
     previewLabel: 'Live web app · Sample deck',
-    status: 'Live web app · In development',
+    status: 'Live web app',
     summary:
       'A local-first learning application that connects source material, flashcards and spaced repetition, with an optional AI-assisted generation path.',
     demoUrl: 'https://barion-lemon.vercel.app',
@@ -95,8 +104,9 @@ export const projectIndex = {
     platform: 'Android',
     category: 'Android · Digital wellbeing',
     headline: 'A focus session that stays yours.',
+    cardSummary: 'Set intentions and track focus sessions on Android.',
     previewLabel: 'Native UI test · Synthetic data',
-    status: 'Native development build',
+    status: 'Browser simulation',
     summary:
       'An Android digital wellbeing app that separates device usage estimates, personal intentions and self-reported reflections.',
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Kotlin coroutines'],
@@ -126,8 +136,9 @@ export const projectIndex = {
     platform: 'Web',
     category: 'Web · IT service desk',
     headline: 'Service requests with an accountable history.',
+    cardSummary: 'Manage IT service requests, approvals and ticket histories.',
     previewLabel: 'Local demo captures · Fictional workspaces',
-    status: 'Live portfolio demo',
+    status: 'Live demo · Isolated workspace',
     summary:
       'A service desk with scoped ticket workflows, recoverable notifications, SLA reporting and catalog approvals—with an isolated no-signup live demo.',
     demoUrl: resolveopsDemoUrl,
@@ -157,8 +168,10 @@ export const projectIndex = {
     platform: 'Web',
     category: 'Web · Procurement controls',
     headline: 'From purchase request to a traceable stock movement.',
+    cardSummary:
+      'Manage procurement from purchase requests to inventory receiving.',
     previewLabel: 'Authenticated demo workspace · Synthetic records',
-    status: 'Live portfolio demo',
+    status: 'Live demo · Shared sandbox',
     summary:
       'A procurement workspace connecting requests, approvals, purchase orders, receiving, inventory and audit reports—with a ready-to-use demo that needs no signup.',
     stack: ['TypeScript', 'React', 'Express', 'Prisma', 'PostgreSQL', 'Zod'],
@@ -188,8 +201,10 @@ export const projectIndex = {
     platform: 'Android',
     category: 'Android · Household inventory',
     headline: 'One product. Separate batches. Honest quantities.',
+    cardSummary:
+      'Track household food inventory, batches and recorded dates offline.',
     previewLabel: 'Native application · Synthetic inventory',
-    status: 'Offline-first MVP',
+    status: 'Browser prototype',
     summary:
       'A device-local food inventory that keeps batches, quantities, storage locations and recorded date labels distinct—without an account or network.',
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Jetpack DataStore'],

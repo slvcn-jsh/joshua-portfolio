@@ -1,17 +1,10 @@
-const UNPUBLISHED_AWARD_RULE = {
-  code: 'UNPUBLISHED_CS_EXPO',
-  reason:
-    'Unpublished CS Expo recognition identifier present in production output',
-  pattern: /\b(?:cs\s*expo|neostalgia|cs-expo)\b/gi,
-}
-
 const RECOGNITION_CLAIM_RULES = [
   {
     code: 'UNSUPPORTED_COMPETITION_DENOMINATOR',
     reason:
-      'Unsupported competition team/entry denominator or ranking count in recognition text',
+      'Unsupported competition team/entry/participant denominator or ranking count in recognition text',
     pattern:
-      /\b(?:(?:out\s+of|among|from)\s+\d+\s+(?:competing\s+)?(?:teams?|entries|groups?|finalists?|participants?|applicants?)|(?:1st|first|2nd|second|3rd|third)\s+(?:place\s+)?(?:out\s+)?of\s+\d+(?:\s+(?:teams?|entries|groups?|finalists?|participants?))?|placed\s+#?\d+\s+(?:out\s+)?of\s+\d+|\d+\s+competing\s+(?:teams?|entries|projects?|groups?|finalists?)\b|\b96\s*(?:teams?|entries|projects?|groups?|finalists?))\b/gi,
+      /\b(?:(?:out\s+of|among|from)\s+\d+\s+(?:competing\s+)?(?:teams?|entries|groups?|finalists?|participants?|applicants?)|(?:1st|first|2nd|second|3rd|third)\s+(?:place\s+)?(?:out\s+)?of\s+\d+(?:\s+(?:teams?|entries|groups?|finalists?|participants?))?|placed\s+#?\d+\s+(?:out\s+)?of\s+\d+|\d+\s+competing\s+(?:teams?|entries|projects?|groups?|finalists?)\b|\b96\s*(?:research\s+)?(?:teams?|entries|projects?|groups?|finalists?)\b|\b363\s*(?:expected\s+)?(?:student\s+)?participants?\b)\b/gi,
   },
   {
     code: 'UNSUPPORTED_COMPETITION_PERCENTILE',
@@ -70,12 +63,12 @@ function extractRecognitionRegions(html, source) {
 }
 
 /**
- * Validate production surfaces against:
- * 1. Global unpublished CS Expo identifier gate (`UNPUBLISHED_CS_EXPO`).
- * 2. Achievement-scoped recognition claim validation (`UNSUPPORTED_COMPETITION_DENOMINATOR`,
- *    `UNSUPPORTED_COMPETITION_PERCENTILE`, `UNAPPROVED_RECOGNITION_PLACEHOLDER`) restricted
- *    strictly to structured/rendered recognition contexts so unrelated technical content
- *    such as `960w` srcset descriptors or synthetic engineering metrics is never rejected.
+ * Validate production recognition surfaces against:
+ * Achievement-scoped recognition claim rules (`UNSUPPORTED_COMPETITION_DENOMINATOR` including
+ * unsubstantiated `96 teams` and `363 participants`, `UNSUPPORTED_COMPETITION_PERCENTILE`,
+ * `UNAPPROVED_RECOGNITION_PLACEHOLDER`) restricted strictly to structured/rendered recognition
+ * contexts so unrelated technical content such as `960w` srcset descriptors or synthetic
+ * engineering metrics is never rejected.
  *
  * @param {{ source: string; text: string; scope?: 'recognition' | 'auto' }[]} surfaces
  * @returns {{ source: string; code: string; match: string; reason: string }[]}
@@ -83,16 +76,6 @@ function extractRecognitionRegions(html, source) {
 export function validateProductionRecognition(surfaces) {
   const violations = []
   for (const { source, text, scope = 'auto' } of surfaces) {
-    UNPUBLISHED_AWARD_RULE.pattern.lastIndex = 0
-    for (const match of text.matchAll(UNPUBLISHED_AWARD_RULE.pattern)) {
-      violations.push({
-        source,
-        code: UNPUBLISHED_AWARD_RULE.code,
-        match: match[0],
-        reason: UNPUBLISHED_AWARD_RULE.reason,
-      })
-    }
-
     const regions =
       scope === 'recognition'
         ? [stripTags(text)]

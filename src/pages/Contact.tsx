@@ -1,14 +1,9 @@
 import { useState } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  MessageCircle,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { availability, identity } from '../content/site'
 import { PageIntro, ExternalLink } from '../components/Layout'
 import { BrandIcon } from '../components/BrandIcon'
+import { Feedback } from '../components/Feedback'
 
 export function Contact() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>(
@@ -21,11 +16,6 @@ export function Contact() {
     } catch {
       setCopyState('failed')
     }
-  }
-  function openFeedbackComposer(trigger: HTMLButtonElement) {
-    window.dispatchEvent(
-      new CustomEvent('portfolio:open-feedback', { detail: { trigger } }),
-    )
   }
   return (
     <div className="container page-bottom contact-page">
@@ -125,19 +115,15 @@ export function Contact() {
           </div>
         </div>
         <div className="contact-extra-card">
-          <p className="eyebrow">Optional quick note</p>
+          <p className="eyebrow">Message in browser</p>
           <p className="muted">
-            Prefer sending a brief portfolio note in-browser instead of opening
-            an email client?
+            Prefer sending a brief message here instead of opening an email
+            client?
           </p>
-          <button
-            type="button"
-            className="button button-secondary contact-feedback-action"
-            onClick={(event) => openFeedbackComposer(event.currentTarget)}
-          >
-            <MessageCircle size={16} aria-hidden="true" />
-            Open feedback form
-          </button>
+          <Feedback
+            triggerLabel="Send a message"
+            triggerClassName="button button-secondary contact-feedback-action feedback-trigger"
+          />
           <p className="contact-nojs-note small muted">
             In-browser submission requires JavaScript; use the direct email link
             above anytime.

@@ -1,17 +1,20 @@
-import { ArrowRight, Expand, Play } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { resolveHomeShowcase } from '../content/home-layout'
 import type { ProjectSummary } from '../content/project-index'
+import {
+  showcaseTeasers,
+  stopAllTeasers,
+  type TeaserSlug,
+} from '../content/teaser-index'
 import { ExternalLink } from './Layout'
-import { ImageViewer } from './ImageViewer'
 import { ProjectIdentity } from './ProjectIdentity'
 import { QuickExploreBoundary } from './QuickExploreBoundary'
-import { ResponsiveCapture } from './ResponsiveCapture'
+import { ShowcaseTeaser } from './ShowcaseTeaser'
 
 export function ProjectShowcase() {
   const { flagship, supporting, compact } = resolveHomeShowcase()
-  const primaryCapture = flagship.screenshots[0]
-  const secondaryCapture = flagship.screenshots[1]
+  const flagshipTeaser = showcaseTeasers[flagship.slug as TeaserSlug]
   const [exploreState, setExploreState] = useState<{
     project: ProjectSummary
     trigger: HTMLButtonElement
@@ -21,6 +24,7 @@ export function ProjectShowcase() {
     project: ProjectSummary,
     event: React.MouseEvent<HTMLButtonElement>,
   ) {
+    stopAllTeasers()
     setExploreState({ project, trigger: event.currentTarget })
   }
 
@@ -53,13 +57,14 @@ export function ProjectShowcase() {
                 <span className="showcase-status-pill">{flagship.status}</span>
               </div>
             </div>
-            <p className="showcase-summary">{flagship.summary}</p>
+            <p className="showcase-summary">{flagship.cardSummary}</p>
             <div className="showcase-card-actions">
               <a
-                className="button button-primary showcase-explore-cta"
+                className="button button-primary showcase-explore-cta card-primary-link"
                 href={`/projects/${flagship.slug}`}
+                aria-label={`${flagship.name} — Case study`}
               >
-                Explore <ArrowRight size={15} aria-hidden="true" />
+                Case study <ArrowRight size={15} aria-hidden="true" />
               </a>
               <button
                 type="button"
@@ -68,61 +73,29 @@ export function ProjectShowcase() {
                 aria-label={`Quick explore ${flagship.name}`}
                 onClick={(e) => openQuickExplore(flagship, e)}
               >
-                <Play size={13} aria-hidden="true" />
+                <Sparkles size={13} aria-hidden="true" />
                 <span>Quick explore</span>
               </button>
             </div>
           </div>
 
           <div className="showcase-flagship-media">
-            {primaryCapture && (
-              <ImageViewer
-                className="showcase-capture showcase-primary-frame"
-                label={`${flagship.name} ${primaryCapture.alt}`}
-                image={{
-                  ...primaryCapture,
-                  caption: `${flagship.name} — ${primaryCapture.caption}`,
-                }}
-              >
-                <ResponsiveCapture
-                  image={primaryCapture}
-                  sizes="(max-width: 767px) 44vw, 140px"
+            {flagshipTeaser && (
+              <div className="showcase-capture showcase-flagship-teaser">
+                <ShowcaseTeaser
+                  teaser={flagshipTeaser}
+                  sizes="(max-width: 767px) 88vw, 280px"
                   loading="eager"
                   fetchPriority="high"
                 />
-                <span className="showcase-enlarge" aria-hidden="true">
-                  <Expand size={13} />
-                </span>
-              </ImageViewer>
-            )}
-            {secondaryCapture && (
-              <ImageViewer
-                className="showcase-capture showcase-secondary-frame"
-                label={`${flagship.name} ${secondaryCapture.alt}`}
-                image={{
-                  ...secondaryCapture,
-                  caption: `${flagship.name} — ${secondaryCapture.caption}`,
-                }}
-              >
-                <img
-                  className="showcase-secondary"
-                  src={secondaryCapture.src}
-                  alt={secondaryCapture.alt}
-                  width={secondaryCapture.width}
-                  height={secondaryCapture.height}
-                  loading="eager"
-                />
-                <span className="showcase-enlarge" aria-hidden="true">
-                  <Expand size={13} />
-                </span>
-              </ImageViewer>
+              </div>
             )}
           </div>
         </article>
 
         <div className="showcase-supporting">
           {supporting.map((project) => {
-            const capture = project.screenshots[0]
+            const teaser = showcaseTeasers[project.slug as TeaserSlug]
             return (
               <article
                 key={project.slug}
@@ -130,24 +103,15 @@ export function ProjectShowcase() {
                 className={`showcase-card showcase-supporting-card ${project.slug}`}
                 data-project={project.slug}
               >
-                {capture && (
+                {teaser && (
                   <div className="showcase-supporting-media">
-                    <ImageViewer
-                      className="showcase-capture"
-                      label={`${project.name} ${capture.alt}`}
-                      image={{
-                        ...capture,
-                        caption: `${project.name} — ${capture.caption}`,
-                      }}
-                    >
-                      <ResponsiveCapture
-                        image={capture}
-                        sizes="(max-width: 767px) 88vw, (max-width: 1279px) 42vw, 240px"
+                    <div className="showcase-capture showcase-supporting-teaser">
+                      <ShowcaseTeaser
+                        teaser={teaser}
+                        sizes="(max-width: 767px) 88vw, 224px"
+                        loading="eager"
                       />
-                      <span className="showcase-enlarge" aria-hidden="true">
-                        <Expand size={13} />
-                      </span>
-                    </ImageViewer>
+                    </div>
                   </div>
                 )}
                 <div className="showcase-card-body">
@@ -158,9 +122,13 @@ export function ProjectShowcase() {
                       {project.platform}
                     </span>
                   </div>
-                  <p className="showcase-summary">{project.headline}</p>
+                  <p className="showcase-summary">{project.cardSummary}</p>
                   <div className="showcase-card-actions">
-                    <a className="text-link" href={`/projects/${project.slug}`}>
+                    <a
+                      className="text-link card-primary-link"
+                      href={`/projects/${project.slug}`}
+                      aria-label={`${project.name} — Case study`}
+                    >
                       Case study <ArrowRight size={14} aria-hidden="true" />
                     </a>
                     {project.demoUrl && (
@@ -178,7 +146,7 @@ export function ProjectShowcase() {
                       aria-label={`Quick explore ${project.name}`}
                       onClick={(e) => openQuickExplore(project, e)}
                     >
-                      <Play size={13} aria-hidden="true" />
+                      <Sparkles size={13} aria-hidden="true" />
                       <span>Quick explore</span>
                     </button>
                   </div>
@@ -203,9 +171,13 @@ export function ProjectShowcase() {
                   {project.platform}
                 </span>
               </div>
-              <p className="showcase-summary">{project.headline}</p>
+              <p className="showcase-summary">{project.cardSummary}</p>
               <div className="showcase-card-actions">
-                <a className="text-link" href={`/projects/${project.slug}`}>
+                <a
+                  className="text-link card-primary-link"
+                  href={`/projects/${project.slug}`}
+                  aria-label={`${project.name} — Case study`}
+                >
                   Case study <ArrowRight size={14} aria-hidden="true" />
                 </a>
                 {project.demoUrl && (
@@ -223,7 +195,7 @@ export function ProjectShowcase() {
                   aria-label={`Quick explore ${project.name}`}
                   onClick={(e) => openQuickExplore(project, e)}
                 >
-                  <Play size={13} aria-hidden="true" />
+                  <Sparkles size={13} aria-hidden="true" />
                   <span>Quick explore</span>
                 </button>
               </div>

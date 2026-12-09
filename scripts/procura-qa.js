@@ -71,11 +71,6 @@
     await page.goto(`${origin}/projects/procura`)
     await page.getByRole('heading', { name: 'Procura', exact: true }).waitFor()
     await page.evaluate(() => document.fonts.ready)
-    const introduction = page.locator('.case-actions')
-    await verifyLink(
-      introduction.locator(`a[href="${demo}"]`),
-      `Case-study demo link preserves the verified external destination and new-tab safety at ${width}px`,
-    )
     const obsoletePattern =
       /not a completed receiving|receiving and inventory are outside|suppliers, orders, receiving, the inventory ledger and full reporting need persisted implementation/i
     const overviewText = (await page.locator('main').innerText()).toLowerCase()
@@ -90,8 +85,14 @@
       await page.locator('main').innerText()
     ).toLowerCase()
     check(
-      !obsoletePattern.test(engineeringText),
-      `Engineering tab contains no obsolete request-only implementation claims at ${width}px`,
+      !obsoletePattern.test(engineeringText) &&
+        (await page
+          .locator('a[href*="github.com/slvcn-jsh/procura" i]')
+          .count()) === 0 &&
+        /repository (?:is |remains )?private|private source/.test(
+          engineeringText,
+        ),
+      `Engineering tab keeps clean persisted claims and private-source boundaries at ${width}px`,
     )
     await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
@@ -116,9 +117,8 @@
     check(
       (await page
         .locator('a[href*="github.com/slvcn-jsh/procura" i]')
-        .count()) === 0 &&
-        /repository (?:is |remains )?private|private source/.test(text),
-      `Private source boundaries remain visible and no private repository link is exposed at ${width}px`,
+        .count()) === 0,
+      `No private repository link is exposed on Experience at ${width}px`,
     )
 
     // Verify lazy AVP disclosure mounts on open, loads captions, plays, and pauses on close.
@@ -150,37 +150,20 @@
       () => document.querySelector('.procura-showcase video')?.paused,
     )
 
-    const gallery = page.locator('.project-gallery')
-    await gallery.scrollIntoViewIfNeeded()
-    const captures = gallery.locator('img')
     check(
-      (await captures.count()) === 2,
-      `Two reviewed Procura captures are available at ${width}px`,
+      (await page.locator('.exp-captures-disclosure').count()) === 0 &&
+        (await page.locator('.procura-showcase .project-gallery').count()) ===
+          0,
+      `No Saved captures or standalone gallery in Procura Experience at ${width}px`,
     )
-    for (const image of await captures.all()) {
-      await image.scrollIntoViewIfNeeded()
-      const state = await image.evaluate(async (element) => {
-        await element.decode()
-        return {
-          source: element.getAttribute('src'),
-          alt: element.getAttribute('alt'),
-          width: element.naturalWidth,
-          height: element.naturalHeight,
-          declaredWidth: Number(element.getAttribute('width')),
-          declaredHeight: Number(element.getAttribute('height')),
-        }
-      })
+    for (const captureSrc of [
+      '/images/projects/procura-workspace.webp',
+      '/images/projects/procura-demo-mobile.webp',
+    ]) {
+      const capRes = await page.request.get(`${origin}${captureSrc}`)
       check(
-        [
-          '/images/projects/procura-workspace.webp',
-          '/images/projects/procura-demo-mobile.webp',
-        ].includes(state.source) &&
-          Boolean(state.alt) &&
-          state.width > 0 &&
-          state.height > 0 &&
-          state.width === state.declaredWidth &&
-          state.height === state.declaredHeight,
-        `Reviewed ${state.source} loads with descriptive text and correct intrinsic dimensions at ${width}px`,
+        capRes.ok(),
+        `Preserved Procura canonical capture ${captureSrc} remains accessible at ${width}px`,
       )
     }
     check(
@@ -203,21 +186,17 @@
 
     phase = 'image-viewer'
     await page.goto(`${origin}/projects/procura`)
-    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
-    const imageLink = page.locator('.project-gallery .gallery-capture').first()
+    const imageLink = page.locator('.case-opening-capture').first()
     await imageLink.click()
-    await page
-      .getByRole('dialog', { name: 'Procura capture 1', exact: true })
-      .waitFor()
+    await page.locator('dialog[open]').waitFor()
     await page.keyboard.press('Escape')
-    await page
-      .getByRole('dialog', { name: 'Procura capture 1', exact: true })
-      .waitFor({ state: 'hidden' })
+    await page.locator('dialog[open]').waitFor({ state: 'detached' })
     check(
       await imageLink.evaluate((element) => element === document.activeElement),
       'Enlarged capture closes with Escape and restores its trigger focus',
     )
 
+    await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     const launch = page.getByRole('link', { name: /^Try live demo/ })
     await launch.focus()
     await page.keyboard.press('Shift+Tab')

@@ -26,6 +26,12 @@ export type Project = ProjectSummary & {
     limit: string
   }
   verification: { summary: string; scope: string; record?: string }
+  recognition?: {
+    title: string
+    detail: string
+    href: string
+    ctaLabel: string
+  }
   system?: { boundary: string; title: string; text: string }[]
   result: string
   limitations: string
@@ -41,7 +47,14 @@ export const projects: Project[] = [
     sourceRef: pcosinaMeta.baselineShort,
     focus:
       'Android client · FastAPI backend integration · Constraint optimization (Team Quadrant)',
-    ownership: `Developed by Team Quadrant (${pcosinaMeta.ownership.authorsList}); closing film credit “Developed by Quadrant”. ${pcosinaMeta.ownership.individual} Academic capstone recognition remains pending approved evidence.`,
+    ownership: `Developed by Team Quadrant (${pcosinaMeta.ownership.authorsList}); closing film credit “Developed by Quadrant”. ${pcosinaMeta.ownership.individual}`,
+    recognition: {
+      title: 'Best Poster — 3rd Place · FEU Tech CS Expo 2026: NEOSTALGIA',
+      detail:
+        'Team recognition awarded on November 12, 2026 at FEU Institute of Technology for creativity and visual excellence in presenting the PCOSina thesis study.',
+      href: '/achievements#cs-expo-2026',
+      ctaLabel: 'View recognition & event photos',
+    },
     problem:
       'For Filipino individuals with PCOS, planning meals means reconciling familiar food, exclusions, pantry ingredients and spending limits. These needs can conflict: a cheaper meal is not useful if it contains an excluded ingredient.',
     solution:
@@ -106,7 +119,7 @@ export const projects: Project[] = [
     result:
       'The Android application, FastAPI CP-SAT planner, and genuine browser companion are implemented and locally tested for saved-plan exploration and mocked/fixture planning flows. Hosted authenticated live planning, independent listening/sound review, component rights clearance, and current device parity remain open.',
     limitations:
-      'Some catalog mappings remain unresolved, not every nutritional target is a hard constraint, and component-level media redistribution rights, independent listening/non-speech sound audit, exact individual engineering duties, and hosted live planning await owner and service verification. No public release, award, or clinical claim is made.',
+      'Some catalog mappings remain unresolved, not every nutritional target is a hard constraint, and component-level media redistribution rights, independent listening/non-speech sound audit, exact individual engineering duties, and hosted live planning await owner and service verification. No clinical validation or unverified competition denominator claim is made.',
     lessons:
       'Catalog consistency, explicit infeasibility responses, and honest boundaries between saved-fixture exploration and hosted authenticated generation keep system guarantees clear without overstating what local fixtures verify.',
     next: 'Complete owner confirmation of individual engineering duties, independent listening/sound and rights reviews, hosted authenticated 21-slot generation/swap verification, and Android device checks.',

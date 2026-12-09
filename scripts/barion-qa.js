@@ -118,10 +118,6 @@
     await page.getByRole('heading', { name: 'Barion', exact: true }).waitFor()
     await page.evaluate(() => document.fonts.ready)
 
-    await verifyLink(
-      page.locator(`.case-actions a[href="${demo}"]`),
-      `Hero live demo link valid at ${width}px`,
-    )
     await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
       .getByRole('heading', {

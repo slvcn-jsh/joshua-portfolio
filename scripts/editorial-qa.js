@@ -59,7 +59,7 @@
         'Homepage hierarchy regression: ' + JSON.stringify({ width, state }),
       )
     for (const [slug, linkLabel] of [
-      ['pcosina', 'Explore'],
+      ['pcosina', 'Case study'],
       ['barion', 'Case study'],
     ]) {
       const card = page.locator('#showcase-' + slug)

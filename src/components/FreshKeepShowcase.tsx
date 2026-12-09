@@ -13,6 +13,9 @@ export function FreshKeepShowcase({ active = true }: { active?: boolean }) {
       eyebrow="In development · Android inventory"
       title="Know what you have. Use what you need."
       description="A calmer way to keep track of food, quantities, storage and recorded dates. Try a small part of FreshKeep without installing an APK."
+      tryCardTitle="Explore interactive prototype"
+      tryCardSummary="Browser prototype with fictional data in temporary memory only, not a native application installation."
+      openActionLabel="Open prototype"
       tasks={[
         {
           title: 'Take a look around.',
@@ -35,7 +38,7 @@ export function FreshKeepShowcase({ active = true }: { active?: boolean }) {
         href: freshkeepMeta.demo.fullViewUrl,
         label: 'Open preview in full view',
       }}
-      version={`${freshkeepMeta.showcaseVersion} · Android ${freshkeepMeta.androidVersion} (baseline ${freshkeepMeta.baselineShort}) · Updated ${freshkeepMeta.previewUpdated}`}
+      version={`${freshkeepMeta.showcaseVersion} · Android ${freshkeepMeta.androidVersion} · Browser prototype`}
       embed={{
         src: freshkeepMeta.demo.embedUrl,
         title: freshkeepMeta.demo.embedTitle,
@@ -47,9 +50,13 @@ export function FreshKeepShowcase({ active = true }: { active?: boolean }) {
         label: 'FreshKeep native screen-state walkthrough',
         src: freshkeepMeta.avp.src,
         poster: freshkeepMeta.avp.poster,
+        durationLabel: `${freshkeepMeta.avp.durationSeconds} seconds`,
+        silent: true,
         captionsSrc: freshkeepMeta.avp.vttSrc,
+        captionsOptional: true,
         note: 'Silent with on-screen explanations · Optional English captions',
         transcriptHref: freshkeepMeta.avp.transcriptHref,
+        transcriptLabel: 'Read the transcript',
       }}
     />
   )

@@ -224,7 +224,7 @@
     'About #education anchor panel not visible',
   )
 
-  // 4. Achievements separation, CS Expo gate verification, and on-demand photo modal
+  // 4. Achievements separation, CS Expo 2026 recognition, and on-demand photo modals
   await page.goto(origin + '/achievements')
   await page.locator('html[data-enhanced]').waitFor()
   const achievementCheck = await page.evaluate(() => {
@@ -237,16 +237,23 @@
         sections[0]?.querySelectorAll('.achievement').length ?? 0,
       participationSectionCount:
         sections[1]?.querySelectorAll('.achievement').length ?? 0,
-      hasCsExpoLeak:
-        /\b(?:cs\s*expo|neostalgia|96\s*teams|placeholder)\b/i.test(mainText),
+      hasCsExpoBestPoster:
+        /Best Poster\s*—\s*3rd Place/i.test(mainText) &&
+        /Team Quadrant/i.test(mainText) &&
+        /PCOSina/i.test(mainText),
+      hasUnsupportedClaim:
+        /\b(?:96\s*(?:research\s+)?teams|363\s*(?:expected\s+)?(?:student\s+)?participants|top\s+\d+%|out\s+of\s+\d+|placeholder)\b/i.test(
+          mainText,
+        ),
       triggers: document.querySelectorAll('.event-image-link').length,
     }
   })
   assert(
-    achievementCheck.awardSectionCount === 1 &&
+    achievementCheck.awardSectionCount === 2 &&
       achievementCheck.participationSectionCount === 2 &&
-      !achievementCheck.hasCsExpoLeak &&
-      achievementCheck.triggers === 3,
+      achievementCheck.hasCsExpoBestPoster &&
+      !achievementCheck.hasUnsupportedClaim &&
+      achievementCheck.triggers === 6,
     `Achievements contract mismatch: ${JSON.stringify(achievementCheck)}`,
   )
   const firstEventTrigger = page.locator('.event-image-link').first()
@@ -258,7 +265,7 @@
     'Achievements modal did not restore trigger focus',
   )
 
-  // 5. Certifications structured metadata, PDF downloads, and enlarged previews
+  // 5. Certifications structured metadata, PDF downloads, and enlarged previews (must exclude competitive awards)
   await page.goto(origin + '/certifications')
   await page.locator('html[data-enhanced]').waitFor()
   const certText = await page.locator('main').innerText()
@@ -267,8 +274,9 @@
       certText.includes('Professional certification') &&
       certText.includes('2rNW-XMzH') &&
       certText.includes('July 31, 2025') &&
-      certText.includes('July 18, 2026'),
-    'Certifications missing structured issuance or validity metadata',
+      certText.includes('July 18, 2026') &&
+      !/\b(?:cs\s*expo|neostalgia|best\s+poster)\b/i.test(certText),
+    'Certifications missing structured metadata or leaked competitive CS Expo award',
   )
   const firstCertTrigger = page.locator('.certificate-image-link').first()
   await firstCertTrigger.click()
@@ -279,14 +287,23 @@
     'Certificate preview dialog did not restore focus',
   )
 
-  // 6. Resume obscured preservation & ungated direct download
+  // 6. Resume refined readable preview, accessible inspection, and direct download
   await page.goto(origin + '/resume')
   await page.locator('html[data-enhanced]').waitFor()
+  const resumePreviewTrigger = page.locator('.resume-preview-link')
   assert(
-    (await page.locator('.resume-obscured').count()) === 1 &&
-      (await page.locator('.resume-preview img').count()) === 0 &&
+    (await page.locator('.resume-obscured').count()) === 0 &&
+      (await page.locator('.resume-preview img').count()) === 1 &&
+      (await page.locator('main a[download]').count()) === 1 &&
       (await page.locator('main form').count()) === 0,
-    'Resume obscured presentation or ungated access invariant broken',
+    'Refined resume layout or single-download invariant broken',
+  )
+  await resumePreviewTrigger.click()
+  await page.locator('dialog.image-dialog[open] img').waitFor()
+  await page.keyboard.press('Escape')
+  assert(
+    await resumePreviewTrigger.evaluate((el) => el === document.activeElement),
+    'Closing resume preview dialog did not restore trigger focus',
   )
   const resumeDownloadPromise = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Download resume', exact: true }).click()
@@ -309,7 +326,7 @@
 
   // Contact page Feedback trigger opens the single shared modal & restores focus to itself on Escape
   const contactFeedbackBtn = page.getByRole('button', {
-    name: 'Open feedback form',
+    name: 'Send a message',
     exact: true,
   })
   await contactFeedbackBtn.click()
@@ -317,7 +334,7 @@
   await page.keyboard.press('Escape')
   assert(
     await contactFeedbackBtn.evaluate((el) => el === document.activeElement),
-    'Closing Feedback did not restore focus to Contact Open feedback form button',
+    'Closing Feedback did not restore focus to Contact Send a message button',
   )
 
   // Validation under upfront fail-closed transport guard: short message & native-invalid emails must make ZERO requests

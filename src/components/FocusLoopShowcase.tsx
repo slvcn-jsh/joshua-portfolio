@@ -10,9 +10,12 @@ export function FocusLoopShowcase({ active = true }: { active?: boolean }) {
       theme="focusloop"
       active={active}
       resetSupported={focusloopMeta.demo.resetSupported}
-      eyebrow="In development · Interactive preview"
+      eyebrow="In development · Interactive simulation"
       title="Try the intention → session → reflection flow"
       description="Create an intention, pause or extend a session, then reflect or skip. This is a separate browser simulation with sample data. No APK, account, or access to your device is needed."
+      tryCardTitle="Try interactive simulation"
+      tryCardSummary="Simulated workflow with sample data, not a native Android installation. Records clear on reset or reload."
+      openActionLabel="Open simulation"
       tasks={[
         {
           title: 'Set an intention.',
@@ -29,7 +32,7 @@ export function FocusLoopShowcase({ active = true }: { active?: boolean }) {
         },
       ]}
       note="Separate browser simulation with sample data. Demo records clear on reset or reload. Native permissions, Room persistence and background reminders are outside this preview."
-      version={`Android reference ${focusloopMeta.androidVersion} · Showcase updated ${focusloopMeta.previewUpdated} · Snapshot ${focusloopMeta.mediaShort}.`}
+      version={`Android reference ${focusloopMeta.androidVersion} · Browser simulation`}
       embed={{
         src: focusloopMeta.demo.embedUrl,
         title: focusloopMeta.demo.embedTitle,
@@ -52,10 +55,9 @@ export function FocusLoopShowcase({ active = true }: { active?: boolean }) {
         poster: focusloopMeta.avp.poster,
         width: 1280,
         height: 720,
+        durationLabel: `${focusloopMeta.avp.durationSecondsRounded} seconds`,
         captionsSrc: focusloopMeta.avp.vttSrc,
         captionsDefault: true,
-        collapsible: true,
-        summary: `Watch the native screen walkthrough · ${focusloopMeta.avp.durationSecondsRounded} seconds`,
         transcriptHref: focusloopMeta.avp.transcriptHref,
         transcriptLabel: 'Read the verbatim transcript',
         inlineTranscriptLabel: 'Read the walkthrough summary',

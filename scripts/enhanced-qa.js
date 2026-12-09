@@ -82,8 +82,12 @@ async (page) => {
       await page.getByRole('tab', { name: 'Experience', exact: true }).click()
       if (slug === 'pcosina') {
         const panel = page.locator('.pcosina-preview')
-        if ((await panel.locator('.android-showcase-tasks li').count()) !== 3)
-          throw new Error('PCOSina visitor walkthrough is incomplete')
+        if (
+          (await panel.locator('.exp-captures-disclosure').count()) !== 0 ||
+          (await panel.locator('.android-showcase-fallback').count()) !== 0 ||
+          (await panel.locator('.project-gallery').count()) !== 0
+        )
+          throw new Error('PCOSina Experience must not include Saved captures or unavailable fallback')
         const frame = panel.locator('iframe')
         const fullView = panel.getByRole('link', {
           name: 'Open preview in full view (opens in a new tab)',
@@ -101,14 +105,14 @@ async (page) => {
           )
             throw new Error('Configured PCOSina preview boundary is incorrect')
         } else if (
-          !(await panel.locator('.android-showcase-fallback').innerText()).includes(
-            'being prepared on its own domain',
-          ) ||
-          (await fullView.count()) !== 0
+          (await fullView.count()) !== 0 ||
+          (await panel.locator('.exp-try-card').count()) !== 0
         ) {
-          throw new Error('Unconfigured PCOSina must explain unavailable access')
+          throw new Error('Unconfigured PCOSina must expose only the walkthrough')
         }
+        await panel.locator('.exp-watch-card > summary').click()
         const video = panel.locator('video')
+        await video.waitFor()
         if (
           (await video.count()) !== 1 ||
           (await video.getAttribute('controls')) === null ||
@@ -136,43 +140,17 @@ async (page) => {
         await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
         await check(`${width}/${slug}/shared-showcase`)
       } else {
-        const names = [
-          '01 What the user does',
-          '02 What the system handles',
-          '03 Why the decision matters',
-        ]
-        for (const name of names) {
-          const control = page.getByRole('button', { name, exact: true })
-          await control.focus()
-          await page.keyboard.press('Space')
-          await page.waitForFunction(
-            (label) =>
-              [...document.querySelectorAll('.annotation-controls button')].some(
-                (el) =>
-                  el.getAttribute('aria-pressed') === 'true' &&
-                  label.startsWith(el.querySelector('span').textContent),
-              ),
-            name,
-          )
-          if ((await control.getAttribute('aria-pressed')) !== 'true')
-            throw new Error('Annotation selection failed')
-        }
-        await check(`${width}/${slug}/annotation`)
-        if (slug === 'barion') {
-          await page.locator('.recording-disclosure > summary').click()
-          await check(`${width}/${slug}/recording`)
-          await page.locator('.recording-disclosure > summary').click()
-        }
-        if ([390, 1440].includes(width))
-          await page
-            .locator('.product-explorer')
-            .screenshot({
-              path: `output/playwright/${slug}-annotations-${width}.png`,
-            })
+        if (
+          (await page.locator('.exp-highlight-card, .product-explorer').count()) !== 0 ||
+          (await page.locator('.additional-captures, .exp-captures-disclosure').count()) !== 0
+        )
+          throw new Error('Barion Experience must not include standalone product highlight or additional captures')
+        await page.locator('.recording-disclosure > summary').click()
+        await check(`${width}/${slug}/recording`)
+        await page.locator('.recording-disclosure > summary').click()
       }
-      const trigger = page.locator(
-        slug === 'pcosina' ? '.case-opening-capture' : '.capture-link',
-      )
+      await page.getByRole('tab', { name: 'Overview', exact: true }).click()
+      const trigger = page.locator('.case-opening-capture')
       await trigger.focus()
       await page.keyboard.press('Enter')
       await page.getByRole('dialog').waitFor()
@@ -205,24 +183,12 @@ async (page) => {
         (await page.evaluate(() => document.body.style.overflow)) === 'hidden'
       )
         throw new Error('Body scroll remained locked')
-      if (slug === 'barion') {
-        await page.locator('.additional-captures summary').click()
-        if (
-          !(
-            (await page.locator('.additional-captures').getAttribute('open')) ===
-            ''
-          )
-        )
-          throw new Error('Additional images failed to open')
-        const extraImage = page.locator('.additional-captures img')
-        await extraImage.scrollIntoViewIfNeeded()
-        await extraImage.evaluate((image) => image.decode())
-      }
 
+      await page.getByRole('tab', { name: 'Engineering', exact: true }).click()
       if (width < 1024) await page.locator('.case-contents-mobile > summary').click()
       await page
-        .getByRole('navigation', { name: 'Case study contents' })
-        .getByRole('link', { name: '04 Engineering decisions' })
+        .getByRole('navigation', { name: 'Engineering sections' })
+        .getByRole('link', { name: '02 Engineering decisions' })
         .click()
       await page.waitForFunction(
         () =>

@@ -58,6 +58,9 @@
     await page.locator('html[data-enhanced]').waitFor()
     await page.getByRole('tab', { name: 'Experience', exact: true }).click()
     await page
+      .locator('.focusloop-preview .exp-embed-disclosure > summary')
+      .click()
+    await page
       .getByRole('heading', {
         name: 'Try the intention → session → reflection flow',
         exact: true,
@@ -70,6 +73,7 @@
     )
       throw new Error(`FocusLoop case overflow at ${width}px`)
     const embedded = page.locator('.focusloop-preview iframe')
+    await embedded.waitFor()
     if ((await embedded.count()) !== 1)
       throw new Error('Expected one embedded FocusLoop simulation')
     await embedded.scrollIntoViewIfNeeded()
@@ -84,6 +88,7 @@
     )
       throw new Error('CSP violation inside the embedded simulation')
     await page.locator('.focusloop-video-disclosure > summary').click()
+    await page.locator('.focusloop-video-body video').waitFor()
     await page.locator('.focusloop-video-body video').scrollIntoViewIfNeeded()
     await page
       .locator('.focusloop-video-body video')
@@ -115,6 +120,11 @@
   await page.goto(`${origin}/projects/focusloop#product`)
   await page.locator('html[data-enhanced]').waitFor()
   const casePanel = page.locator('.focusloop-preview')
+  const embedDisclosure = casePanel.locator('.exp-embed-disclosure')
+  if ((await embedDisclosure.getAttribute('open')) === null) {
+    await embedDisclosure.locator('> summary').click()
+  }
+  await casePanel.locator('iframe').waitFor()
   const caseFrame = page.frameLocator('.focusloop-preview iframe')
   await caseFrame.getByRole('button', { name: 'Create an intention →' }).click()
   await caseFrame.getByLabel('I want to…').fill('ResetCheckIntention')
@@ -218,6 +228,9 @@
   await page.goto(`${origin}/projects/focusloop`)
   await page.locator('html[data-enhanced]').waitFor()
   await page.getByRole('tab', { name: 'Experience', exact: true }).click()
+  await page
+    .locator('.focusloop-preview .exp-embed-disclosure > summary')
+    .click()
   await page.setViewportSize({ width: 390, height: 844 })
   phase = 'open-demo'
   const [demoPage] = await Promise.all([

@@ -1,28 +1,109 @@
 export type RecognitionCategory = 'award' | 'participation'
 
+export type RecognitionSecondaryPhoto = {
+  photo: string
+  srcSet?: string
+  width: number
+  height: number
+  alt: string
+  caption: string
+  label?: string
+}
+
 export type RecognitionEntry = {
   id: string
   category: RecognitionCategory
   title: string
+  homeTitle?: string
+  homeSubtitle?: string
   type: string
   date: string
   venue: string
+  recipient?: string
+  citation?: string
   summary: string
+  eventFacts?: readonly string[]
+  projectSlug?: string
+  projectLabel?: string
+  officialEventUrl?: string
+  officialEventLabel?: string
+  certificateNote?: string
   photo: string
+  photoSrcSet?: string
   photoWidth: number
   photoHeight: number
   photoAlt: string
   photoCaption: string
+  secondaryPhotos?: readonly RecognitionSecondaryPhoto[]
   published: boolean
   featuredOnHome: boolean
 }
 
 /**
- * Production recognition ledger. Any pending or unverified competition
- * recognition remains gated (`published: false`) and unpublished until
- * authoritative owner approval and verification are recorded.
+ * Production recognition ledger. Competitive placements live here rather than in
+ * professional Certifications, and any unverified statistics (such as uncorroborated
+ * competition denominators or percentiles) remain excluded by `recognition-gate.mjs`.
  */
 export const recognitionEntries: readonly RecognitionEntry[] = [
+  {
+    id: 'cs-expo-2026',
+    category: 'award',
+    title: 'Best Poster — 3rd Place, FEU Tech CS Expo 2026: NEOSTALGIA',
+    homeTitle: 'Best Poster — 3rd Place · CS Expo 2026',
+    homeSubtitle: 'Team Quadrant (PCOSina) · November 12, 2026',
+    type: 'Best Poster — 3rd Place',
+    date: 'November 12, 2026',
+    venue: 'FEU Institute of Technology · Team Quadrant · PCOSina',
+    recipient: 'Team Quadrant',
+    citation:
+      'For outstanding creativity and visual excellence in the presentation of the thesis study.',
+    summary:
+      'Awarded to Team Quadrant for presenting the PCOSina capstone study at FEU Institute of Technology’s annual four-day Computer Science showcase, where teams presented booth demos, research posters, and thesis defenses before faculty and industry panelists.',
+    eventFacts: [
+      '90+ capstone projects',
+      '20+ industry panelists',
+      '4-day CS showcase',
+    ],
+    projectSlug: 'pcosina',
+    projectLabel: 'PCOSina case study',
+    officialEventUrl: 'https://fit-cs-expo.vercel.app/',
+    officialEventLabel: 'Official CS Expo 2026 website',
+    photo: 'cs-expo-2026-quadrant-cover',
+    photoSrcSet:
+      '/images/events/cs-expo-2026-quadrant-cover-480.webp 480w, /images/events/cs-expo-2026-quadrant-cover-960.webp 960w, /images/events/cs-expo-2026-quadrant-cover.webp 1440w',
+    photoWidth: 1440,
+    photoHeight: 810,
+    photoAlt:
+      'Team Quadrant members standing beside the PCOSina research poster easel on display at FEU Tech CS Expo 2026.',
+    photoCaption:
+      'Team Quadrant with the PCOSina thesis poster at FEU Tech CS Expo 2026: NEOSTALGIA (November 12, 2026).',
+    secondaryPhotos: [
+      {
+        photo: 'cs-expo-2026-quadrant-poster',
+        srcSet:
+          '/images/events/cs-expo-2026-quadrant-poster-480.webp 480w, /images/events/cs-expo-2026-quadrant-poster.webp 960w',
+        width: 960,
+        height: 1707,
+        alt: 'Team Quadrant members posing around the PCOSina capstone poster stand while showing the mobile prototype at CS Expo 2026.',
+        caption:
+          'Team Quadrant showcasing the PCOSina research poster and mobile companion during FEU Tech CS Expo 2026.',
+        label: 'View poster photo',
+      },
+      {
+        photo: 'cs-expo-2026-quadrant-certificate',
+        srcSet:
+          '/images/events/cs-expo-2026-quadrant-certificate-480.webp 480w, /images/events/cs-expo-2026-quadrant-certificate-960.webp 960w, /images/events/cs-expo-2026-quadrant-certificate.webp 1448w',
+        width: 1448,
+        height: 1086,
+        alt: 'Certificate of Achievement awarding Best Poster — 3rd Place to Team Quadrant at FEU Tech CS Expo 2026: NEOSTALGIA (November 12, 2026).',
+        caption:
+          'Best Poster — 3rd Place certificate for Team Quadrant at FEU Tech CS Expo 2026 (November 12, 2026; typo corrected from “3ND” to “3RD”).',
+        label: 'View certificate',
+      },
+    ],
+    published: true,
+    featuredOnHome: true,
+  },
   {
     id: 'feu-design-thinking-2025',
     category: 'award',
