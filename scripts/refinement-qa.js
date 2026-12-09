@@ -14,7 +14,8 @@
       })
       const ownership = await page
         .getByRole('heading', {
-          name: slug === 'pcosina' ? 'Development work' : 'Sole developer',
+          name:
+            slug === 'pcosina' ? 'Sole software developer' : 'Sole developer',
           exact: true,
         })
         .boundingBox()

@@ -47,7 +47,8 @@ export const projects: Project[] = [
     sourceRef: pcosinaMeta.baselineShort,
     focus:
       'Android client · FastAPI backend integration · Constraint optimization (Team Quadrant)',
-    ownership: `Developed by Team Quadrant (${pcosinaMeta.ownership.authorsList}); closing film credit “Developed by Quadrant”. ${pcosinaMeta.ownership.individual}`,
+    contributionHeading: pcosinaMeta.ownership.contributionHeading,
+    ownership: `${pcosinaMeta.ownership.softwareRoleSummary} Research authors: Team Quadrant (${pcosinaMeta.ownership.authorsList}); closing film credit “Developed by Quadrant”.`,
     recognition: {
       title: 'Best Poster — 3rd Place · FEU Tech CS Expo 2026: NEOSTALGIA',
       detail:
@@ -119,10 +120,10 @@ export const projects: Project[] = [
     result:
       'The Android application, FastAPI CP-SAT planner, and genuine browser companion are implemented and locally tested for saved-plan exploration and mocked/fixture planning flows. Hosted authenticated live planning, independent listening/sound review, component rights clearance, and current device parity remain open.',
     limitations:
-      'Some catalog mappings remain unresolved, not every nutritional target is a hard constraint, and component-level media redistribution rights, independent listening/non-speech sound audit, exact individual engineering duties, and hosted live planning await owner and service verification. No clinical validation or unverified competition denominator claim is made.',
+      'Some catalog mappings remain unresolved, not every nutritional target is a hard constraint, and component-level media redistribution rights, independent listening/non-speech sound audit, and hosted live planning await owner and service verification. No clinical validation or unverified competition denominator claim is made.',
     lessons:
       'Catalog consistency, explicit infeasibility responses, and honest boundaries between saved-fixture exploration and hosted authenticated generation keep system guarantees clear without overstating what local fixtures verify.',
-    next: 'Complete owner confirmation of individual engineering duties, independent listening/sound and rights reviews, hosted authenticated 21-slot generation/swap verification, and Android device checks.',
+    next: 'Complete independent listening/sound and rights reviews, hosted authenticated 21-slot generation/swap verification, and Android device checks.',
     evidence: [
       {
         label: 'Android persistence',

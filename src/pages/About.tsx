@@ -47,24 +47,24 @@ export function About() {
               <div>
                 <dt>Individual software engineering</dt>
                 <dd>
-                  Sole developer for Barion interfaces, local SQLite storage and
-                  optional Python gateway, with individual engineering work
-                  across FocusLoop, FreshKeep, ResolveOps and Procura.
+                  Sole software developer for the PCOSina software system and
+                  Barion (interfaces, local SQLite storage and optional Python
+                  gateway), with individual engineering work across FocusLoop,
+                  FreshKeep, ResolveOps and Procura.
                 </dd>
               </div>
               <div>
                 <dt>Collaborative academic research &amp; team events</dt>
                 <dd>
-                  PCOSina was developed by Team Quadrant (Larraine Carmelite R.
-                  Geronimo, Janelle P. Facto, Hanna P. Libut and Joshua E.
-                  Salvacion) as academic capstone research at FEU Institute of
-                  Technology, earning{' '}
+                  PCOSina thesis research was conducted collaboratively with Team
+                  Quadrant (Larraine Carmelite R. Geronimo, Janelle P. Facto,
+                  Hanna P. Libut and Joshua E. Salvacion) as academic capstone
+                  research at FEU Institute of Technology, earning{' '}
                   <a href="/achievements#cs-expo-2026">
                     Best Poster — 3rd Place at FEU Tech CS Expo 2026: NEOSTALGIA
                   </a>
-                  ; exact individual PCOSina software responsibilities still
-                  await owner confirmation. Also includes team participation in
-                  campus design jams and hackathons.
+                  . Also includes team participation in campus design jams and
+                  hackathons.
                 </dd>
               </div>
               <div>

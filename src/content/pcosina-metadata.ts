@@ -50,6 +50,21 @@ export function derivePcosinaRevisions(
   }
 }
 
+/**
+ * Owner-confirmed portfolio-side attribution override for PCOSina.
+ * Applied on top of generated producer metadata so future importer runs
+ * preserve the confirmed software vs. collaborative research distinction
+ * without mutating canonical generated JSON or historical receipts.
+ */
+export const PCOSINA_OWNER_CONFIRMED_ATTRIBUTION = {
+  contributionHeading: 'Sole software developer',
+  softwareRoleSummary:
+    'I independently developed the PCOSina software system, while the underlying thesis research was conducted collaboratively with Team Quadrant.',
+  individual:
+    'Joshua E. Salvacion independently developed the PCOSina software system; thesis research was conducted collaboratively with Team Quadrant.',
+  soleSoftwareDeveloperConfirmed: true,
+} as const
+
 export function derivePcosinaMeta(data: PcosinaShowcaseData) {
   const ev = data.evidenceSummary
   const baselineShort = data.publicBaselineRevision.slice(0, 7)
@@ -73,6 +88,7 @@ export function derivePcosinaMeta(data: PcosinaShowcaseData) {
     screenshots: data.screenshots,
     ownership: {
       ...data.ownership,
+      ...PCOSINA_OWNER_CONFIRMED_ATTRIBUTION,
       authorsList: data.ownership.researchAuthors.join(', '),
     },
     evidence: {

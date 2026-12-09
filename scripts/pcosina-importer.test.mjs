@@ -548,17 +548,20 @@ test('P4-M04 passes unchanged isolated checkPcosinaShowcase fixture and rejects 
     )
     await writeFile(distCss, origCss)
 
-    // Mutation 2: pcosina.html leaks Sole developer
+    // Mutation 2: pcosina.html drops Sole software developer heading
     const caseHtml = resolve(baseRoot, 'dist/projects/pcosina.html')
     const origCase = await readFile(caseHtml, 'utf8')
     await writeFile(
       caseHtml,
-      origCase.replace('<h2>Development work</h2>', '<h2>Sole developer</h2>'),
+      origCase.replace(
+        '<h2>Sole software developer</h2>',
+        '<h2>Development work</h2>',
+      ),
       'utf8',
     )
     await assert.rejects(
       () => checkPcosinaShowcase(args),
-      /must use Development work heading/,
+      /must use Sole software developer heading/,
     )
     await writeFile(caseHtml, origCase, 'utf8')
 

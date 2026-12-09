@@ -15,8 +15,8 @@
   ],
   "resume": {
     "asset": "/Joshua-Salvacion-Resume.pdf",
-    "sha256": "ee4fe60fa9ab6eda4d04057fb69920f6290369502ca92f08c88083e124d48de5",
-    "bytes": 63962,
+    "sha256": "8b2d1a05b108012b7441e351f527433c21fa29e459c6cfdfa89b2912b4b091c1",
+    "bytes": 285572,
     "pages": 1,
     "treatment": "Owner-authorized public PDF without private phone number",
     "ownerAuthorizedReplacement": true,
@@ -27,24 +27,24 @@
         "path": "/images/resume/joshua-salvacion-resume-600.webp",
         "width": 600,
         "height": 776,
-        "bytes": 89114,
-        "sha256": "09df655c3bb89bf36dfa8ab77d1e0923b279ab9e34e513c724347650d46b9c48",
+        "bytes": 90430,
+        "sha256": "f382822ee633626b4b62c9c1584ea16e4bff0f78b1c85f190fae96a41a5878bb",
         "exifRemoved": true
       },
       {
         "path": "/images/resume/joshua-salvacion-resume-960.webp",
         "width": 960,
         "height": 1242,
-        "bytes": 173772,
-        "sha256": "f3142fc3ec79e520de13065efce01c77c6f25716246ff5956c641fe4668e9869",
+        "bytes": 177182,
+        "sha256": "d06895bc6dd53678c64bf492270717aa05c733984c24d690697bd28d9e704635",
         "exifRemoved": true
       },
       {
         "path": "/images/resume/joshua-salvacion-resume.webp",
         "width": 1224,
         "height": 1584,
-        "bytes": 245354,
-        "sha256": "3aa56be3b08375708d948e1f14f0b6a7f470c770bb561e1b51208d9316985203",
+        "bytes": 249602,
+        "sha256": "a60d1e29901c4226f43e512c395d1aac825468c28244a191421659c1ff24efb3",
         "exifRemoved": true
       }
     ]

@@ -192,7 +192,7 @@ export const showcaseContracts: Record<ProjectSlug, ShowcaseContract> = {
     ),
     evidenceRecordUrl: pcosinaMeta.evidence.url,
     limitations:
-      'Team Quadrant academic capstone (individual software responsibilities await owner confirmation); hosted authenticated generation/swaps, independent listening/sound audit, component rights clearance, and current Android parity remain unverified.',
+      'Sole software developer for the PCOSina system; collaborative thesis research with Team Quadrant. Hosted authenticated generation/swaps, independent listening/sound audit, component rights clearance, and current Android parity remain unverified.',
   },
   barion: {
     ...catalogProjectMeta.barion,

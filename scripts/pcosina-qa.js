@@ -42,20 +42,18 @@
     await page.locator('html[data-enhanced]').waitFor()
 
     const devHeading = page.getByRole('heading', {
-      name: 'Development work',
+      name: 'Sole software developer',
       exact: true,
     })
     await devHeading.waitFor()
-    if (
-      await page
-        .getByRole('heading', { name: 'Sole developer', exact: true })
-        .count()
-    ) {
-      throw new Error('PCOSina must not claim Sole developer')
-    }
     const bodyText = await page.locator('#main').innerText()
     if (!bodyText.includes('Team Quadrant')) {
       throw new Error('PCOSina case study missing Team Quadrant attribution')
+    }
+    if (/await owner confirmation/i.test(bodyText)) {
+      throw new Error(
+        'PCOSina case study still contains obsolete awaiting-confirmation wording',
+      )
     }
 
     await page.getByRole('tab', { name: 'Experience', exact: true }).click()
@@ -177,7 +175,9 @@
   const aboutText = await page.locator('#main').innerText()
   if (
     !aboutText.includes('Team Quadrant') ||
-    /Sole developer across PCOSina/i.test(aboutText)
+    !aboutText.includes('Sole software developer') ||
+    /Sole developer across PCOSina/i.test(aboutText) ||
+    /await owner confirmation/i.test(aboutText)
   ) {
     throw new Error('About page PCOSina Quadrant attribution incorrect')
   }

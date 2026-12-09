@@ -208,9 +208,9 @@ export async function checkPcosinaShowcase(arg) {
     'PCOSina case study missing preview verification evidence URL',
   )
   assert(
-    pcosinaCase.includes('<h2>Development work</h2>') &&
-      !pcosinaCase.includes('Sole developer'),
-    'PCOSina case study must use Development work heading and no Sole developer claim',
+    pcosinaCase.includes('<h2>Sole software developer</h2>') &&
+      !pcosinaCase.includes('await owner confirmation'),
+    'PCOSina case study must use Sole software developer heading without obsolete awaiting-confirmation text',
   )
   assert(
     pcosinaCase.includes('Team Quadrant'),
@@ -227,8 +227,10 @@ export async function checkPcosinaShowcase(arg) {
   const aboutHtml = await readFile(resolve(distRoot, 'about.html'), 'utf8')
   assert(
     aboutHtml.includes('Team Quadrant') &&
-      !/Sole developer across PCOSina/i.test(aboutHtml),
-    'About page must credit Team Quadrant cleanly without Sole developer across PCOSina',
+      aboutHtml.includes('Sole software developer') &&
+      !/Sole developer across PCOSina/i.test(aboutHtml) &&
+      !/await owner confirmation/i.test(aboutHtml),
+    'About page must credit Team Quadrant and Sole software developer cleanly without obsolete awaiting-confirmation text',
   )
 
   console.log(
