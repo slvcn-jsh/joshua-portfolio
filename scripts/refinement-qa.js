@@ -6,6 +6,12 @@
     for (const slug of ['pcosina', 'barion']) {
       await page.goto('http://127.0.0.1:4173/projects/' + slug)
       await page.locator('html[data-enhanced]').waitFor()
+      await page.evaluate(async () => {
+        await document.fonts.ready
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        )
+      })
       const ownership = await page
         .getByRole('heading', {
           name: slug === 'pcosina' ? 'Development work' : 'Sole developer',
@@ -15,15 +21,22 @@
       const opening = await page.locator('.case-opening-media').boundingBox()
       const maxOpeningY = width < 1024 ? 650 : 550
       const maxOwnershipY = width < 1024 ? 1320 : 1200
-      if (
-        !opening ||
-        opening.y > maxOpeningY ||
-        !ownership ||
-        ownership.y > maxOwnershipY ||
-        opening.y >= ownership.y
-      )
+      const failures = []
+      if (!opening) failures.push('missing .case-opening-media')
+      else if (opening.y > maxOpeningY)
+        failures.push(`opening.y (${opening.y}) > maxOpeningY (${maxOpeningY})`)
+      if (!ownership) failures.push('missing ownership heading')
+      else if (ownership.y > maxOwnershipY)
+        failures.push(
+          `ownership.y (${ownership.y}) > maxOwnershipY (${maxOwnershipY})`,
+        )
+      if (opening && ownership && opening.y >= ownership.y)
+        failures.push(
+          `opening.y (${opening.y}) >= ownership.y (${ownership.y})`,
+        )
+      if (failures.length)
         throw new Error(
-          `Expected early application evidence followed by ownership (${slug}@${width}: opening.y=${opening ? Math.round(opening.y) : 'null'}, ownership.y=${ownership ? Math.round(ownership.y) : 'null'})`,
+          `Expected early application evidence followed by ownership (${slug}@${width}: ${failures.join('; ')}; opening.y=${opening ? opening.y : 'null'}, ownership.y=${ownership ? ownership.y : 'null'})`,
         )
       const words = await page.locator('.case-body').innerText()
       const record = await page.request.get(
@@ -66,8 +79,8 @@
       results.push({
         slug,
         width,
-        openingTop: Math.round(opening.y),
-        ownershipTop: Math.round(ownership.y),
+        openingTop: opening.y,
+        ownershipTop: ownership.y,
         pageHeight: await page.evaluate(
           () => document.documentElement.scrollHeight,
         ),
