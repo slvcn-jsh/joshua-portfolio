@@ -93,9 +93,7 @@
     border-top: 2px solid var(--color-accent);
     background: var(--color-elevated);
     border-radius: 3px;
-    transition:
-      border-color 180ms,
-      background-color 180ms;
+    transition: border-color 180ms;
   }
   .path-connector {
     position: absolute;

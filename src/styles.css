@@ -73,10 +73,7 @@
   }
   a,
   button {
-    transition:
-      color 140ms,
-      background-color 140ms,
-      border-color 140ms;
+    transition: border-color 140ms;
   }
   :focus-visible {
     outline: 3px solid #477ab9;
